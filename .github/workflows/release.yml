@@ -1,0 +1,61 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+  id-token: write
+  attestations: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      PACKAGIST_USERNAME: ${{ secrets.PACKAGIST_USERNAME }}
+      PACKAGIST_API_TOKEN: ${{ secrets.PACKAGIST_API_TOKEN }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.3"
+          coverage: none
+          tools: composer:v2
+      - name: The tag matches the package version
+        run: |
+          version="$(php -r 'require "src/Version.php"; echo ClickAmbassador\Version::SDK;')"
+          if [ "v$version" != "$GITHUB_REF_NAME" ]; then
+            echo "::error::Tag $GITHUB_REF_NAME does not match package version $version"
+            exit 1
+          fi
+          echo "VERSION=$version" >> "$GITHUB_ENV"
+      - name: Tests
+        run: |
+          composer install --no-interaction --no-progress --prefer-dist
+          vendor/bin/phpunit
+      - name: Zip the tagged source
+        run: |
+          git archive --format=zip --prefix="clickambassador-php-$VERSION/" -o "clickambassador-php-$VERSION.zip" "$GITHUB_REF_NAME"
+          sha256sum "clickambassador-php-$VERSION.zip"
+      - name: Attest build provenance
+        uses: actions/attest-build-provenance@v4
+        with:
+          subject-path: clickambassador-php-${{ env.VERSION }}.zip
+      - name: Release notes from CHANGELOG.md
+        run: |
+          awk -v v="$VERSION" 'index($0, "## [" v "]") == 1 { on = 1; next } /^## \[/ { on = 0 } /^\[[^]]+\]: / { next } on' CHANGELOG.md > "$RUNNER_TEMP/notes.md"
+          test -s "$RUNNER_TEMP/notes.md" || { echo "::error::CHANGELOG.md has no section for $VERSION"; exit 1; }
+      - name: GitHub release with the zip attached
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" "clickambassador-php-$VERSION.zip" --verify-tag --title "$GITHUB_REF_NAME" --notes-file "$RUNNER_TEMP/notes.md"
+      - name: Tell Packagist about the new tag
+        if: env.PACKAGIST_USERNAME != '' && env.PACKAGIST_API_TOKEN != ''
+        run: |
+          curl --fail-with-body -sS -X POST -H "Content-Type: application/json" \
+            "https://packagist.org/api/update-package?username=${PACKAGIST_USERNAME}&apiToken=${PACKAGIST_API_TOKEN}" \
+            -d "{\"repository\":{\"url\":\"https://github.com/${GITHUB_REPOSITORY}\"}}"
+      - name: Packagist is not configured
+        if: env.PACKAGIST_USERNAME == '' || env.PACKAGIST_API_TOKEN == ''
+        run: echo "::notice::Packagist was not notified. Submit the repository on packagist.org once (its GitHub hook then picks up every tag), or add the secrets PACKAGIST_USERNAME and PACKAGIST_API_TOKEN (see README, Releasing)."
