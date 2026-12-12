@@ -32,7 +32,8 @@ final class Page extends Envelope implements \IteratorAggregate, \Countable
     }
 
     /**
-     * `{limit, offset, total}`, `{limit, offset, hasMore}` or `{page, pageSize, hasMore}`.
+     * `{limit, offset, total}`, `{limit, offset, hasMore}`, `{page, pageSize, hasMore}` or, for disputes.list,
+     * only `{limit, offset}`.
      *
      * @return array<string, mixed>
      */
@@ -115,7 +116,12 @@ final class Page extends Envelope implements \IteratorAggregate, \Countable
             return null;
         }
         $following = (int) $p['offset'] + \count($this->data);
-        $more = \array_key_exists('hasMore', $p) ? $p['hasMore'] === true : $following < (int) ($p['total'] ?? 0);
+        $more = match (true) {
+            \array_key_exists('hasMore', $p) => $p['hasMore'] === true,
+            isset($p['total']) => $following < (int) $p['total'],
+            // No count at all (disputes.list): a full page may have a successor.
+            default => \count($this->data) >= (int) ($p['limit'] ?? \PHP_INT_MAX),
+        };
 
         return $more ? ['offset' => $following] : null;
     }

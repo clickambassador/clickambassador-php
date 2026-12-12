@@ -230,8 +230,8 @@ these operations.
 ## Pagination
 
 List methods that page return a `ClickAmbassador\Page`: iterating it gives its own items, and
-`autoPagingIterator()` walks every following page. The API's three page styles (`limit`/`offset` with a `total`,
-`limit`/`offset` with `hasMore`, and `page`/`pageSize` for the public lists) all work the same way.
+`autoPagingIterator()` walks every following page. The API's page styles (`limit`/`offset` with a `total`, with `hasMore` or
+with neither, and `page`/`pageSize` for the public lists) all work the same way.
 
 ```php
 $page = $client->participations->list(['campaignId' => $campaignId, 'limit' => 50]);
@@ -277,7 +277,7 @@ Bump `src/Version.php`, add the section to `CHANGELOG.md`, tag `vX.Y.Z` and push
 tests, zips the tagged source, attests its build provenance and attaches it to a GitHub release. Verify a download:
 
 ```sh
-gh attestation verify clickambassador-php-0.1.0.zip --repo clickambassador/clickambassador-php
+gh attestation verify clickambassador-php-0.1.1.zip --repo clickambassador/clickambassador-php
 ```
 
 Packagist reads versions from the repository's tags, so there is nothing to upload. The owner sets it up once:

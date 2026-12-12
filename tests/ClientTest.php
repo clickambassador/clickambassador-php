@@ -185,7 +185,7 @@ final class ClientTest extends TestCase
         self::assertSame('dry_run=true', $http->requests[0]->getUri()->getQuery());
     }
 
-    public function testEveryPageOfTheThreePaginationStylesIsWalked(): void
+    public function testEveryPageOfEachPaginationStyleIsWalked(): void
     {
         $item = static fn(string $schema, string $id): array => ['id' => $id] + Sampler::sample(['$ref' => "#/components/schemas/$schema"]);
         $http = new FakeHttpClient(static function (RequestInterface $request) use ($item): array {
@@ -201,6 +201,10 @@ final class ClientTest extends TestCase
                 '/api/v1/creator/ledger' => [200, [
                     'data' => [$item('CreatorLedgerEntry', "l$offset")],
                     'pagination' => ['limit' => 1, 'offset' => $offset, 'hasMore' => $offset < 2],
+                ]],
+                '/api/v1/disputes' => [200, [
+                    'data' => \array_slice([$item('Dispute', "d$offset"), $item('Dispute', 'd' . ($offset + 1))], 0, 3 - $offset),
+                    'pagination' => ['limit' => 2, 'offset' => $offset],
                 ]],
                 default => [200, [
                     'data' => [$item('PublicCampaignCard', "p$page")],
@@ -225,6 +229,7 @@ final class ClientTest extends TestCase
         self::assertSame(['c0', 'c1', 'c2', 'c3', 'c4'], $ids($first->autoPagingIterator()));
         self::assertSame(['l0', 'l1', 'l2'], $ids($client->creator->ledger->list()->autoPagingIterator()));
         self::assertSame(['p1', 'p2', 'p3'], $ids($client->public->campaigns->list()->autoPagingIterator()));
+        self::assertSame(['d0', 'd1', 'd2'], $ids($client->disputes->list(['limit' => 2])->autoPagingIterator()));
     }
 
     public function testCsvAndEnvelopes(): void
