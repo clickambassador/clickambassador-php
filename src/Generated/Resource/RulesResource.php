@@ -41,7 +41,7 @@ final class RulesResource
     /**
      * Add an automation rule to a campaign
      *
-     * Adds a rule that runs from now on. `auto_approve` accepts applicants as they apply, with the creating member's permissions. `view_milestone` pays `bonusCents` from the campaign budget each time a verified publication reaches `views`, once per publication: that is a standing commitment of money. The other triggers only notify. View-based triggers are for clipping campaigns.
+     * Adds a rule that runs from now on. `auto_approve` accepts applicants as they apply, with the creating member's permissions. `view_milestone` pays `bonusCents` from the campaign budget each time a verified publication reaches `views`, once per publication: that is a standing commitment of money, so creating or changing such a rule needs the scope `money:write` and `bonusCents` within the token's daily cap. The other triggers only notify. View-based triggers are for clipping campaigns.
      *
      * Operation `rules.create`: POST /api/v1/rules. Audience: business. Scopes: campaigns:write.
      *

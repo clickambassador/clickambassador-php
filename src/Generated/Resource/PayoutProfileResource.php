@@ -42,7 +42,7 @@ final class PayoutProfileResource
      *
      * Creates or replaces the payout method: where the creator's money goes from now on, so use it only on the creator's explicit instruction. `details` carries what the method needs (see payout_methods.list); Stripe methods take none and need the account from payout_account.onboarding.start. Currency, minimum and schedule keep their value when left out. A method the platform cannot pay right now is refused.
      *
-     * Operation `payout_profile.update`: PUT /api/v1/creator/payout-profile. Audience: creator. Scopes: payouts:write.
+     * Operation `payout_profile.update`: PUT /api/v1/creator/payout-profile. Audience: creator. Scopes: payouts:write, money:write. Moves money: counts against the token's daily spending cap.
      *
      * @param array{method: 'paypal'|'wise'|'stripe_connect'|'ach'|'crypto'|'payoneer'|'tremendous'|'csv', details?: array<string, mixed>, payoutCurrency?: string, minThresholdCents?: int, schedule?: 'on_request'|'weekly'|'monthly'} $params
      * @param RequestOptions $options

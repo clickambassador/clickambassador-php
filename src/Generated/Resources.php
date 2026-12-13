@@ -14,6 +14,7 @@ use ClickAmbassador\Requester;
 abstract class Resources implements Requester
 {
     public readonly Resource\MeResource $me;
+    public readonly Resource\OrganizationsResource $organizations;
     public readonly Resource\TokensResource $tokens;
     public readonly Resource\OperationsResource $operations;
     public readonly Resource\CampaignsResource $campaigns;
@@ -58,6 +59,7 @@ abstract class Resources implements Requester
     public function __construct()
     {
         $this->me = new Resource\MeResource($this);
+        $this->organizations = new Resource\OrganizationsResource($this);
         $this->tokens = new Resource\TokensResource($this);
         $this->operations = new Resource\OperationsResource($this);
         $this->campaigns = new Resource\CampaignsResource($this);
