@@ -11,7 +11,6 @@ final class ContentDraftRoundsItem
     /**
      * @param list<string> $hashtags
      * @param 'approve'|'request_changes'|'reject'|null $decision
-     * @param string|null|null $feedback
      * @param list<ContentDraftRoundsItemCommentsItem>|null $comments
      * @param 'review'|'deadline'|null $by `deadline`: approved because the review deadline passed
      * @param array<string, mixed> $raw the parsed JSON this object was built from
@@ -24,7 +23,7 @@ final class ContentDraftRoundsItem
         public readonly ?string $note,
         public readonly string $submittedAt,
         public readonly ?string $decision,
-        public readonly ??string $feedback,
+        public readonly ?string $feedback,
         public readonly ?array $comments,
         public readonly ?string $decidedAt,
         public readonly ?string $by,
