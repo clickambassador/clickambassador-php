@@ -32,7 +32,7 @@ final class PublicationsResource
      *
      * Operation `publications.list`: GET /api/v1/publications. Audience: business. Scopes: publications:read.
      *
-     * @param array{limit?: int, offset?: int, campaignId?: string, status?: 'submitted'|'pending_verification'|'verified'|'rejected'|'restricted'|'removed'|'unavailable', platform?: 'tiktok'|'instagram'|'youtube'|'facebook'|'x', minViews?: int, sort?: 'newest'|'views'} $params
+     * @param array{limit?: int, offset?: int, campaignId?: string, status?: 'submitted'|'pending_verification'|'verified'|'rejected'|'restricted'|'removed'|'unavailable', platform?: 'tiktok'|'instagram'|'youtube'|'facebook'|'x', creatorId?: string, angle?: string, minViews?: int, sort?: 'newest'|'views'} $params
      * @param RequestOptions $options
      *
      * @return Page<Model\PublicationWithCreator>
@@ -52,9 +52,9 @@ final class PublicationsResource
      * @param array{decision: 'approve'|'reject'|'request_changes'|'flag', note?: string} $params
      * @param RequestOptions $options
      *
-     * @return Model\Publication
+     * @return Model\PublicationsReviewResult
      */
-    public function review(string $id, array $params, array $options = []): Model\Publication
+    public function review(string $id, array $params, array $options = []): Model\PublicationsReviewResult
     {
         return $this->client->request('publications.review', ['id' => $id] + $params, $options);
     }

@@ -11,6 +11,7 @@ final class Organization
     /**
      * @param 'business'|'agency' $kind
      * @param list<OrganizationSocialLinksItem> $socialLinks
+     * @param bool $aiKeySet Whether the organization has saved its own Anthropic API key (organization.ai_key.set); the key itself is never returned
      * @param 'owner'|'admin'|'campaign_manager'|'recruiter'|'analyst'|'finance'|'viewer' $role
      * @param OrganizationRating|null $rating From public reviews by creators; null without any
      * @param array<string, mixed> $raw the parsed JSON this object was built from
@@ -37,6 +38,7 @@ final class Organization
         public readonly ?string $verifiedAt,
         public readonly ?string $suspendedAt,
         public readonly string $createdAt,
+        public readonly bool $aiKeySet,
         public readonly string $role,
         public readonly ?OrganizationRating $rating,
         public readonly array $raw = [],
@@ -70,6 +72,7 @@ final class Organization
             verifiedAt: $data['verifiedAt'] ?? null,
             suspendedAt: $data['suspendedAt'] ?? null,
             createdAt: $data['createdAt'],
+            aiKeySet: $data['aiKeySet'],
             role: $data['role'],
             rating: isset($data['rating']) ? OrganizationRating::fromArray($data['rating']) : null,
             raw: $data,

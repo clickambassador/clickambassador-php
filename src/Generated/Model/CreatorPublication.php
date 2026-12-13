@@ -12,6 +12,8 @@ final class CreatorPublication
      * @param 'tiktok'|'instagram'|'youtube'|'facebook'|'x' $platform
      * @param 'submitted'|'pending_verification'|'verified'|'rejected'|'restricted'|'removed'|'unavailable' $status
      * @param int $settledCents Gross amount this publication has put into the earnings ledger so far
+     * @param string|null $duplicateOfId Set when this is the same video as an earlier publication: it then waits for the brand's review and earns nothing meanwhile
+     * @param CreatorPublicationRights|null $rights What the business may do with the clip beyond the creator's own post (the campaign's `config.rights`); null when the campaign asks for nothing
      * @param list<CreatorPublicationHistoryItem> $history View counts over time, oldest first
      * @param array<string, mixed> $raw the parsed JSON this object was built from
      */
@@ -34,8 +36,13 @@ final class CreatorPublication
         public readonly ?string $verifiedAt,
         public readonly ?string $lastSyncedAt,
         public readonly ?string $syncError,
+        public readonly ?string $angle,
+        public readonly ?string $adCode,
+        public readonly ?string $adCodeAt,
+        public readonly ?string $duplicateOfId,
         public readonly string $campaignName,
         public readonly string $currency,
+        public readonly ?CreatorPublicationRights $rights,
         public readonly array $history,
         public readonly array $raw = [],
     ) {
@@ -65,8 +72,13 @@ final class CreatorPublication
             verifiedAt: $data['verifiedAt'] ?? null,
             lastSyncedAt: $data['lastSyncedAt'] ?? null,
             syncError: $data['syncError'] ?? null,
+            angle: $data['angle'] ?? null,
+            adCode: $data['adCode'] ?? null,
+            adCodeAt: $data['adCodeAt'] ?? null,
+            duplicateOfId: $data['duplicateOfId'] ?? null,
             campaignName: $data['campaignName'],
             currency: $data['currency'],
+            rights: isset($data['rights']) ? CreatorPublicationRights::fromArray($data['rights']) : null,
             history: array_values(array_map(static fn ($v) => CreatorPublicationHistoryItem::fromArray($v), $data['history'])),
             raw: $data,
         );

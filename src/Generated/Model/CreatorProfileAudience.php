@@ -10,11 +10,13 @@ final class CreatorProfileAudience
 {
     /**
      * @param array<string, mixed>|null $countries Percent of the audience per country, five at most
+     * @param 'youtube'|null $verified Present when the figures were read from that platform's own analytics of the creator's connected account; absent: stated by the creator
      * @param '13-17'|'18-24'|'25-34'|'35-44'|'45+'|null $ageGroup The largest age group
      * @param array<string, mixed> $raw the parsed JSON this object was built from
      */
     public function __construct(
         public readonly ?array $countries,
+        public readonly ?string $verified,
         public readonly ?string $ageGroup,
         public readonly ?int $femalePercent,
         public readonly array $raw = [],
@@ -28,6 +30,7 @@ final class CreatorProfileAudience
     {
         return new self(
             countries: $data['countries'] ?? null,
+            verified: $data['verified'] ?? null,
             ageGroup: $data['ageGroup'] ?? null,
             femalePercent: $data['femalePercent'] ?? null,
             raw: $data,

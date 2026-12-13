@@ -11,7 +11,13 @@ final class PublicationWithCreator
     /**
      * @param 'tiktok'|'instagram'|'youtube'|'facebook'|'x' $platform
      * @param 'submitted'|'pending_verification'|'verified'|'rejected'|'restricted'|'removed'|'unavailable' $status
+     * @param string|null $angle Which of the brief's angles the clip takes, when the creator said
+     * @param string|null $adCode The creator's authorization to run the clip as a paid ad (a TikTok Spark Ads code, a Meta partnership ad code), in a campaign whose `config.rights.paidAds` is on
+     * @param string|null $duplicateOfId The earlier publication this is the same video as (by the same creator on another account, or by another creator in the campaign). The first post of a video counts; a later one waits in `pending_verification` with a `duplicate_clip` fraud alert until a reviewer decides. Detected where the platform publishes pictures of the video (YouTube)
      * @param string|null $campaignName In the library listing
+     * @param string|null $currency In the library listing: the currency of `settledCents`
+     * @param string|null $downloadUrl In the library listing: the file of the approved draft the clip was made from, the clean copy to download; null when the campaign did not review drafts
+     * @param PublicationWithCreatorRights|null $rights In the library listing: what the organization may do with the clip under the campaign's `config.rights`; null when the campaign asks for nothing
      * @param array<string, mixed> $raw the parsed JSON this object was built from
      */
     public function __construct(
@@ -33,10 +39,17 @@ final class PublicationWithCreator
         public readonly ?string $verifiedAt,
         public readonly ?string $lastSyncedAt,
         public readonly ?string $syncError,
+        public readonly ?string $angle,
+        public readonly ?string $adCode,
+        public readonly ?string $adCodeAt,
+        public readonly ?string $duplicateOfId,
         public readonly string $creatorName,
         public readonly string $creatorUsername,
         public readonly ?string $accountHandle,
         public readonly ?string $campaignName,
+        public readonly ?string $currency,
+        public readonly ?string $downloadUrl,
+        public readonly ?PublicationWithCreatorRights $rights,
         public readonly array $raw = [],
     ) {
     }
@@ -65,10 +78,17 @@ final class PublicationWithCreator
             verifiedAt: $data['verifiedAt'] ?? null,
             lastSyncedAt: $data['lastSyncedAt'] ?? null,
             syncError: $data['syncError'] ?? null,
+            angle: $data['angle'] ?? null,
+            adCode: $data['adCode'] ?? null,
+            adCodeAt: $data['adCodeAt'] ?? null,
+            duplicateOfId: $data['duplicateOfId'] ?? null,
             creatorName: $data['creatorName'],
             creatorUsername: $data['creatorUsername'],
             accountHandle: $data['accountHandle'] ?? null,
             campaignName: $data['campaignName'] ?? null,
+            currency: $data['currency'] ?? null,
+            downloadUrl: $data['downloadUrl'] ?? null,
+            rights: isset($data['rights']) ? PublicationWithCreatorRights::fromArray($data['rights']) : null,
             raw: $data,
         );
     }

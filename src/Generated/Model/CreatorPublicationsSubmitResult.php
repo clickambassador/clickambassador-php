@@ -6,12 +6,13 @@ declare(strict_types=1);
 
 namespace ClickAmbassador\Generated\Model;
 
-final class CreatorPublicationRow
+final class CreatorPublicationsSubmitResult
 {
     /**
      * @param 'tiktok'|'instagram'|'youtube'|'facebook'|'x' $platform
      * @param 'submitted'|'pending_verification'|'verified'|'rejected'|'restricted'|'removed'|'unavailable' $status
      * @param int $settledCents Gross amount this publication has put into the earnings ledger so far
+     * @param string|null $duplicateOfId Set when this is the same video as an earlier publication: it then waits for the brand's review and earns nothing meanwhile
      * @param array<string, mixed> $raw the parsed JSON this object was built from
      */
     public function __construct(
@@ -33,6 +34,10 @@ final class CreatorPublicationRow
         public readonly ?string $verifiedAt,
         public readonly ?string $lastSyncedAt,
         public readonly ?string $syncError,
+        public readonly ?string $angle,
+        public readonly ?string $adCode,
+        public readonly ?string $adCodeAt,
+        public readonly ?string $duplicateOfId,
         public readonly array $raw = [],
     ) {
     }
@@ -61,6 +66,10 @@ final class CreatorPublicationRow
             verifiedAt: $data['verifiedAt'] ?? null,
             lastSyncedAt: $data['lastSyncedAt'] ?? null,
             syncError: $data['syncError'] ?? null,
+            angle: $data['angle'] ?? null,
+            adCode: $data['adCode'] ?? null,
+            adCodeAt: $data['adCodeAt'] ?? null,
+            duplicateOfId: $data['duplicateOfId'] ?? null,
             raw: $data,
         );
     }

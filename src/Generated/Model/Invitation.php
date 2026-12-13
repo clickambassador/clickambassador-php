@@ -9,6 +9,7 @@ namespace ClickAmbassador\Generated\Model;
 final class Invitation
 {
     /**
+     * @param 'tiktok'|'instagram'|'youtube'|'facebook'|'x'|null $platform
      * @param list<int> $followUpDays
      * @param 'pending'|'accepted'|'revoked'|'expired' $status
      * @param array<string, mixed> $raw the parsed JSON this object was built from
@@ -19,6 +20,8 @@ final class Invitation
         public readonly string $token,
         public readonly ?string $creatorId,
         public readonly ?string $email,
+        public readonly ?string $platform,
+        public readonly ?string $handle,
         public readonly ?string $message,
         public readonly array $followUpDays,
         public readonly int $followUpsSent,
@@ -41,6 +44,8 @@ final class Invitation
             token: $data['token'],
             creatorId: $data['creatorId'] ?? null,
             email: $data['email'] ?? null,
+            platform: $data['platform'] ?? null,
+            handle: $data['handle'] ?? null,
             message: $data['message'] ?? null,
             followUpDays: $data['followUpDays'],
             followUpsSent: $data['followUpsSent'],
