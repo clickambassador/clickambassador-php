@@ -46,7 +46,7 @@ final class CreatorPublicationsResource
      *
      * Operation `creator.publications.submit`: POST /api/v1/creator/publications. Audience: creator. Scopes: content:write. Supports the option 'dryRun' => true.
      *
-     * @param array{campaignId: string, socialAccountId: string, url: string, description?: string, evidenceUrl?: string} $params
+     * @param array{campaignId: string, socialAccountId: string, url: string, description?: string, evidenceUrl?: string, draftId?: string} $params
      * @param RequestOptions $options
      *
      * @return Model\CreatorPublicationRow

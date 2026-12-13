@@ -53,11 +53,11 @@ final class CampaignsResource
     /**
      * Create a draft campaign
      *
-     * Creates a draft clipping or ambassador campaign. Nothing is visible to creators and no money moves until the draft is funded and published with campaigns.publish. Fill the rest of the draft with campaigns.update.
+     * Creates a draft clipping or ambassador campaign. Nothing is visible to creators and no money moves until the draft is funded and published with campaigns.publish. Fill the rest of the draft with campaigns.update. A draft may be incomplete, but a value that could never publish (a rate of zero, an unknown commission model) is refused here. Use dry_run to check the input without creating anything.
      *
-     * Operation `campaigns.create`: POST /api/v1/campaigns. Audience: business. Scopes: campaigns:write.
+     * Operation `campaigns.create`: POST /api/v1/campaigns. Audience: business. Scopes: campaigns:write. Supports the option 'dryRun' => true.
      *
-     * @param array{name: string, description?: string|null, brandId?: string|null, accessMode?: 'public'|'application'|'invite_only', startsAt?: string|null, endsAt?: string|null, platforms?: list<'tiktok'|'instagram'|'youtube'|'facebook'|'x'>, industry?: string|null, eligibility?: array<string, mixed>, config?: array<string, mixed>, brief?: array<string, mixed>, currency?: string, budgetCents?: int, type: 'clipping'|'ambassador', useDefaults?: bool} $params
+     * @param array{name: string, description?: string|null, brandId?: string|null, accessMode?: 'public'|'application'|'invite_only', startsAt?: string|null, endsAt?: string|null, platforms?: list<'tiktok'|'instagram'|'youtube'|'facebook'|'x'>, industry?: string|null, eligibility?: array{countries?: list<string>, platforms?: list<'tiktok'|'instagram'|'youtube'|'facebook'|'x'>, minFollowers?: int|null, categories?: list<string>, requireVerifiedAccount?: bool, requireApproval?: bool, autoApprove?: bool}, config?: mixed, brief?: array{objective?: string, messaging?: string, requiredMentions?: list<string>, hashtags?: list<string>, prohibitedClaims?: list<string>, angles?: list<string>, lengthGuidance?: string, editingRequirements?: string, platformNotes?: array<string, mixed>, disclosure?: string, publicationInstructions?: string, exampleUrls?: list<string>}, currency?: string, budgetCents?: int, type: 'clipping'|'ambassador', useDefaults?: bool} $params
      * @param RequestOptions $options
      *
      * @return Model\Campaign
@@ -90,7 +90,7 @@ final class CampaignsResource
      *
      * Operation `campaigns.update`: PATCH /api/v1/campaigns/{id}. Audience: business. Scopes: campaigns:write.
      *
-     * @param array{name?: string, description?: string|null, brandId?: string|null, accessMode?: 'public'|'application'|'invite_only', startsAt?: string|null, endsAt?: string|null, platforms?: list<'tiktok'|'instagram'|'youtube'|'facebook'|'x'>, industry?: string|null, eligibility?: array<string, mixed>, config?: array<string, mixed>, brief?: array<string, mixed>, currency?: string, budgetCents?: int} $params
+     * @param array{name?: string, description?: string|null, brandId?: string|null, accessMode?: 'public'|'application'|'invite_only', startsAt?: string|null, endsAt?: string|null, platforms?: list<'tiktok'|'instagram'|'youtube'|'facebook'|'x'>, industry?: string|null, eligibility?: array{countries?: list<string>, platforms?: list<'tiktok'|'instagram'|'youtube'|'facebook'|'x'>, minFollowers?: int|null, categories?: list<string>, requireVerifiedAccount?: bool, requireApproval?: bool, autoApprove?: bool}, config?: mixed, brief?: array{objective?: string, messaging?: string, requiredMentions?: list<string>, hashtags?: list<string>, prohibitedClaims?: list<string>, angles?: list<string>, lengthGuidance?: string, editingRequirements?: string, platformNotes?: array<string, mixed>, disclosure?: string, publicationInstructions?: string, exampleUrls?: list<string>}, currency?: string, budgetCents?: int} $params
      * @param RequestOptions $options
      *
      * @return Model\Campaign
@@ -216,7 +216,7 @@ final class CampaignsResource
     /**
      * Return a finished campaign's unspent budget to the business
      *
-     * For a completed or cancelled campaign: sends the money paid in and not earned by creators back to the original payment methods, newest payment first, and lowers the budget by the same amount. Answers refundedCents 0 when nothing is left. Money returns to the business, so nothing counts against the daily spending cap, but money:write is still required.
+     * For a completed or cancelled campaign: sends the money paid in and not earned by creators back to the original payment methods, newest payment first, and lowers the budget by the same amount. This also happens by itself once no earning of the campaign is still waiting out its hold, so calling it is only needed to get the money sooner. Answers refundedCents 0 when nothing is left. Money returns to the business, so nothing counts against the daily spending cap, but money:write is still required.
      *
      * Operation `campaigns.refund`: POST /api/v1/campaigns/{id}/refund. Audience: business. Scopes: finance:write, money:write. Moves money: counts against the token's daily spending cap.
      *

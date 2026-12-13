@@ -9,11 +9,18 @@ namespace ClickAmbassador\Generated\Model;
 final class CreatorInvitationPreviewCampaignBrief
 {
     /**
-     * @param list<string> $requiredMentions
-     * @param list<string> $hashtags
-     * @param list<string> $prohibitedClaims
-     * @param array<string, mixed> $platformNotes
-     * @param list<string> $exampleUrls
+     * @param string $objective Required to publish. What the content should achieve
+     * @param string|null $messaging Key points to get across
+     * @param list<string> $requiredMentions Accounts or names every publication must mention
+     * @param list<string> $hashtags Hashtags every publication must carry
+     * @param list<string> $prohibitedClaims Things creators must not say
+     * @param list<string> $angles Content angles creators can pick from, like "before and after" or "day in the life"
+     * @param string|null $lengthGuidance How long a clip should be, like 15 to 45 seconds
+     * @param string|null $editingRequirements Captions, format, watermark and similar rules
+     * @param array<string, mixed> $platformNotes A note per platform, keyed by platform name
+     * @param string|null $disclosure The ad disclosure creators must use, like #ad
+     * @param string|null $publicationInstructions How and when to post
+     * @param list<string> $exampleUrls Links to content that shows the style wanted
      * @param array<string, mixed> $raw the parsed JSON this object was built from
      */
     public function __construct(
@@ -22,6 +29,7 @@ final class CreatorInvitationPreviewCampaignBrief
         public readonly array $requiredMentions,
         public readonly array $hashtags,
         public readonly array $prohibitedClaims,
+        public readonly array $angles,
         public readonly ?string $lengthGuidance,
         public readonly ?string $editingRequirements,
         public readonly array $platformNotes,
@@ -43,6 +51,7 @@ final class CreatorInvitationPreviewCampaignBrief
             requiredMentions: $data['requiredMentions'],
             hashtags: $data['hashtags'],
             prohibitedClaims: $data['prohibitedClaims'],
+            angles: $data['angles'],
             lengthGuidance: $data['lengthGuidance'] ?? null,
             editingRequirements: $data['editingRequirements'] ?? null,
             platformNotes: $data['platformNotes'],

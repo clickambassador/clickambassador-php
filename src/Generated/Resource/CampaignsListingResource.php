@@ -44,7 +44,7 @@ final class CampaignsListingResource
      *
      * Operation `campaigns.listing.update`: PUT /api/v1/campaigns/{id}/listing. Audience: business. Scopes: campaigns:write.
      *
-     * @param array{coverUrl?: string, gallery?: list<string>, highlights?: list<string>, faq?: list<array{question: string, answer: string}>, questions?: list<array{id: string, label: string, type: 'short_text'|'long_text'|'single_choice'|'link', options?: list<string>, required?: bool}>, welcomeMessage?: string, perks?: list<string>} $params
+     * @param array{coverUrl?: string, gallery?: list<string>, highlights?: list<string>, faq?: list<array{question: string, answer: string}>, questions?: list<array{id: string, label: string, type: 'short_text'|'long_text'|'single_choice'|'link'|'file', options?: list<string>, required?: bool}>, welcomeMessage?: string, perks?: list<string>} $params
      * @param RequestOptions $options
      *
      * @return Model\CampaignListing

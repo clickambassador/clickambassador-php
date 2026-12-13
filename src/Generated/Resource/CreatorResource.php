@@ -20,6 +20,8 @@ final class CreatorResource
     public readonly CreatorCampaignsResource $campaigns;
     public readonly CreatorParticipationsResource $participations;
     public readonly CreatorInvitationsResource $invitations;
+    public readonly CreatorDraftsResource $drafts;
+    public readonly CreatorUploadsResource $uploads;
     public readonly CreatorPublicationsResource $publications;
     public readonly CreatorAnalyticsResource $analytics;
     public readonly CreatorBalanceResource $balance;
@@ -39,6 +41,8 @@ final class CreatorResource
         $this->campaigns = new CreatorCampaignsResource($client);
         $this->participations = new CreatorParticipationsResource($client);
         $this->invitations = new CreatorInvitationsResource($client);
+        $this->drafts = new CreatorDraftsResource($client);
+        $this->uploads = new CreatorUploadsResource($client);
         $this->publications = new CreatorPublicationsResource($client);
         $this->analytics = new CreatorAnalyticsResource($client);
         $this->balance = new CreatorBalanceResource($client);

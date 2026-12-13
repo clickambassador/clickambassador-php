@@ -9,7 +9,7 @@ namespace ClickAmbassador\Generated\Model;
 final class CreatorCampaignOfferPresentationQuestionsItem
 {
     /**
-     * @param 'short_text'|'long_text'|'single_choice'|'link' $type
+     * @param 'short_text'|'long_text'|'single_choice'|'link'|'file' $type
      * @param list<string> $options
      * @param array<string, mixed> $raw the parsed JSON this object was built from
      */
