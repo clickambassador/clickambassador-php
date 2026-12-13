@@ -9,7 +9,7 @@ namespace ClickAmbassador\Generated\Model;
 final class ApiToken
 {
     /**
-     * @param 'organization'|'creator' $kind
+     * @param 'organization'|'creator'|'account' $kind
      * @param list<string> $scopes
      * @param array<string, mixed> $raw the parsed JSON this object was built from
      */

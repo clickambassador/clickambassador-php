@@ -12,5 +12,5 @@ final class Spec
     public const API_VERSION = '1.0.0';
 
     /** SHA-256 of openapi/openapi.json at generation time. */
-    public const SPEC_SHA256 = '3cb9ab61e424aaf9bafa20af25a173929965bc56a8891023e2b3871ad7887bc0';
+    public const SPEC_SHA256 = '7ddee763ab5fd287884af1b616aac2955edaffc6c8cedaac0e14f3cd021120dd';
 }
