@@ -15,6 +15,7 @@ final class PublicCreator
      * @param list<PublicCreatorSocialAccountsItem> $socialAccounts
      * @param 'open'|'limited'|'unavailable' $availability
      * @param list<'about'|'packages'|'portfolio'|'accounts'|'audience'|'reviews'|'links'> $sections The sections the creator shows, in their order; a hidden section's data is empty
+     * @param PublicCreatorAudience|null $audience Who watches, as the creator states it from their own platform analytics. Self-reported: Click Ambassador has not checked it
      * @param list<PublicCreatorLinksItem> $links
      * @param list<PublicCreatorPortfolioItem> $portfolio
      * @param list<PublicPackageSummary> $packages
@@ -41,6 +42,7 @@ final class PublicCreator
         public readonly ?CreatorRating $rating,
         public readonly array $sections,
         public readonly ?string $audienceNotes,
+        public readonly ?PublicCreatorAudience $audience,
         public readonly array $links,
         public readonly array $portfolio,
         public readonly array $packages,
@@ -74,6 +76,7 @@ final class PublicCreator
             rating: isset($data['rating']) ? CreatorRating::fromArray($data['rating']) : null,
             sections: $data['sections'],
             audienceNotes: $data['audienceNotes'] ?? null,
+            audience: isset($data['audience']) ? PublicCreatorAudience::fromArray($data['audience']) : null,
             links: array_values(array_map(static fn ($v) => PublicCreatorLinksItem::fromArray($v), $data['links'])),
             portfolio: array_values(array_map(static fn ($v) => PublicCreatorPortfolioItem::fromArray($v), $data['portfolio'])),
             packages: array_values(array_map(static fn ($v) => PublicPackageSummary::fromArray($v), $data['packages'])),

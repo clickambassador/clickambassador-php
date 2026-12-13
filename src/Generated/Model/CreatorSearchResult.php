@@ -12,6 +12,7 @@ final class CreatorSearchResult
      * @param list<string> $languages
      * @param list<string> $categories
      * @param list<string> $creatorTypes
+     * @param CreatorSearchResultAudience|null $audience Who watches, as the creator states it from their own platform analytics. Self-reported: Click Ambassador has not checked it
      * @param list<SocialAccount> $socialAccounts
      * @param 'prospect'|'contacted'|'interested'|'invitation_sent'|'registered'|'application_received'|'approved'|'active'|'inactive'|null $pipelineStatus
      * @param array<string, mixed> $raw the parsed JSON this object was built from
@@ -25,6 +26,7 @@ final class CreatorSearchResult
         public readonly array $languages,
         public readonly array $categories,
         public readonly array $creatorTypes,
+        public readonly ?CreatorSearchResultAudience $audience,
         public readonly array $socialAccounts,
         public readonly int $verifiedViews,
         public readonly ?string $pipelineStatus,
@@ -46,6 +48,7 @@ final class CreatorSearchResult
             languages: $data['languages'],
             categories: $data['categories'],
             creatorTypes: $data['creatorTypes'],
+            audience: isset($data['audience']) ? CreatorSearchResultAudience::fromArray($data['audience']) : null,
             socialAccounts: array_values(array_map(static fn ($v) => SocialAccount::fromArray($v), $data['socialAccounts'])),
             verifiedViews: $data['verifiedViews'],
             pipelineStatus: $data['pipelineStatus'] ?? null,

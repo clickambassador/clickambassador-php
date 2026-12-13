@@ -26,18 +26,18 @@ final class PublicationsResource
     }
 
     /**
-     * List the publications submitted to a clipping campaign
+     * List the clips creators posted: one campaign's, or the organization's whole library
      *
-     * Every clip creators submitted to one clipping campaign, with its views, what it has earned and who posted it. Filter by status: `submitted` and `pending_verification` are waiting for review. Reads only.
+     * With `campaignId`: every clip submitted to that clipping campaign, oldest first, with its views, what it has earned and who posted it. Without it: the organization's clip library across all campaigns, newest first, or most viewed first with `sort=views`. Filter by status (`submitted` and `pending_verification` are waiting for review), platform and `minViews`. Reads only.
      *
      * Operation `publications.list`: GET /api/v1/publications. Audience: business. Scopes: publications:read.
      *
-     * @param array{limit?: int, offset?: int, campaignId: string, status?: 'submitted'|'pending_verification'|'verified'|'rejected'|'restricted'|'removed'|'unavailable'} $params
+     * @param array{limit?: int, offset?: int, campaignId?: string, status?: 'submitted'|'pending_verification'|'verified'|'rejected'|'restricted'|'removed'|'unavailable', platform?: 'tiktok'|'instagram'|'youtube'|'facebook'|'x', minViews?: int, sort?: 'newest'|'views'} $params
      * @param RequestOptions $options
      *
      * @return Page<Model\PublicationWithCreator>
      */
-    public function list(array $params, array $options = []): Page
+    public function list(array $params = [], array $options = []): Page
     {
         return $this->client->request('publications.list', $params, $options);
     }

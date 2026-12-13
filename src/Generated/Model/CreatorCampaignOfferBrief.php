@@ -16,6 +16,9 @@ final class CreatorCampaignOfferBrief
      * @param list<string> $prohibitedClaims Things creators must not say
      * @param list<string> $angles Content angles creators can pick from, like "before and after" or "day in the life"
      * @param string|null $lengthGuidance How long a clip should be, like 15 to 45 seconds
+     * @param int|null $minSeconds Shortest clip accepted, in seconds; drafts are checked against it
+     * @param int|null $maxSeconds Longest clip accepted, in seconds; drafts are checked against it
+     * @param '9:16'|'16:9'|'1:1'|'4:5'|null $aspectRatio The frame a clip must have; drafts are checked against it
      * @param string|null $editingRequirements Captions, format, watermark and similar rules
      * @param array<string, mixed> $platformNotes A note per platform, keyed by platform name
      * @param string|null $disclosure The ad disclosure creators must use, like #ad
@@ -31,6 +34,9 @@ final class CreatorCampaignOfferBrief
         public readonly array $prohibitedClaims,
         public readonly array $angles,
         public readonly ?string $lengthGuidance,
+        public readonly ?int $minSeconds,
+        public readonly ?int $maxSeconds,
+        public readonly ?string $aspectRatio,
         public readonly ?string $editingRequirements,
         public readonly array $platformNotes,
         public readonly ?string $disclosure,
@@ -53,6 +59,9 @@ final class CreatorCampaignOfferBrief
             prohibitedClaims: $data['prohibitedClaims'],
             angles: $data['angles'],
             lengthGuidance: $data['lengthGuidance'] ?? null,
+            minSeconds: $data['minSeconds'] ?? null,
+            maxSeconds: $data['maxSeconds'] ?? null,
+            aspectRatio: $data['aspectRatio'] ?? null,
             editingRequirements: $data['editingRequirements'] ?? null,
             platformNotes: $data['platformNotes'],
             disclosure: $data['disclosure'] ?? null,

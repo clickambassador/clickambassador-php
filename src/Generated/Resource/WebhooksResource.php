@@ -17,8 +17,11 @@ use ClickAmbassador\Requester;
  */
 final class WebhooksResource
 {
+    public readonly WebhooksDeliveriesResource $deliveries;
+
     public function __construct(private readonly Requester $client)
     {
+        $this->deliveries = new WebhooksDeliveriesResource($client);
     }
 
     /**
@@ -44,7 +47,7 @@ final class WebhooksResource
      *
      * Operation `webhooks.create`: POST /api/v1/webhooks. Audience: business. Scopes: organization:write.
      *
-     * @param array{url: string, events?: list<'campaign.created'|'campaign.published'|'campaign.status_changed'|'campaign.budget_threshold'|'creator.invited'|'creator.applied'|'creator.approved'|'creator.rejected'|'participation.activated'|'participation.suspended'|'draft.submitted'|'draft.decided'|'publication.submitted'|'publication.verified'|'publication.rejected'|'publication.metrics.updated'|'referral.link.created'|'conversion.recorded'|'commission.approved'|'commission.reversed'|'earning.created'|'payout.requested'|'payout.completed'|'payout.failed'|'order.requested'|'order.accepted'|'order.declined'|'order.delivered'|'order.revision_requested'|'order.completed'|'order.cancelled'|'review.created'|'fraud.alert_opened'|'dispute.opened'|'dispute.resolved'>} $params
+     * @param array{url: string, events?: list<'campaign.created'|'campaign.published'|'campaign.status_changed'|'campaign.budget_threshold'|'campaign.topup_failed'|'invoice.issued'|'invoice.paid'|'invoice.overdue'|'creator.invited'|'creator.applied'|'creator.approved'|'creator.rejected'|'participation.activated'|'participation.suspended'|'draft.submitted'|'draft.decided'|'publication.submitted'|'publication.verified'|'publication.rejected'|'publication.metrics.updated'|'referral.link.created'|'conversion.recorded'|'commission.approved'|'commission.reversed'|'earning.created'|'payout.requested'|'payout.completed'|'payout.failed'|'order.requested'|'order.accepted'|'order.declined'|'order.delivered'|'order.revision_requested'|'order.completed'|'order.cancelled'|'review.created'|'fraud.alert_opened'|'dispute.opened'|'dispute.resolved'>} $params
      * @param RequestOptions $options
      *
      * @return Model\WebhookWithSecret
@@ -52,6 +55,23 @@ final class WebhooksResource
     public function create(array $params, array $options = []): Model\WebhookWithSecret
     {
         return $this->client->request('webhooks.create', $params, $options);
+    }
+
+    /**
+     * Change, pause or resume a webhook address
+     *
+     * Another https address, other event types (an empty list means all), or `enabled`: false pauses the address, true resumes it and starts its failure count again. An address is paused by itself after 25 failed attempts in a row (`disabledAt`, `disabledReason`); events that happened while it was paused are not sent later.
+     *
+     * Operation `webhooks.update`: PATCH /api/v1/webhooks/{id}. Audience: business. Scopes: organization:write.
+     *
+     * @param array{url?: string, events?: list<'campaign.created'|'campaign.published'|'campaign.status_changed'|'campaign.budget_threshold'|'campaign.topup_failed'|'invoice.issued'|'invoice.paid'|'invoice.overdue'|'creator.invited'|'creator.applied'|'creator.approved'|'creator.rejected'|'participation.activated'|'participation.suspended'|'draft.submitted'|'draft.decided'|'publication.submitted'|'publication.verified'|'publication.rejected'|'publication.metrics.updated'|'referral.link.created'|'conversion.recorded'|'commission.approved'|'commission.reversed'|'earning.created'|'payout.requested'|'payout.completed'|'payout.failed'|'order.requested'|'order.accepted'|'order.declined'|'order.delivered'|'order.revision_requested'|'order.completed'|'order.cancelled'|'review.created'|'fraud.alert_opened'|'dispute.opened'|'dispute.resolved'>, enabled?: bool} $params
+     * @param RequestOptions $options
+     *
+     * @return Model\WebhooksUpdateResult
+     */
+    public function update(string $id, array $params = [], array $options = []): Model\WebhooksUpdateResult
+    {
+        return $this->client->request('webhooks.update', ['id' => $id] + $params, $options);
     }
 
     /**
@@ -68,5 +88,37 @@ final class WebhooksResource
     public function delete(string $id, array $options = []): Model\WebhooksDeleteResult
     {
         return $this->client->request('webhooks.delete', ['id' => $id], $options);
+    }
+
+    /**
+     * Replace a webhook address's signing secret
+     *
+     * The answer carries the new secret, once. The old one stops verifying immediately, so update the receiver straight away.
+     *
+     * Operation `webhooks.rotate_secret`: POST /api/v1/webhooks/{id}/rotate-secret. Audience: business. Scopes: organization:write.
+     *
+     * @param RequestOptions $options
+     *
+     * @return Model\WebhookWithSecret
+     */
+    public function rotateSecret(string $id, array $options = []): Model\WebhookWithSecret
+    {
+        return $this->client->request('webhooks.rotate_secret', ['id' => $id], $options);
+    }
+
+    /**
+     * Send a test event to a webhook address
+     *
+     * Posts `{id, type: "webhook.test", data}` to the address now, signed like every delivery, and answers with what came back: `ok` (a 2xx status), `status`, or `error` when the address did not answer. Works on a paused address too; it is not counted as a delivery or a failure.
+     *
+     * Operation `webhooks.test`: POST /api/v1/webhooks/{id}/test. Audience: business. Scopes: organization:write.
+     *
+     * @param RequestOptions $options
+     *
+     * @return Model\WebhooksTestResult
+     */
+    public function test(string $id, array $options = []): Model\WebhooksTestResult
+    {
+        return $this->client->request('webhooks.test', ['id' => $id], $options);
     }
 }

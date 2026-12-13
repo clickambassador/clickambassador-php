@@ -25,6 +25,7 @@ abstract class Resources implements Requester
     public readonly Resource\ConversionsResource $conversions;
     public readonly Resource\EarningsResource $earnings;
     public readonly Resource\PayoutsResource $payouts;
+    public readonly Resource\InvoicesResource $invoices;
     public readonly Resource\DisputesResource $disputes;
     public readonly Resource\AnalyticsResource $analytics;
     public readonly Resource\CreatorsResource $creators;
@@ -33,6 +34,7 @@ abstract class Resources implements Requester
     public readonly Resource\SavedSearchesResource $savedSearches;
     public readonly Resource\RulesResource $rules;
     public readonly Resource\WebhooksResource $webhooks;
+    public readonly Resource\SandboxResource $sandbox;
     public readonly Resource\AssetsResource $assets;
     public readonly Resource\ConversationsResource $conversations;
     public readonly Resource\MessagesResource $messages;
@@ -72,6 +74,7 @@ abstract class Resources implements Requester
         $this->conversions = new Resource\ConversionsResource($this);
         $this->earnings = new Resource\EarningsResource($this);
         $this->payouts = new Resource\PayoutsResource($this);
+        $this->invoices = new Resource\InvoicesResource($this);
         $this->disputes = new Resource\DisputesResource($this);
         $this->analytics = new Resource\AnalyticsResource($this);
         $this->creators = new Resource\CreatorsResource($this);
@@ -80,6 +83,7 @@ abstract class Resources implements Requester
         $this->savedSearches = new Resource\SavedSearchesResource($this);
         $this->rules = new Resource\RulesResource($this);
         $this->webhooks = new Resource\WebhooksResource($this);
+        $this->sandbox = new Resource\SandboxResource($this);
         $this->assets = new Resource\AssetsResource($this);
         $this->conversations = new Resource\ConversationsResource($this);
         $this->messages = new Resource\MessagesResource($this);

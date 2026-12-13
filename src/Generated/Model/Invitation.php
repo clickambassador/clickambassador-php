@@ -9,6 +9,7 @@ namespace ClickAmbassador\Generated\Model;
 final class Invitation
 {
     /**
+     * @param list<int> $followUpDays
      * @param 'pending'|'accepted'|'revoked'|'expired' $status
      * @param array<string, mixed> $raw the parsed JSON this object was built from
      */
@@ -19,6 +20,8 @@ final class Invitation
         public readonly ?string $creatorId,
         public readonly ?string $email,
         public readonly ?string $message,
+        public readonly array $followUpDays,
+        public readonly int $followUpsSent,
         public readonly string $status,
         public readonly ?string $expiresAt,
         public readonly ?string $createdBy,
@@ -39,6 +42,8 @@ final class Invitation
             creatorId: $data['creatorId'] ?? null,
             email: $data['email'] ?? null,
             message: $data['message'] ?? null,
+            followUpDays: $data['followUpDays'],
+            followUpsSent: $data['followUpsSent'],
             status: $data['status'],
             expiresAt: $data['expiresAt'] ?? null,
             createdBy: $data['createdBy'] ?? null,

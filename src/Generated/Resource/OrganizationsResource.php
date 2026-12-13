@@ -44,7 +44,7 @@ final class OrganizationsResource
      *
      * Operation `organizations.create`: POST /api/v1/organizations. Audience: any. Scopes: organizations:write.
      *
-     * @param array{name: string, website?: string, industry?: string, description?: string, logoUrl?: string, country?: string, contactEmail?: string, brandName?: string} $params
+     * @param array{name: string, website?: string, industry?: string, description?: string, logoUrl?: string, country?: string, contactEmail?: string, brandName?: string, sandbox?: bool} $params
      * @param RequestOptions $options
      *
      * @return Model\AccountOrganization
