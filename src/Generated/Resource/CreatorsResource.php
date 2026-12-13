@@ -36,7 +36,7 @@ final class CreatorsResource
      *
      * Operation `creators.search`: GET /api/v1/creators. Audience: business. Scopes: creators:read.
      *
-     * @param array{platform?: 'tiktok'|'instagram'|'youtube'|'facebook'|'x', username?: string, category?: string, minFollowers?: int, maxFollowers?: int, verifiedFollowersOnly?: bool, country?: string, language?: string, verified?: bool, minVerifiedViews?: int, minCompletedCampaigns?: int, page?: int, pageSize?: int} $params
+     * @param array{platform?: 'tiktok'|'instagram'|'youtube'|'facebook'|'x', username?: string, category?: string, minFollowers?: int, maxFollowers?: int, verifiedFollowersOnly?: bool, country?: string, audienceCountry?: string, minAudiencePercent?: int, language?: string, verified?: bool, minVerifiedViews?: int, minCompletedCampaigns?: int, page?: int, pageSize?: int} $params
      * @param RequestOptions $options
      *
      * @return Page<Model\CreatorSearchResult>

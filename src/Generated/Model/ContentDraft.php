@@ -12,7 +12,8 @@ final class ContentDraft
      * @param 'tiktok'|'instagram'|'youtube'|'facebook'|'x' $platform
      * @param 'pending'|'changes_requested'|'approved'|'rejected' $status
      * @param list<ContentDraftRoundsItem> $rounds Every version the creator sent with the answer it got, oldest first; the last is the current one
-     * @param list<ContentDraftChecksItem> $checks The current caption and hashtags against the brief: mentions, hashtags, disclosure, prohibited claims
+     * @param list<ContentDraftChecksItem> $checks The current version against the brief: mentions, hashtags, disclosure, prohibited claims (word for word, and by meaning where a reader is configured), length and frame
+     * @param ContentDraftPostMatch|null $postMatch The published post compared with this draft (hashtags, length), where the platform lets the post be read; null until then. Not ok: the publication waits for a reviewer and earns nothing meanwhile
      * @param array<string, mixed> $raw the parsed JSON this object was built from
      */
     public function __construct(
@@ -25,6 +26,7 @@ final class ContentDraft
         public readonly array $rounds,
         public readonly array $checks,
         public readonly ?string $publicationId,
+        public readonly ?ContentDraftPostMatch $postMatch,
         public readonly string $submittedAt,
         public readonly ?string $decidedAt,
         public readonly string $createdAt,
@@ -50,6 +52,7 @@ final class ContentDraft
             rounds: array_values(array_map(static fn ($v) => ContentDraftRoundsItem::fromArray($v), $data['rounds'])),
             checks: array_values(array_map(static fn ($v) => ContentDraftChecksItem::fromArray($v), $data['checks'])),
             publicationId: $data['publicationId'] ?? null,
+            postMatch: isset($data['postMatch']) ? ContentDraftPostMatch::fromArray($data['postMatch']) : null,
             submittedAt: $data['submittedAt'],
             decidedAt: $data['decidedAt'] ?? null,
             createdAt: $data['createdAt'],

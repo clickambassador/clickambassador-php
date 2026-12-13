@@ -11,6 +11,7 @@ final class PublicationWithCreator
     /**
      * @param 'tiktok'|'instagram'|'youtube'|'facebook'|'x' $platform
      * @param 'submitted'|'pending_verification'|'verified'|'rejected'|'restricted'|'removed'|'unavailable' $status
+     * @param string|null $campaignName In the library listing
      * @param array<string, mixed> $raw the parsed JSON this object was built from
      */
     public function __construct(
@@ -35,6 +36,7 @@ final class PublicationWithCreator
         public readonly string $creatorName,
         public readonly string $creatorUsername,
         public readonly ?string $accountHandle,
+        public readonly ?string $campaignName,
         public readonly array $raw = [],
     ) {
     }
@@ -66,6 +68,7 @@ final class PublicationWithCreator
             creatorName: $data['creatorName'],
             creatorUsername: $data['creatorUsername'],
             accountHandle: $data['accountHandle'] ?? null,
+            campaignName: $data['campaignName'] ?? null,
             raw: $data,
         );
     }

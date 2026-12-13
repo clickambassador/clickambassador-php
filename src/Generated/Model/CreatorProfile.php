@@ -13,6 +13,7 @@ final class CreatorProfile
      * @param list<string> $categories Niches: category slugs, and the creator's own tags
      * @param list<'tiktok'|'instagram'|'youtube'|'facebook'|'x'> $preferredPlatforms
      * @param list<string> $creatorTypes
+     * @param CreatorProfileAudience|null $audience Who watches, as the creator states it from their own platform analytics. Self-reported: Click Ambassador has not checked it
      * @param 'open'|'limited'|'unavailable' $availability
      * @param list<CreatorProfileLinksItem> $links
      * @param list<string> $featuredAccountIds
@@ -37,6 +38,7 @@ final class CreatorProfile
         public readonly array $preferredPlatforms,
         public readonly array $creatorTypes,
         public readonly ?string $audienceNotes,
+        public readonly ?CreatorProfileAudience $audience,
         public readonly string $availability,
         public readonly array $links,
         public readonly CreatorProfileSections $sections,
@@ -70,6 +72,7 @@ final class CreatorProfile
             preferredPlatforms: $data['preferredPlatforms'],
             creatorTypes: $data['creatorTypes'],
             audienceNotes: $data['audienceNotes'] ?? null,
+            audience: isset($data['audience']) ? CreatorProfileAudience::fromArray($data['audience']) : null,
             availability: $data['availability'],
             links: array_values(array_map(static fn ($v) => CreatorProfileLinksItem::fromArray($v), $data['links'])),
             sections: CreatorProfileSections::fromArray($data['sections']),

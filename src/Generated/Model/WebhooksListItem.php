@@ -10,6 +10,7 @@ final class WebhooksListItem
 {
     /**
      * @param list<string> $events
+     * @param int $failures Failed attempts in a row; 25 pause the address
      * @param array<string, mixed> $raw the parsed JSON this object was built from
      */
     public function __construct(
@@ -17,6 +18,9 @@ final class WebhooksListItem
         public readonly string $orgId,
         public readonly string $url,
         public readonly array $events,
+        public readonly int $failures,
+        public readonly ?string $disabledAt,
+        public readonly ?string $disabledReason,
         public readonly string $createdAt,
         public readonly array $raw = [],
     ) {
@@ -32,6 +36,9 @@ final class WebhooksListItem
             orgId: $data['orgId'],
             url: $data['url'],
             events: $data['events'],
+            failures: $data['failures'],
+            disabledAt: $data['disabledAt'] ?? null,
+            disabledReason: $data['disabledReason'] ?? null,
             createdAt: $data['createdAt'],
             raw: $data,
         );

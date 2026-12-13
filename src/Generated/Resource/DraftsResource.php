@@ -105,4 +105,21 @@ final class DraftsResource
     {
         return $this->client->request('drafts.reject', ['id' => $id] + $params, $options);
     }
+
+    /**
+     * Give several drafts the same answer
+     *
+     * Approves, sends back or rejects up to 100 pending drafts of the organization in one call, with one note for all (required unless approving). Each draft is answered by itself: `results` says which went through and why another did not (already answered, the revision limit); an id that is not one of the organization's drafts fails the whole call with 404. Approving pays a campaign's sample fee where one is set.
+     *
+     * Operation `drafts.bulk_review`: POST /api/v1/drafts/bulk-review. Audience: business. Scopes: publications:write.
+     *
+     * @param array{note?: string, comments?: list<array{atSeconds?: int|float, text: string}>, draftIds: list<string>, decision: 'approve'|'request_changes'|'reject'} $params
+     * @param RequestOptions $options
+     *
+     * @return Model\DraftsBulkReviewResult
+     */
+    public function bulkReview(array $params, array $options = []): Model\DraftsBulkReviewResult
+    {
+        return $this->client->request('drafts.bulk_review', $params, $options);
+    }
 }

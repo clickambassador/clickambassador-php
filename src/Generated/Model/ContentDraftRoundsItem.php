@@ -10,6 +10,7 @@ final class ContentDraftRoundsItem
 {
     /**
      * @param list<string> $hashtags
+     * @param int|float|null $durationSeconds Length of the video, as the upload stated it
      * @param 'approve'|'request_changes'|'reject'|null $decision
      * @param list<ContentDraftRoundsItemCommentsItem>|null $comments
      * @param 'review'|'deadline'|null $by `deadline`: approved because the review deadline passed
@@ -22,6 +23,9 @@ final class ContentDraftRoundsItem
         public readonly array $hashtags,
         public readonly ?string $note,
         public readonly string $submittedAt,
+        public readonly int|float|null $durationSeconds,
+        public readonly ?int $width,
+        public readonly ?int $height,
         public readonly ?string $decision,
         public readonly ?string $feedback,
         public readonly ?array $comments,
@@ -43,6 +47,9 @@ final class ContentDraftRoundsItem
             hashtags: $data['hashtags'],
             note: $data['note'] ?? null,
             submittedAt: $data['submittedAt'],
+            durationSeconds: $data['durationSeconds'] ?? null,
+            width: $data['width'] ?? null,
+            height: $data['height'] ?? null,
             decision: $data['decision'] ?? null,
             feedback: $data['feedback'] ?? null,
             comments: isset($data['comments']) ? array_values(array_map(static fn ($v) => ContentDraftRoundsItemCommentsItem::fromArray($v), $data['comments'])) : null,

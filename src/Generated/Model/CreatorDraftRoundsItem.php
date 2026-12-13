@@ -10,6 +10,7 @@ final class CreatorDraftRoundsItem
 {
     /**
      * @param list<string> $hashtags
+     * @param int|float|null $durationSeconds Length of the video, as the upload stated it
      * @param 'approve'|'request_changes'|'reject'|null $decision
      * @param string|null $feedback The reviewer's note
      * @param list<CreatorDraftRoundsItemCommentsItem>|null $comments
@@ -23,6 +24,9 @@ final class CreatorDraftRoundsItem
         public readonly array $hashtags,
         public readonly ?string $note,
         public readonly string $submittedAt,
+        public readonly int|float|null $durationSeconds,
+        public readonly ?int $width,
+        public readonly ?int $height,
         public readonly ?string $decision,
         public readonly ?string $feedback,
         public readonly ?array $comments,
@@ -44,6 +48,9 @@ final class CreatorDraftRoundsItem
             hashtags: $data['hashtags'],
             note: $data['note'] ?? null,
             submittedAt: $data['submittedAt'],
+            durationSeconds: $data['durationSeconds'] ?? null,
+            width: $data['width'] ?? null,
+            height: $data['height'] ?? null,
             decision: $data['decision'] ?? null,
             feedback: $data['feedback'] ?? null,
             comments: isset($data['comments']) ? array_values(array_map(static fn ($v) => CreatorDraftRoundsItemCommentsItem::fromArray($v), $data['comments'])) : null,
