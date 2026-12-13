@@ -18,8 +18,11 @@ use ClickAmbassador\Requester;
  */
 final class CreatorPublicationsResource
 {
+    public readonly CreatorPublicationsAdCodeResource $adCode;
+
     public function __construct(private readonly Requester $client)
     {
+        $this->adCode = new CreatorPublicationsAdCodeResource($client);
     }
 
     /**
@@ -46,12 +49,12 @@ final class CreatorPublicationsResource
      *
      * Operation `creator.publications.submit`: POST /api/v1/creator/publications. Audience: creator. Scopes: content:write. Supports the option 'dryRun' => true.
      *
-     * @param array{campaignId: string, socialAccountId: string, url: string, description?: string, evidenceUrl?: string, draftId?: string} $params
+     * @param array{campaignId: string, socialAccountId: string, url: string, description?: string, evidenceUrl?: string, angle?: string, draftId?: string} $params
      * @param RequestOptions $options
      *
-     * @return Model\CreatorPublicationRow
+     * @return Model\CreatorPublicationsSubmitResult
      */
-    public function submit(array $params, array $options = []): Model\CreatorPublicationRow
+    public function submit(array $params, array $options = []): Model\CreatorPublicationsSubmitResult
     {
         return $this->client->request('creator.publications.submit', $params, $options);
     }
@@ -82,9 +85,9 @@ final class CreatorPublicationsResource
      * @param array{description?: string, evidenceUrl?: string} $params
      * @param RequestOptions $options
      *
-     * @return Model\CreatorPublicationRow
+     * @return Model\CreatorPublicationsUpdateResult
      */
-    public function update(string $id, array $params = [], array $options = []): Model\CreatorPublicationRow
+    public function update(string $id, array $params = [], array $options = []): Model\CreatorPublicationsUpdateResult
     {
         return $this->client->request('creator.publications.update', ['id' => $id] + $params, $options);
     }

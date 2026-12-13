@@ -11,6 +11,9 @@ final class PublicationDetail
     /**
      * @param 'tiktok'|'instagram'|'youtube'|'facebook'|'x' $platform
      * @param 'submitted'|'pending_verification'|'verified'|'rejected'|'restricted'|'removed'|'unavailable' $status
+     * @param string|null $angle Which of the brief's angles the clip takes, when the creator said
+     * @param string|null $adCode The creator's authorization to run the clip as a paid ad (a TikTok Spark Ads code, a Meta partnership ad code), in a campaign whose `config.rights.paidAds` is on
+     * @param string|null $duplicateOfId The earlier publication this is the same video as (by the same creator on another account, or by another creator in the campaign). The first post of a video counts; a later one waits in `pending_verification` with a `duplicate_clip` fraud alert until a reviewer decides. Detected where the platform publishes pictures of the video (YouTube)
      * @param list<PublicationDetailHistoryItem> $history
      * @param list<PublicationDetailDailyItem> $daily
      * @param array<string, mixed> $raw the parsed JSON this object was built from
@@ -34,6 +37,10 @@ final class PublicationDetail
         public readonly ?string $verifiedAt,
         public readonly ?string $lastSyncedAt,
         public readonly ?string $syncError,
+        public readonly ?string $angle,
+        public readonly ?string $adCode,
+        public readonly ?string $adCodeAt,
+        public readonly ?string $duplicateOfId,
         public readonly string $campaignName,
         public readonly string $currency,
         public readonly array $history,
@@ -66,6 +73,10 @@ final class PublicationDetail
             verifiedAt: $data['verifiedAt'] ?? null,
             lastSyncedAt: $data['lastSyncedAt'] ?? null,
             syncError: $data['syncError'] ?? null,
+            angle: $data['angle'] ?? null,
+            adCode: $data['adCode'] ?? null,
+            adCodeAt: $data['adCodeAt'] ?? null,
+            duplicateOfId: $data['duplicateOfId'] ?? null,
             campaignName: $data['campaignName'],
             currency: $data['currency'],
             history: array_values(array_map(static fn ($v) => PublicationDetailHistoryItem::fromArray($v), $data['history'])),

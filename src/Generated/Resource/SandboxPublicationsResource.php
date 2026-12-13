@@ -31,9 +31,9 @@ final class SandboxPublicationsResource
      * @param array{campaignId: string, creatorId: string, platform: 'tiktok'|'instagram'|'youtube'|'facebook'|'x', views?: int, draftId?: string} $params
      * @param RequestOptions $options
      *
-     * @return Model\Publication
+     * @return Model\SandboxPublicationsSubmitResult
      */
-    public function submit(array $params, array $options = []): Model\Publication
+    public function submit(array $params, array $options = []): Model\SandboxPublicationsSubmitResult
     {
         return $this->client->request('sandbox.publications.submit', $params, $options);
     }
@@ -48,9 +48,9 @@ final class SandboxPublicationsResource
      * @param array{views: int, removed?: bool} $params
      * @param RequestOptions $options
      *
-     * @return Model\Publication
+     * @return Model\SandboxPublicationsSetViewsResult
      */
-    public function setViews(string $id, array $params, array $options = []): Model\Publication
+    public function setViews(string $id, array $params, array $options = []): Model\SandboxPublicationsSetViewsResult
     {
         return $this->client->request('sandbox.publications.set_views', ['id' => $id] + $params, $options);
     }

@@ -10,12 +10,14 @@ final class CreatorDraftPostMatch
 {
     /**
      * @param list<string> $problems
+     * @param 'match'|'differ'|'unread'|null $frames The video itself, where the platform publishes pictures of it (YouTube): `match` when those pictures are moments of the approved draft, `differ` when they are not (a problem), `unread` when the draft is a link to a page and not a video file; absent where the platform gives no pictures
      * @param array<string, mixed> $raw the parsed JSON this object was built from
      */
     public function __construct(
         public readonly string $checkedAt,
         public readonly bool $ok,
         public readonly array $problems,
+        public readonly ?string $frames,
         public readonly array $raw = [],
     ) {
     }
@@ -29,6 +31,7 @@ final class CreatorDraftPostMatch
             checkedAt: $data['checkedAt'],
             ok: $data['ok'],
             problems: $data['problems'],
+            frames: $data['frames'] ?? null,
             raw: $data,
         );
     }

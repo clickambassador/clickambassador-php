@@ -19,11 +19,13 @@ final class OrganizationResource
 {
     public readonly OrganizationPageResource $page;
     public readonly OrganizationCampaignDefaultsResource $campaignDefaults;
+    public readonly OrganizationAiKeyResource $aiKey;
 
     public function __construct(private readonly Requester $client)
     {
         $this->page = new OrganizationPageResource($client);
         $this->campaignDefaults = new OrganizationCampaignDefaultsResource($client);
+        $this->aiKey = new OrganizationAiKeyResource($client);
     }
 
     /**
