@@ -42,7 +42,7 @@ final class AssetsResource
     /**
      * Add an asset by its address
      *
-     * Adds a file or a piece of copy to the library, or to one campaign when `campaignId` is given; creators with access see it at once. The asset is linked by URL. Free.
+     * Adds a file or a piece of copy to the library, or to one campaign when `campaignId` is given; creators with access see it at once. The asset is linked by URL; to store the file here first, see assets.upload_url. Free.
      *
      * Operation `assets.create`: POST /api/v1/assets. Audience: business. Scopes: content:write.
      *
@@ -54,6 +54,23 @@ final class AssetsResource
     public function create(array $params, array $options = []): Model\Asset
     {
         return $this->client->request('assets.create', $params, $options);
+    }
+
+    /**
+     * Get an address to upload a file to
+     *
+     * To store a file (a raw video, an image, a logo) with Click Ambassador: call this, send the file with `PUT uploadUrl` and exactly the returned `headers` within the hour, then call assets.create with the returned `url`. Nothing is listed for creators until assets.create. Answers `unsupported` on a server without file storage. Free.
+     *
+     * Operation `assets.upload_url`: POST /api/v1/assets/upload-url. Audience: business. Scopes: content:write.
+     *
+     * @param array{fileName: string, contentType: string} $params
+     * @param RequestOptions $options
+     *
+     * @return Model\AssetUpload
+     */
+    public function uploadUrl(array $params, array $options = []): Model\AssetUpload
+    {
+        return $this->client->request('assets.upload_url', $params, $options);
     }
 
     /**

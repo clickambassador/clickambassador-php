@@ -57,7 +57,7 @@ final class Type
 
     public function nullable(): self
     {
-        if ($this->native === 'mixed') {
+        if ($this->isNullable()) {
             return $this;
         }
         $native = str_contains($this->native, '|') ? $this->native . '|null' : '?' . $this->native;

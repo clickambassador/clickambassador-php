@@ -20,6 +20,7 @@ abstract class Resources implements Requester
     public readonly Resource\CampaignsResource $campaigns;
     public readonly Resource\ParticipationsResource $participations;
     public readonly Resource\InvitationsResource $invitations;
+    public readonly Resource\DraftsResource $drafts;
     public readonly Resource\PublicationsResource $publications;
     public readonly Resource\ConversionsResource $conversions;
     public readonly Resource\EarningsResource $earnings;
@@ -31,6 +32,7 @@ abstract class Resources implements Requester
     public readonly Resource\CreatorListsResource $creatorLists;
     public readonly Resource\SavedSearchesResource $savedSearches;
     public readonly Resource\RulesResource $rules;
+    public readonly Resource\WebhooksResource $webhooks;
     public readonly Resource\AssetsResource $assets;
     public readonly Resource\ConversationsResource $conversations;
     public readonly Resource\MessagesResource $messages;
@@ -65,6 +67,7 @@ abstract class Resources implements Requester
         $this->campaigns = new Resource\CampaignsResource($this);
         $this->participations = new Resource\ParticipationsResource($this);
         $this->invitations = new Resource\InvitationsResource($this);
+        $this->drafts = new Resource\DraftsResource($this);
         $this->publications = new Resource\PublicationsResource($this);
         $this->conversions = new Resource\ConversionsResource($this);
         $this->earnings = new Resource\EarningsResource($this);
@@ -76,6 +79,7 @@ abstract class Resources implements Requester
         $this->creatorLists = new Resource\CreatorListsResource($this);
         $this->savedSearches = new Resource\SavedSearchesResource($this);
         $this->rules = new Resource\RulesResource($this);
+        $this->webhooks = new Resource\WebhooksResource($this);
         $this->assets = new Resource\AssetsResource($this);
         $this->conversations = new Resource\ConversationsResource($this);
         $this->messages = new Resource\MessagesResource($this);
