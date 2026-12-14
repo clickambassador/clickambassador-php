@@ -10,10 +10,12 @@ final class CampaignsRefundResult
 {
     /**
      * @param int $refundedCents Integer cents
+     * @param list<CampaignsRefundResultRefundsItem> $refunds One entry per card or bank payment refunded at the payment provider, newest payment first. Empty for test money and when nothing was sent
      * @param array<string, mixed> $raw the parsed JSON this object was built from
      */
     public function __construct(
         public readonly int $refundedCents,
+        public readonly array $refunds,
         public readonly array $raw = [],
     ) {
     }
@@ -25,6 +27,7 @@ final class CampaignsRefundResult
     {
         return new self(
             refundedCents: $data['refundedCents'],
+            refunds: array_values(array_map(static fn ($v) => CampaignsRefundResultRefundsItem::fromArray($v), $data['refunds'])),
             raw: $data,
         );
     }

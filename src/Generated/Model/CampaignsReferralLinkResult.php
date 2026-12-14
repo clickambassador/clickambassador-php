@@ -13,10 +13,10 @@ final class CampaignsReferralLinkResult
      * @param 'draft'|'pending_review'|'scheduled'|'active'|'paused'|'budget_exhausted'|'completed'|'cancelled'|'archived' $status
      * @param 'public'|'application'|'invite_only' $accessMode
      * @param list<string> $platforms
-     * @param array<string, mixed> $eligibility
-     * @param array<string, mixed> $config Compensation and program settings. A connected program's credentials are reduced to their kind; secrets never leave the server
-     * @param array<string, mixed> $brief
-     * @param array<string, mixed> $presentation
+     * @param CampaignsReferralLinkResultEligibility $eligibility Who may join. Every field is optional; an empty object lets anyone in
+     * @param mixed $config Compensation and program settings, by campaign type. A connected program's credentials are reduced to their kind; secrets never leave the server
+     * @param CampaignsReferralLinkResultBrief $brief The creative brief creators work from. Publishing needs `objective`
+     * @param CampaignsReferralLinkResultPresentation $presentation The listing: cover, gallery, highlights, FAQ, application questions and perks (campaigns.listing.update)
      * @param 'manual'|'moderation'|'payment_failed'|null $pausedReason Why a `paused` campaign is paused: `manual` (a member paused it), `moderation` (Click Ambassador did; `moderationNote` says why), `payment_failed` (an invoice of the organization is overdue). Null in every other status; a campaign out of money is `budget_exhausted`, not paused
      * @param string|null $pausedBy The user who paused it; null when it was paused automatically
      * @param int $entered Creators entered in the referral program by this call
@@ -33,14 +33,15 @@ final class CampaignsReferralLinkResult
         public readonly string $status,
         public readonly bool $sandbox,
         public readonly string $accessMode,
+        public readonly bool $listed,
         public readonly ?string $startsAt,
         public readonly ?string $endsAt,
         public readonly array $platforms,
         public readonly ?string $industry,
-        public readonly array $eligibility,
-        public readonly array $config,
-        public readonly array $brief,
-        public readonly array $presentation,
+        public readonly CampaignsReferralLinkResultEligibility $eligibility,
+        public readonly mixed $config,
+        public readonly CampaignsReferralLinkResultBrief $brief,
+        public readonly CampaignsReferralLinkResultPresentation $presentation,
         public readonly string $currency,
         public readonly int $budgetCents,
         public readonly int $earnedCents,
@@ -73,14 +74,15 @@ final class CampaignsReferralLinkResult
             status: $data['status'],
             sandbox: $data['sandbox'],
             accessMode: $data['accessMode'],
+            listed: $data['listed'],
             startsAt: $data['startsAt'] ?? null,
             endsAt: $data['endsAt'] ?? null,
             platforms: $data['platforms'],
             industry: $data['industry'] ?? null,
-            eligibility: $data['eligibility'],
-            config: $data['config'],
-            brief: $data['brief'],
-            presentation: $data['presentation'],
+            eligibility: CampaignsReferralLinkResultEligibility::fromArray($data['eligibility']),
+            config: $data['config'] ?? null,
+            brief: CampaignsReferralLinkResultBrief::fromArray($data['brief']),
+            presentation: CampaignsReferralLinkResultPresentation::fromArray($data['presentation']),
             currency: $data['currency'],
             budgetCents: $data['budgetCents'],
             earnedCents: $data['earnedCents'],

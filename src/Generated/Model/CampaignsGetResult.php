@@ -9,11 +9,13 @@ namespace ClickAmbassador\Generated\Model;
 final class CampaignsGetResult
 {
     /**
+     * @param string|null $partOf On an ambassador campaign: the listed clipping campaign that enters its creators in this program (campaigns.referral.link). While set, the marketplace shows this program inside that campaign and not as its own card; its address still opens. Null otherwise
      * @param array<string, mixed> $participantsByStatus Participant count per participation status; statuses with none are absent
      * @param array<string, mixed> $raw the parsed JSON this object was built from
      */
     public function __construct(
         public readonly Campaign $campaign,
+        public readonly ?string $partOf,
         public readonly ?Brand $brand,
         public readonly CampaignsGetResultBudget $budget,
         public readonly array $participantsByStatus,
@@ -28,6 +30,7 @@ final class CampaignsGetResult
     {
         return new self(
             campaign: Campaign::fromArray($data['campaign']),
+            partOf: $data['partOf'] ?? null,
             brand: isset($data['brand']) ? Brand::fromArray($data['brand']) : null,
             budget: CampaignsGetResultBudget::fromArray($data['budget']),
             participantsByStatus: $data['participantsByStatus'],

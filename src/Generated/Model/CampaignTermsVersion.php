@@ -9,7 +9,7 @@ namespace ClickAmbassador\Generated\Model;
 final class CampaignTermsVersion
 {
     /**
-     * @param array<string, mixed> $config The whole campaign config as of this version
+     * @param mixed $config The whole campaign config as of this version
      * @param 'initial'|'edit'|'raise'|'cut' $kind `initial`: the terms the campaign was published with. `edit`: changed while nobody had joined. `raise`: better for creators, in force at once. `cut`: in force after its notice period
      * @param array<string, mixed> $changes Each changed field, before and after
      * @param array<string, mixed> $raw the parsed JSON this object was built from
@@ -18,7 +18,7 @@ final class CampaignTermsVersion
         public readonly string $id,
         public readonly string $campaignId,
         public readonly int $version,
-        public readonly array $config,
+        public readonly mixed $config,
         public readonly string $kind,
         public readonly array $changes,
         public readonly string $effectiveAt,
@@ -38,7 +38,7 @@ final class CampaignTermsVersion
             id: $data['id'],
             campaignId: $data['campaignId'],
             version: $data['version'],
-            config: $data['config'],
+            config: $data['config'] ?? null,
             kind: $data['kind'],
             changes: $data['changes'],
             effectiveAt: $data['effectiveAt'],

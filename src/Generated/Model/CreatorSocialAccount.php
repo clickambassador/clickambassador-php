@@ -13,9 +13,7 @@ final class CreatorSocialAccount
      * @param bool $followersVerified False: the number was typed by the creator and is not checked
      * @param 'none'|'oauth'|'bio_code'|'manual'|'dm_code' $ownershipProof
      * @param string|null $verificationCode The code to paste into the account's public bio, once verification was started
-     * @param string|null $verifyAgainBy A proof by code lasts 90 days: after this the account is unverified until proven again. Null for sign-in and unverified accounts
-     * @param string|null $messageCodeSentAt When a code was last sent to the account by direct message; null when none is waiting
-     * @param bool $oauthConnected The creator signed in with the platform, so its own numbers can be read
+     * @param string|null $verifyAgainBy A proof by code lasts 90 days: after this the account is unverified until proven again. Null for unverified accounts
      * @param array<string, mixed> $raw the parsed JSON this object was built from
      */
     public function __construct(
@@ -29,9 +27,7 @@ final class CreatorSocialAccount
         public readonly string $ownershipProof,
         public readonly ?string $verificationCode,
         public readonly ?string $verifyAgainBy,
-        public readonly ?string $messageCodeSentAt,
         public readonly string $createdAt,
-        public readonly bool $oauthConnected,
         public readonly array $raw = [],
     ) {
     }
@@ -52,9 +48,7 @@ final class CreatorSocialAccount
             ownershipProof: $data['ownershipProof'],
             verificationCode: $data['verificationCode'] ?? null,
             verifyAgainBy: $data['verifyAgainBy'] ?? null,
-            messageCodeSentAt: $data['messageCodeSentAt'] ?? null,
             createdAt: $data['createdAt'],
-            oauthConnected: $data['oauthConnected'],
             raw: $data,
         );
     }
