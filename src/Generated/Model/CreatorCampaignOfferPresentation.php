@@ -13,6 +13,8 @@ final class CreatorCampaignOfferPresentation
 {
     /**
      * @param string $language The language the listing's own text is written in
+     * @param string|null $headline The listing's title on cards and the campaign page, in place of the campaign name
+     * @param string|null $summary The listing's description on cards and the campaign page, in place of the campaign description
      * @param array<string, mixed> $translations The listing's text in other languages, keyed by locale (`es`, `pt-BR`): `headline`, `summary`, `highlights`, `faq`, written by the business. The public listing picks one from the visitor's browser languages, the creator workspace from the creator's languages; nothing is translated by machine
      * @param list<mixed> $gallery Pictures and videos of the listing. Each is an image address, or {url, type, caption}: an address you host or the `url` assets.upload_url returned; a video is an uploaded file or a YouTube or TikTok link
      * @param list<'creators'|'clips'|'paid'> $liveStats Counts the listing shows, computed from records: creators (accepted creators), clips (verified publications), paid (paid out to creators). Each appears once it is above zero
@@ -25,6 +27,8 @@ final class CreatorCampaignOfferPresentation
     public function __construct(
         public readonly CreatorCampaignOfferPresentationSections $sections,
         public readonly string $language,
+        public readonly ?string $headline,
+        public readonly ?string $summary,
         public readonly array $translations,
         public readonly ?string $coverUrl,
         public readonly array $gallery,
@@ -45,6 +49,8 @@ final class CreatorCampaignOfferPresentation
         return new self(
             sections: CreatorCampaignOfferPresentationSections::fromArray($data['sections']),
             language: $data['language'],
+            headline: $data['headline'] ?? null,
+            summary: $data['summary'] ?? null,
             translations: $data['translations'],
             coverUrl: $data['coverUrl'] ?? null,
             gallery: $data['gallery'],

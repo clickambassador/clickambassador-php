@@ -24,9 +24,9 @@ final class OrganizationVerificationResource
     /**
      * Start verifying the organization by its website's domain
      *
-     * Returns a DNS TXT record to create on the domain of the organization's website (set `website` first). Once it is there, call organization.verification.check. Calling this again for the same domain returns the same record; changing the website afterwards ends the check and a verification made this way. The only method here is DNS. Needs a member who manages the organization. Free.
+     * Returns a DNS TXT record to create on the domain of the organization's website (set `website` first). Once it is there, call organization.verification.check. Calling this again for the same domain returns the same record; changing the website afterwards ends the check and a verification made this way. The only method here is DNS. Needs a member who manages the organization. Free. There is no dry run: the record's value is made and stored by this call, and one from a call that stores nothing would never verify.
      *
-     * Operation `organization.verification.start`: POST /api/v1/organization/verification. Audience: business. Scopes: organization:write. Supports the option 'dryRun' => true.
+     * Operation `organization.verification.start`: POST /api/v1/organization/verification. Audience: business. Scopes: organization:write.
      *
      * @param RequestOptions $options
      *

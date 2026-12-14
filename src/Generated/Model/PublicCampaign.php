@@ -20,6 +20,7 @@ final class PublicCampaign
      * @param PublicCampaignUpcomingTerms|null $upcomingTerms A change of terms that creators were given notice of: `terms` still shows what is in force, this what changes and when. Clips submitted before `effectiveAt` keep the current terms
      * @param PublicCampaignPresentation $presentation Cover, gallery, highlights, FAQ, application questions and perks
      * @param PublicCampaignStats|null $stats Counts the business chose to show (`presentation.liveStats`): accepted creators, verified clips, cents paid out to creators. Each null when switched off or still zero
+     * @param bool $listed False: the business keeps the campaign out of lists and search; it opens by its id only
      * @param string|null $locale The translation applied to `name`, `description`, `presentation.highlights` and `presentation.faq` (see the `locale` query parameter); null: as the business first wrote them
      * @param list<PublicCampaignExampleClipsItem>|null $exampleClips The campaign's most viewed verified clips, only of creators who agreed to have their work shown; each with the range of what it earned. Empty when the listing hides its `clips` section
      * @param array<string, mixed> $raw the parsed JSON this object was built from
@@ -49,6 +50,7 @@ final class PublicCampaign
         public readonly ?PublicCampaignUpcomingTerms $upcomingTerms,
         public readonly PublicCampaignPresentation $presentation,
         public readonly ?PublicCampaignStats $stats,
+        public readonly bool $listed,
         public readonly ?string $locale,
         public readonly ?array $exampleClips,
         public readonly array $raw = [],
@@ -85,6 +87,7 @@ final class PublicCampaign
             upcomingTerms: isset($data['upcomingTerms']) ? PublicCampaignUpcomingTerms::fromArray($data['upcomingTerms']) : null,
             presentation: PublicCampaignPresentation::fromArray($data['presentation']),
             stats: isset($data['stats']) ? PublicCampaignStats::fromArray($data['stats']) : null,
+            listed: $data['listed'],
             locale: $data['locale'] ?? null,
             exampleClips: isset($data['exampleClips']) ? array_values(array_map(static fn ($v) => PublicCampaignExampleClipsItem::fromArray($v), $data['exampleClips'])) : null,
             raw: $data,

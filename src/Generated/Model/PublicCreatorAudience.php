@@ -10,7 +10,7 @@ final class PublicCreatorAudience
 {
     /**
      * @param array<string, mixed>|null $countries Percent of the audience per country, five at most
-     * @param 'youtube'|null $verified Present when the figures were read from that platform's own analytics of the creator's connected account; absent: stated by the creator
+     * @param 'youtube'|null $verified Present on figures read from the creator's YouTube channel analytics earlier (no longer done, so never newly set); absent: stated by the creator
      * @param string|null $asOf With `verified`: the day (YYYY-MM-DD) the figures were read; they are read again every week
      * @param '13-17'|'18-24'|'25-34'|'35-44'|'45+'|null $ageGroup The largest age group
      * @param array<string, mixed> $raw the parsed JSON this object was built from

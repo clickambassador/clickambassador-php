@@ -18,10 +18,12 @@ use ClickAmbassador\Requester;
 final class ExportsResource
 {
     public readonly ExportsBucketResource $bucket;
+    public readonly ExportsBigqueryResource $bigquery;
 
     public function __construct(private readonly Requester $client)
     {
         $this->bucket = new ExportsBucketResource($client);
+        $this->bigquery = new ExportsBigqueryResource($client);
     }
 
     /**
@@ -41,13 +43,13 @@ final class ExportsResource
     }
 
     /**
-     * Export datasets as download links, or push them to the organization's bucket now
+     * Export datasets as download links, or push them to the organization's bucket or BigQuery dataset now
      *
-     * Needs a member who manages the organization. `destination: "link"` (default) writes each chosen dataset to Click Ambassador's file storage and answers one download address per file, good for 15 minutes (`unsupported` on a server without file storage: use exports.get). `destination: "bucket"` writes all four datasets to the bucket saved with exports.bucket.set, as `<prefix>/<Monday of this week>/<dataset>.csv`, replacing an earlier push of the week: the same push that runs by itself every week; it answers `conflict` without a saved bucket. `earnings` needs the scope finance:read and the finance.manage permission. Files are written for real, so there is no dry run. Direct delivery to BigQuery is not offered: load the CSV files from your bucket.
+     * Needs a member who manages the organization. `destination: "link"` (default) writes each chosen dataset to Click Ambassador's file storage and answers one download address per file, good for 15 minutes (`unsupported` on a server without file storage: use exports.get). `destination: "bucket"` writes all four datasets to the bucket saved with exports.bucket.set, as `<prefix>/<Monday of this week>/<dataset>.csv`, replacing an earlier push of the week: the same push that runs by itself every week; it answers `conflict` without a saved bucket. `earnings` needs the scope finance:read and the finance.manage permission. `destination: "bigquery"` loads every dataset that has rows into the BigQuery dataset saved with exports.bigquery.set, each into the table of its name (`publications`, `earnings`, `participations`, `conversions`), replacing the table's rows, with one load job per table; `loaded.tables` gives each job's id and its state when it was read once (`PENDING`, `RUNNING` or `DONE`). An error BigQuery reports at once fails the call; a job still running can fail afterwards, which only BigQuery's job history shows. It answers `conflict` without a saved dataset. Click Ambassador has not yet run this load against a real BigQuery project: the requests follow Google's documentation and are tested against a stand-in, so try it with exports.create before relying on the weekly run. Files are written for real, so there is no dry run.
      *
      * Operation `exports.create`: POST /api/v1/exports. Audience: business. Scopes: analytics:read.
      *
-     * @param array{datasets?: list<'publications'|'earnings'|'participations'|'conversions'>, destination?: 'link'|'bucket'} $params
+     * @param array{datasets?: list<'publications'|'earnings'|'participations'|'conversions'>, destination?: 'link'|'bucket'|'bigquery'} $params
      * @param RequestOptions $options
      *
      * @return Model\ExportResult

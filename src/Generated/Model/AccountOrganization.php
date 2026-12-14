@@ -11,6 +11,7 @@ final class AccountOrganization
     /**
      * @param 'business'|'agency' $kind
      * @param list<string> $previousSlugs
+     * @param AccountOrganizationPage $page The company page's sections, media, theme, sharing settings and brand guidelines
      * @param 'owner'|'admin'|'campaign_manager'|'recruiter'|'analyst'|'finance'|'viewer' $role
      * @param array<string, mixed> $raw the parsed JSON this object was built from
      */
@@ -28,8 +29,8 @@ final class AccountOrganization
         public readonly ?string $tagline,
         public readonly ?string $accentColor,
         public readonly ?string $featuredCampaignId,
-        public readonly mixed $page,
-        public readonly mixed $verification,
+        public readonly AccountOrganizationPage $page,
+        public readonly ?AccountOrganizationVerification $verification,
         public readonly ?string $country,
         public readonly ?string $contactEmail,
         public readonly ?int $platformFeeBps,
@@ -62,8 +63,8 @@ final class AccountOrganization
             tagline: $data['tagline'] ?? null,
             accentColor: $data['accentColor'] ?? null,
             featuredCampaignId: $data['featuredCampaignId'] ?? null,
-            page: $data['page'] ?? null,
-            verification: $data['verification'] ?? null,
+            page: AccountOrganizationPage::fromArray($data['page']),
+            verification: isset($data['verification']) ? AccountOrganizationVerification::fromArray($data['verification']) : null,
             country: $data['country'] ?? null,
             contactEmail: $data['contactEmail'] ?? null,
             platformFeeBps: $data['platformFeeBps'] ?? null,
