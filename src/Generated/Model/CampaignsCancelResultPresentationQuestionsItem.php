@@ -6,13 +6,19 @@ declare(strict_types=1);
 
 namespace ClickAmbassador\Generated\Model;
 
-final class SocialAccountsMessageCodeConfirmResult
+final class CampaignsCancelResultPresentationQuestionsItem
 {
     /**
+     * @param 'short_text'|'long_text'|'single_choice'|'link'|'file' $type
+     * @param list<string>|null $options
      * @param array<string, mixed> $raw the parsed JSON this object was built from
      */
     public function __construct(
-        public readonly bool $verified,
+        public readonly string $id,
+        public readonly string $label,
+        public readonly string $type,
+        public readonly ?array $options,
+        public readonly ?bool $required,
         public readonly array $raw = [],
     ) {
     }
@@ -23,7 +29,11 @@ final class SocialAccountsMessageCodeConfirmResult
     public static function fromArray(array $data): self
     {
         return new self(
-            verified: $data['verified'],
+            id: $data['id'],
+            label: $data['label'],
+            type: $data['type'],
+            options: $data['options'] ?? null,
+            required: $data['required'] ?? null,
             raw: $data,
         );
     }

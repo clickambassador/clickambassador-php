@@ -11,11 +11,13 @@ final class ExportResult
     /**
      * @param list<ExportResultFilesItem>|null $files For `link`
      * @param ExportResultPushed|null $pushed For `bucket`
+     * @param ExportResultLoaded|null $loaded For `bigquery`
      * @param array<string, mixed> $raw the parsed JSON this object was built from
      */
     public function __construct(
         public readonly ?array $files,
         public readonly ?ExportResultPushed $pushed,
+        public readonly ?ExportResultLoaded $loaded,
         public readonly array $raw = [],
     ) {
     }
@@ -28,6 +30,7 @@ final class ExportResult
         return new self(
             files: isset($data['files']) ? array_values(array_map(static fn ($v) => ExportResultFilesItem::fromArray($v), $data['files'])) : null,
             pushed: isset($data['pushed']) ? ExportResultPushed::fromArray($data['pushed']) : null,
+            loaded: isset($data['loaded']) ? ExportResultLoaded::fromArray($data['loaded']) : null,
             raw: $data,
         );
     }

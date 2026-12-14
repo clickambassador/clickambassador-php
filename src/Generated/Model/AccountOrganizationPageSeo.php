@@ -6,13 +6,18 @@ declare(strict_types=1);
 
 namespace ClickAmbassador\Generated\Model;
 
-final class SocialAccountsMessageCodeSendResult
+final class AccountOrganizationPageSeo
 {
     /**
+     * @param string|null $imageUrl The picture a shared link shows; the cover otherwise
+     * @param bool|null $noindex Asks search engines not to list the company page
      * @param array<string, mixed> $raw the parsed JSON this object was built from
      */
     public function __construct(
-        public readonly bool $sent,
+        public readonly ?string $title,
+        public readonly ?string $description,
+        public readonly ?string $imageUrl,
+        public readonly ?bool $noindex,
         public readonly array $raw = [],
     ) {
     }
@@ -23,7 +28,10 @@ final class SocialAccountsMessageCodeSendResult
     public static function fromArray(array $data): self
     {
         return new self(
-            sent: $data['sent'],
+            title: $data['title'] ?? null,
+            description: $data['description'] ?? null,
+            imageUrl: $data['imageUrl'] ?? null,
+            noindex: $data['noindex'] ?? null,
             raw: $data,
         );
     }

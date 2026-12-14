@@ -6,14 +6,14 @@ declare(strict_types=1);
 
 namespace ClickAmbassador\Generated\Model;
 
-final class SocialAccountsConnectStartResult
+final class CampaignsCancelResultPresentationFaqItem
 {
     /**
-     * @param string $url Open in a browser; a human must complete the sign-in
      * @param array<string, mixed> $raw the parsed JSON this object was built from
      */
     public function __construct(
-        public readonly string $url,
+        public readonly string $question,
+        public readonly string $answer,
         public readonly array $raw = [],
     ) {
     }
@@ -24,7 +24,8 @@ final class SocialAccountsConnectStartResult
     public static function fromArray(array $data): self
     {
         return new self(
-            url: $data['url'],
+            question: $data['question'],
+            answer: $data['answer'],
             raw: $data,
         );
     }

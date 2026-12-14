@@ -12,12 +12,14 @@ final class ReportingSettings
      * @param ReportingSettingsReport|null $report The weekly report by email; null when off
      * @param ReportingSettingsDigest|null $digest The daily digest; null when off. The webhook address is never returned
      * @param ReportingSettingsExportBucket|null $exportBucket The organization's own bucket for the weekly data push; null when none. The secret key is never returned
+     * @param ReportingSettingsExportBigquery|null $exportBigquery The organization's BigQuery dataset for the weekly load; null when none. The service account's key is never returned
      * @param array<string, mixed> $raw the parsed JSON this object was built from
      */
     public function __construct(
         public readonly ?ReportingSettingsReport $report,
         public readonly ?ReportingSettingsDigest $digest,
         public readonly ?ReportingSettingsExportBucket $exportBucket,
+        public readonly ?ReportingSettingsExportBigquery $exportBigquery,
         public readonly array $raw = [],
     ) {
     }
@@ -31,6 +33,7 @@ final class ReportingSettings
             report: isset($data['report']) ? ReportingSettingsReport::fromArray($data['report']) : null,
             digest: isset($data['digest']) ? ReportingSettingsDigest::fromArray($data['digest']) : null,
             exportBucket: isset($data['exportBucket']) ? ReportingSettingsExportBucket::fromArray($data['exportBucket']) : null,
+            exportBigquery: isset($data['exportBigquery']) ? ReportingSettingsExportBigquery::fromArray($data['exportBigquery']) : null,
             raw: $data,
         );
     }

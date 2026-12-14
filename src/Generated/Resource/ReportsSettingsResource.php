@@ -24,7 +24,7 @@ final class ReportsSettingsResource
     /**
      * What the organization has scheduled: weekly report, daily digest, data push
      *
-     * The weekly report's day and recipients, the daily Slack or Discord digest (which service, the hour, when it last went out and why it last failed) and the bucket the weekly data push goes to. Secrets (the webhook address, the bucket's secret key) are never returned. Needs a member who manages the organization. Reads only.
+     * The weekly report's day and recipients, the daily Slack or Discord digest (which service, the hour, when it last went out and why it last failed) and the bucket and the BigQuery dataset the weekly data push goes to. Secrets (the webhook address, the bucket's secret key, the service account's key) are never returned. Needs a member who manages the organization. Reads only.
      *
      * Operation `reports.settings.get`: GET /api/v1/reports/settings. Audience: business. Scopes: organization:read.
      *

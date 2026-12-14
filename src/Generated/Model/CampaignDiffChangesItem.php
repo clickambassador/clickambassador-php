@@ -9,7 +9,7 @@ namespace ClickAmbassador\Generated\Model;
 final class CampaignDiffChangesItem
 {
     /**
-     * @param string $path `name`, or `config.cpmCents` for a field of an object
+     * @param string $path `name`, or `config.cpmCents` for a field of an object; deeper with `partial`, like `config.cpmCentsByPlatform.tiktok`
      * @param mixed $from On the campaign now; null when absent
      * @param mixed $to In the document; null when absent
      * @param 'campaigns.update'|'campaigns.terms.update'|'campaigns.listing.update'|'campaigns.fund'|'campaigns.budget.lower' $via

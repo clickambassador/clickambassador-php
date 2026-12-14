@@ -25,7 +25,7 @@ final class PublicCampaignsResource
     /**
      * Browse campaigns open to creators
      *
-     * The public marketplace: running campaigns anyone may join or apply to, from organizations in good standing. Invite-only and unpublished campaigns never appear. Needs no credentials. A creator token gets the same list with its own participation status and more filters from marketplace.campaigns.search.
+     * The public marketplace: running campaigns anyone may join or apply to, from organizations in good standing. Invite-only, unpublished and unlisted campaigns never appear, and a referral program that is part of a clipping campaign is shown inside that one (`headline.referral`), not as its own entry. Needs no credentials. A creator token gets the same list with its own participation status and more filters from marketplace.campaigns.search.
      *
      * Operation `public.campaigns.list`: GET /api/v1/public/campaigns. Audience: any. Needs no token.
      *
@@ -42,7 +42,7 @@ final class PublicCampaignsResource
     /**
      * One public campaign: brief, terms and requirements
      *
-     * The offer page of a listed campaign: the brief, what a creator earns, who qualifies, application questions and perks. A campaign that is not publicly listed reads as not found. Needs no credentials.
+     * The offer page of a listed campaign: the brief, what a creator earns, who qualifies, application questions and perks. Also opens an unlisted campaign (`listed: false`) and a referral program shown inside a clipping campaign (`headline.partOf`). A campaign that is not running, or is invite-only, reads as not found. Needs no credentials.
      *
      * Operation `public.campaigns.get`: GET /api/v1/public/campaigns/{id}. Audience: any. Needs no token.
      *

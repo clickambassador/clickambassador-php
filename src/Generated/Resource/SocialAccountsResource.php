@@ -18,20 +18,16 @@ use ClickAmbassador\Requester;
 final class SocialAccountsResource
 {
     public readonly SocialAccountsVerificationResource $verification;
-    public readonly SocialAccountsMessageCodeResource $messageCode;
-    public readonly SocialAccountsConnectResource $connect;
 
     public function __construct(private readonly Requester $client)
     {
         $this->verification = new SocialAccountsVerificationResource($client);
-        $this->messageCode = new SocialAccountsMessageCodeResource($client);
-        $this->connect = new SocialAccountsConnectResource($client);
     }
 
     /**
      * The creator's social accounts and their verification state
      *
-     * Each account with whether ownership is proven and how, whether the follower count is the platform's own, and the pending bio code if verification was started. Also the status read after social_accounts.connect.start: `oauthConnected` turns true once the creator finished signing in. Reads only.
+     * Each account with whether ownership is proven and how, whether the follower count is the platform's own, and the pending bio code if verification was started. Reads only.
      *
      * Operation `social_accounts.list`: GET /api/v1/creator/social-accounts. Audience: creator. Scopes: profile:read.
      *
@@ -47,7 +43,7 @@ final class SocialAccountsResource
     /**
      * Add a social account
      *
-     * Adds an account from a handle or profile link. Ownership starts unproven and a follower count given here is self-reported; prove ownership with social_accounts.verification.start (bio code) or social_accounts.connect.start (platform sign-in). An account another creator has verified answers 409.
+     * Adds an account from a handle or profile link. Ownership starts unproven and a follower count given here is self-reported; prove ownership with social_accounts.verification.start (a code in the bio). An account another creator has verified answers 409.
      *
      * Operation `social_accounts.add`: POST /api/v1/creator/social-accounts. Audience: creator. Scopes: profile:write.
      *
@@ -64,7 +60,7 @@ final class SocialAccountsResource
     /**
      * Remove a social account
      *
-     * Deletes one of the creator's social accounts with its verification and stored platform sign-in. Publications already submitted from it stay. Adding it again starts unverified.
+     * Deletes one of the creator's social accounts with its verification. Publications already submitted from it stay. Adding it again starts unverified.
      *
      * Operation `social_accounts.remove`: DELETE /api/v1/creator/social-accounts/{id}. Audience: creator. Scopes: profile:write. Destructive.
      *

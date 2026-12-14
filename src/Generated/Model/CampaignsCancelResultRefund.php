@@ -15,6 +15,7 @@ final class CampaignsCancelResultRefund
      * @param int $refundedCents Sent back in this call (in a dry run: what would be)
      * @param 'original_payment_method'|'test_money'|'none' $route `original_payment_method`: back to the cards or bank payments that funded it, newest first. `test_money`: a sandbox or development payment, nothing real moves. `none`: nothing was paid in (an invoiced campaign, or no payment)
      * @param int $reservedCents Still set aside for earnings recorded and not yet paid; not refunded
+     * @param list<CampaignsCancelResultRefundRefundsItem>|null $refunds What the payment provider answered for each payment refunded: its refund id and status. Absent in a dry run and when the refund could not be sent; empty for test money
      * @param string|null $error The campaign is cancelled but the refund could not be sent now; it is retried by itself
      * @param array<string, mixed> $raw the parsed JSON this object was built from
      */
@@ -22,6 +23,7 @@ final class CampaignsCancelResultRefund
         public readonly int $refundedCents,
         public readonly string $route,
         public readonly int $reservedCents,
+        public readonly ?array $refunds,
         public readonly ?string $error,
         public readonly array $raw = [],
     ) {
@@ -36,6 +38,7 @@ final class CampaignsCancelResultRefund
             refundedCents: $data['refundedCents'],
             route: $data['route'],
             reservedCents: $data['reservedCents'],
+            refunds: isset($data['refunds']) ? array_values(array_map(static fn ($v) => CampaignsCancelResultRefundRefundsItem::fromArray($v), $data['refunds'])) : null,
             error: $data['error'] ?? null,
             raw: $data,
         );
