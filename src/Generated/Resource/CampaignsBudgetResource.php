@@ -24,7 +24,7 @@ final class CampaignsBudgetResource
     /**
      * A campaign's budget position
      *
-     * The budget, what creators have earned and been paid, what is reserved (earned, not yet paid), what is left, and how much money was actually paid in. For a draft `budgetCents` is only the plan: it can be published once `fundedCents` reaches it. `needsBudget` is false when the campaign's own referral program pays creators. Reads only.
+     * The budget, what creators have earned and been paid, what is reserved (earned, not yet paid), what is left, and how much money was actually paid in. For a draft `budgetCents` is only the plan: it can be published once `fundedCents` reaches it. `needsBudget` is false when the campaign's own referral program pays creators. `dailySpendCents` is what the campaign's ledger charged per day over the last 7 days (fees included), and `forecastExhaustedAt` when the remaining budget runs out at that pace: a projection, not a promise. Both are null with less than a day of earnings history or nothing spent in the window; the date is null too when the campaign is not active. Reads only.
      *
      * Operation `campaigns.budget.get`: GET /api/v1/campaigns/{id}/budget. Audience: business. Scopes: finance:read.
      *
@@ -35,5 +35,22 @@ final class CampaignsBudgetResource
     public function get(string $id, array $options = []): Model\CampaignBudget
     {
         return $this->client->request('campaigns.budget.get', ['id' => $id], $options);
+    }
+
+    /**
+     * Take unspent money out of a running campaign's budget
+     *
+     * Lowers the budget of a published campaign (scheduled, active, paused or out of budget) by `amountCents` without pausing it, and sends that money back to the payments it came from, newest first. Only what is neither earned nor set aside for creators can go: asking for more answers 409 with the amount that is free. An invoiced campaign paid nothing in, so its budget only drops (`refundedCents` 0). Lowering the budget to what is already earned uses it up: the campaign then waits for funds, or ends when `config.onBudgetExhausted` is `end`. To raise the budget use campaigns.fund, which also works while the campaign runs. Each call moves money, so send an Idempotency-Key. Money returns to the business, so nothing counts against the daily spending cap. dry_run=true checks and answers what would move.
+     *
+     * Operation `campaigns.budget.lower`: POST /api/v1/campaigns/{id}/budget/lower. Audience: business. Scopes: finance:write, money:write. Moves money: counts against the token's daily spending cap. Supports the option 'dryRun' => true.
+     *
+     * @param array{amountCents: int} $params
+     * @param RequestOptions $options
+     *
+     * @return Model\CampaignsBudgetLowerResult
+     */
+    public function lower(string $id, array $params, array $options = []): Model\CampaignsBudgetLowerResult
+    {
+        return $this->client->request('campaigns.budget.lower', ['id' => $id] + $params, $options);
     }
 }

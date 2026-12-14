@@ -42,7 +42,7 @@ final class SavedSearchesResource
      *
      * Stores a set of creator-search filters under a name, optionally with notifications when new creators match (checked about hourly). A member keeps at most 20 saved searches. Free.
      *
-     * Operation `saved_searches.create`: POST /api/v1/saved-searches. Audience: business. Scopes: creators:write.
+     * Operation `saved_searches.create`: POST /api/v1/saved-searches. Audience: business. Scopes: creators:write. Supports the option 'dryRun' => true.
      *
      * @param array{name: string, params: array<string, mixed>, notify?: bool} $params
      * @param RequestOptions $options
@@ -59,7 +59,7 @@ final class SavedSearchesResource
      *
      * Switches whether the member is told about new matches. Turning it on starts from now: nothing published before is announced.
      *
-     * Operation `saved_searches.update`: PATCH /api/v1/saved-searches/{id}. Audience: business. Scopes: creators:write.
+     * Operation `saved_searches.update`: PATCH /api/v1/saved-searches/{id}. Audience: business. Scopes: creators:write. Supports the option 'dryRun' => true.
      *
      * @param array{notify: bool} $params
      * @param RequestOptions $options
@@ -76,7 +76,7 @@ final class SavedSearchesResource
      *
      * Removes the stored search and its notifications for good.
      *
-     * Operation `saved_searches.delete`: DELETE /api/v1/saved-searches/{id}. Audience: business. Scopes: creators:write. Destructive.
+     * Operation `saved_searches.delete`: DELETE /api/v1/saved-searches/{id}. Audience: business. Scopes: creators:write. Destructive. Supports the option 'dryRun' => true.
      *
      * @param RequestOptions $options
      *

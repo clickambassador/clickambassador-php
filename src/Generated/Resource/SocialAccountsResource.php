@@ -18,11 +18,13 @@ use ClickAmbassador\Requester;
 final class SocialAccountsResource
 {
     public readonly SocialAccountsVerificationResource $verification;
+    public readonly SocialAccountsMessageCodeResource $messageCode;
     public readonly SocialAccountsConnectResource $connect;
 
     public function __construct(private readonly Requester $client)
     {
         $this->verification = new SocialAccountsVerificationResource($client);
+        $this->messageCode = new SocialAccountsMessageCodeResource($client);
         $this->connect = new SocialAccountsConnectResource($client);
     }
 

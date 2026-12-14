@@ -26,7 +26,7 @@ final class CreatorListsMembersResource
      *
      * Puts the creator on the list; adding one who is already there changes nothing. Also starts the organization's record of the creator as a prospect. Free.
      *
-     * Operation `creator_lists.members.add`: PUT /api/v1/creator-lists/{id}/members/{creatorId}. Audience: business. Scopes: creators:write.
+     * Operation `creator_lists.members.add`: PUT /api/v1/creator-lists/{id}/members/{creatorId}. Audience: business. Scopes: creators:write. Supports the option 'dryRun' => true.
      *
      * @param RequestOptions $options
      *
@@ -42,7 +42,7 @@ final class CreatorListsMembersResource
      *
      * Takes the creator off the list. Their notes and pipeline status stay.
      *
-     * Operation `creator_lists.members.remove`: DELETE /api/v1/creator-lists/{id}/members/{creatorId}. Audience: business. Scopes: creators:write. Destructive.
+     * Operation `creator_lists.members.remove`: DELETE /api/v1/creator-lists/{id}/members/{creatorId}. Audience: business. Scopes: creators:write. Destructive. Supports the option 'dryRun' => true.
      *
      * @param RequestOptions $options
      *

@@ -9,11 +9,21 @@ namespace ClickAmbassador\Generated\Model;
 final class ContentDraftChecksItem
 {
     /**
+     * @param 'mention'|'spoken'|'hashtag'|'disclosure'|'claim'|'length'|'frame'|null $kind
+     * @param string|null $value The mention, hashtag, disclosure or claim the rule is about
+     * @param bool|null $caption Whether it is written in the caption or hashtags
+     * @param bool|null $transcript Whether it is said in the video; null when the video could not be heard (the draft is not a video file, or it has no sound)
+     * @param int|float|null $atSeconds Where in the video it is said
      * @param array<string, mixed> $raw the parsed JSON this object was built from
      */
     public function __construct(
         public readonly string $rule,
         public readonly bool $ok,
+        public readonly ?string $kind,
+        public readonly ?string $value,
+        public readonly ?bool $caption,
+        public readonly ?bool $transcript,
+        public readonly int|float|null $atSeconds,
         public readonly array $raw = [],
     ) {
     }
@@ -26,6 +36,11 @@ final class ContentDraftChecksItem
         return new self(
             rule: $data['rule'],
             ok: $data['ok'],
+            kind: $data['kind'] ?? null,
+            value: $data['value'] ?? null,
+            caption: $data['caption'] ?? null,
+            transcript: $data['transcript'] ?? null,
+            atSeconds: $data['atSeconds'] ?? null,
             raw: $data,
         );
     }

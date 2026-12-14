@@ -24,16 +24,17 @@ final class CreatorCampaignsAssetsResource
     /**
      * A campaign's source material
      *
-     * The files and links the business provides for a campaign (footage, logos, guidelines). Accepted participants get everything; anyone else who may view the campaign gets only the assets open to them. `canDownload` is false for view-only assets. Reads only.
+     * The files and links the business provides for a campaign (footage, logos, guidelines). Accepted participants get everything; anyone else who may view the campaign gets only the assets open to them. `canDownload` is false for view-only assets. An asset may be made for one of the brief's angles (`angleId`) or one platform (`platform`); `angle` and `platform` narrow the list to that kit, which always includes the assets made for every angle and platform. Reads only.
      *
      * Operation `creator.campaigns.assets.list`: GET /api/v1/creator/campaigns/{id}/assets. Audience: creator. Scopes: applications:read.
      *
+     * @param array{angle?: string, platform?: 'tiktok'|'instagram'|'youtube'|'facebook'|'x'} $params
      * @param RequestOptions $options
      *
      * @return list<Model\CreatorCampaignAsset>
      */
-    public function list(string $id, array $options = []): array
+    public function list(string $id, array $params = [], array $options = []): array
     {
-        return $this->client->request('creator.campaigns.assets.list', ['id' => $id], $options);
+        return $this->client->request('creator.campaigns.assets.list', ['id' => $id] + $params, $options);
     }
 }

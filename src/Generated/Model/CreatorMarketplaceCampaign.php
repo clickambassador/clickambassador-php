@@ -13,8 +13,9 @@ final class CreatorMarketplaceCampaign
      * @param 'draft'|'pending_review'|'scheduled'|'active'|'paused'|'budget_exhausted'|'completed'|'cancelled'|'archived' $status
      * @param 'public'|'application'|'invite_only' $accessMode
      * @param list<string> $platforms
+     * @param bool $orgVerified Whether the organization behind the campaign is verified
      * @param string|null $summary Clipping: the brief's length guidance. Ambassador: the product promoted
-     * @param 'invited'|'applied'|'pending_approval'|'approved'|'active'|'suspended'|'rejected'|'completed'|'withdrawn'|null $participationStatus This creator's participation, if any
+     * @param 'invited'|'applied'|'pending_approval'|'waitlisted'|'approved'|'active'|'suspended'|'rejected'|'completed'|'withdrawn'|null $participationStatus This creator's participation, if any
      * @param bool $saved Whether the creator saved it
      * @param array<string, mixed> $raw the parsed JSON this object was built from
      */
@@ -30,6 +31,7 @@ final class CreatorMarketplaceCampaign
         public readonly ?string $startsAt,
         public readonly ?string $endsAt,
         public readonly string $orgName,
+        public readonly bool $orgVerified,
         public readonly ?CreatorMarketplaceCampaignBrand $brand,
         public readonly mixed $headline,
         public readonly ?string $summary,
@@ -57,6 +59,7 @@ final class CreatorMarketplaceCampaign
             startsAt: $data['startsAt'] ?? null,
             endsAt: $data['endsAt'] ?? null,
             orgName: $data['orgName'],
+            orgVerified: $data['orgVerified'],
             brand: isset($data['brand']) ? CreatorMarketplaceCampaignBrand::fromArray($data['brand']) : null,
             headline: $data['headline'] ?? null,
             summary: $data['summary'] ?? null,

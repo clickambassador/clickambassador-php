@@ -15,6 +15,8 @@ final class CampaignBudget
      * @param int $unpaidCents Integer cents
      * @param int $remainingCents Integer cents
      * @param int $fundedCents Money paid in and not refunded
+     * @param int|null $dailySpendCents Average charged to the budget per day over the last 7 days; null without enough history
+     * @param string|null $forecastExhaustedAt When the remaining budget runs out at dailySpendCents; null when unknown or not active
      * @param array<string, mixed> $raw the parsed JSON this object was built from
      */
     public function __construct(
@@ -26,6 +28,8 @@ final class CampaignBudget
         public readonly int $remainingCents,
         public readonly int $fundedCents,
         public readonly bool $needsBudget,
+        public readonly ?int $dailySpendCents,
+        public readonly ?string $forecastExhaustedAt,
         public readonly array $raw = [],
     ) {
     }
@@ -44,6 +48,8 @@ final class CampaignBudget
             remainingCents: $data['remainingCents'],
             fundedCents: $data['fundedCents'],
             needsBudget: $data['needsBudget'],
+            dailySpendCents: $data['dailySpendCents'] ?? null,
+            forecastExhaustedAt: $data['forecastExhaustedAt'] ?? null,
             raw: $data,
         );
     }

@@ -13,10 +13,15 @@ final class PublicCampaign
      * @param 'draft'|'pending_review'|'scheduled'|'active'|'paused'|'budget_exhausted'|'completed'|'cancelled'|'archived' $status
      * @param 'public'|'application'|'invite_only' $accessMode
      * @param list<string> $platforms
+     * @param bool $orgVerified Whether the organization behind the campaign is verified
      * @param string|null $summary Clipping: the brief's length guidance. Ambassador: the product promoted
      * @param PublicCampaignBrief|null $brief What to make and say. Null when the business has not written a valid one
      * @param mixed $terms What a creator earns. Program credentials and link templates are never included
+     * @param PublicCampaignUpcomingTerms|null $upcomingTerms A change of terms that creators were given notice of: `terms` still shows what is in force, this what changes and when. Clips submitted before `effectiveAt` keep the current terms
      * @param PublicCampaignPresentation $presentation Cover, gallery, highlights, FAQ, application questions and perks
+     * @param PublicCampaignStats|null $stats Counts the business chose to show (`presentation.liveStats`): accepted creators, verified clips, cents paid out to creators. Each null when switched off or still zero
+     * @param string|null $locale The translation applied to `name`, `description`, `presentation.highlights` and `presentation.faq` (see the `locale` query parameter); null: as the business first wrote them
+     * @param list<PublicCampaignExampleClipsItem>|null $exampleClips The campaign's most viewed verified clips, only of creators who agreed to have their work shown; each with the range of what it earned. Empty when the listing hides its `clips` section
      * @param array<string, mixed> $raw the parsed JSON this object was built from
      */
     public function __construct(
@@ -31,6 +36,7 @@ final class PublicCampaign
         public readonly ?string $startsAt,
         public readonly ?string $endsAt,
         public readonly string $orgName,
+        public readonly bool $orgVerified,
         public readonly ?PublicCampaignBrand $brand,
         public readonly mixed $headline,
         public readonly ?string $summary,
@@ -40,7 +46,11 @@ final class PublicCampaign
         public readonly ?PublicCampaignBrief $brief,
         public readonly PublicCampaignEligibility $eligibility,
         public readonly mixed $terms,
+        public readonly ?PublicCampaignUpcomingTerms $upcomingTerms,
         public readonly PublicCampaignPresentation $presentation,
+        public readonly ?PublicCampaignStats $stats,
+        public readonly ?string $locale,
+        public readonly ?array $exampleClips,
         public readonly array $raw = [],
     ) {
     }
@@ -62,6 +72,7 @@ final class PublicCampaign
             startsAt: $data['startsAt'] ?? null,
             endsAt: $data['endsAt'] ?? null,
             orgName: $data['orgName'],
+            orgVerified: $data['orgVerified'],
             brand: isset($data['brand']) ? PublicCampaignBrand::fromArray($data['brand']) : null,
             headline: $data['headline'] ?? null,
             summary: $data['summary'] ?? null,
@@ -71,7 +82,11 @@ final class PublicCampaign
             brief: isset($data['brief']) ? PublicCampaignBrief::fromArray($data['brief']) : null,
             eligibility: PublicCampaignEligibility::fromArray($data['eligibility']),
             terms: $data['terms'] ?? null,
+            upcomingTerms: isset($data['upcomingTerms']) ? PublicCampaignUpcomingTerms::fromArray($data['upcomingTerms']) : null,
             presentation: PublicCampaignPresentation::fromArray($data['presentation']),
+            stats: isset($data['stats']) ? PublicCampaignStats::fromArray($data['stats']) : null,
+            locale: $data['locale'] ?? null,
+            exampleClips: isset($data['exampleClips']) ? array_values(array_map(static fn ($v) => PublicCampaignExampleClipsItem::fromArray($v), $data['exampleClips'])) : null,
             raw: $data,
         );
     }

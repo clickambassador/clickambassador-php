@@ -42,7 +42,7 @@ final class ReviewsResource
      *
      * Rates a creator from 1 to 5 with a written review, once per completed participation or completed order. It becomes public on the creator's profile once the creator has reviewed the organization too, or after 14 days, so neither side can answer the other's rating; it cannot be edited afterwards. `privateNote` goes to the platform only. A second review of the same work answers 409.
      *
-     * Operation `reviews.create`: POST /api/v1/reviews. Audience: business. Scopes: reviews:write.
+     * Operation `reviews.create`: POST /api/v1/reviews. Audience: business. Scopes: reviews:write. Supports the option 'dryRun' => true.
      *
      * @param array{subject: array{type: 'participation'|'order', id: string}, rating: int, body: string, privateNote?: string|null} $params
      * @param RequestOptions $options
@@ -59,7 +59,7 @@ final class ReviewsResource
      *
      * Flags a review a creator wrote about the organization for the platform's team, with the reason. The review stays visible until an administrator decides. Needs a member who manages the organization.
      *
-     * Operation `reviews.report`: POST /api/v1/reviews/{id}/report. Audience: business. Scopes: reviews:write.
+     * Operation `reviews.report`: POST /api/v1/reviews/{id}/report. Audience: business. Scopes: reviews:write. Supports the option 'dryRun' => true.
      *
      * @param array{reason: string} $params
      * @param RequestOptions $options

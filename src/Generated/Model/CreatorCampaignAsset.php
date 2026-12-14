@@ -10,6 +10,8 @@ final class CreatorCampaignAsset
 {
     /**
      * @param 'downloadable'|'view_only'|'participants_only' $access
+     * @param string|null $angleId The angle whose kit it belongs to; null: for every angle
+     * @param string|null $platform The platform it is cut for; null: for any
      * @param array<string, mixed> $raw the parsed JSON this object was built from
      */
     public function __construct(
@@ -20,6 +22,8 @@ final class CreatorCampaignAsset
         public readonly string $access,
         public readonly ?string $usageNotes,
         public readonly bool $canDownload,
+        public readonly ?string $angleId,
+        public readonly ?string $platform,
         public readonly array $raw = [],
     ) {
     }
@@ -37,6 +41,8 @@ final class CreatorCampaignAsset
             access: $data['access'],
             usageNotes: $data['usageNotes'] ?? null,
             canDownload: $data['canDownload'],
+            angleId: $data['angleId'] ?? null,
+            platform: $data['platform'] ?? null,
             raw: $data,
         );
     }

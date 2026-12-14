@@ -13,6 +13,7 @@ final class ParticipationsListItem
      */
     public function __construct(
         public readonly Participation $participation,
+        public readonly ParticipationsListItemScore $score,
         public readonly ParticipationsListItemCreator $creator,
         public readonly array $raw = [],
     ) {
@@ -25,6 +26,7 @@ final class ParticipationsListItem
     {
         return new self(
             participation: Participation::fromArray($data['participation']),
+            score: ParticipationsListItemScore::fromArray($data['score']),
             creator: ParticipationsListItemCreator::fromArray($data['creator']),
             raw: $data,
         );

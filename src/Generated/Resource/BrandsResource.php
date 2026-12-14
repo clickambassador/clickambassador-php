@@ -42,7 +42,7 @@ final class BrandsResource
      *
      * Adds a brand campaigns can run under, with its website, description and logo address. Needs a member who manages the organization. Free.
      *
-     * Operation `brands.create`: POST /api/v1/brands. Audience: business. Scopes: organization:write.
+     * Operation `brands.create`: POST /api/v1/brands. Audience: business. Scopes: organization:write. Supports the option 'dryRun' => true.
      *
      * @param array{name: string, website?: string|null, description?: string|null, logoUrl?: string|null} $params
      * @param RequestOptions $options
@@ -59,7 +59,7 @@ final class BrandsResource
      *
      * Replaces the brand's name, website, description and logo address with what is sent; a field left out is cleared. Campaigns under the brand show the change at once.
      *
-     * Operation `brands.update`: PUT /api/v1/brands/{id}. Audience: business. Scopes: organization:write.
+     * Operation `brands.update`: PUT /api/v1/brands/{id}. Audience: business. Scopes: organization:write. Supports the option 'dryRun' => true.
      *
      * @param array{name: string, website?: string|null, description?: string|null, logoUrl?: string|null} $params
      * @param RequestOptions $options
@@ -76,7 +76,7 @@ final class BrandsResource
      *
      * Removes the brand for good. Campaigns that used it keep running without a brand.
      *
-     * Operation `brands.delete`: DELETE /api/v1/brands/{id}. Audience: business. Scopes: organization:write. Destructive.
+     * Operation `brands.delete`: DELETE /api/v1/brands/{id}. Audience: business. Scopes: organization:write. Destructive. Supports the option 'dryRun' => true.
      *
      * @param RequestOptions $options
      *

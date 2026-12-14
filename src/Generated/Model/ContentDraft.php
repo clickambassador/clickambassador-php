@@ -12,8 +12,9 @@ final class ContentDraft
      * @param 'tiktok'|'instagram'|'youtube'|'facebook'|'x' $platform
      * @param 'pending'|'changes_requested'|'approved'|'rejected' $status
      * @param list<ContentDraftRoundsItem> $rounds Every version the creator sent with the answer it got, oldest first; the last is the current one
-     * @param list<ContentDraftChecksItem> $checks The current version against the brief: mentions, hashtags, disclosure, prohibited claims (word for word, and by meaning where a reader is configured), length and frame
-     * @param ContentDraftPostMatch|null $postMatch The published post compared with this draft (hashtags, length), where the platform lets the post be read; null until then. Not ok: the publication waits for a reviewer and earns nothing meanwhile
+     * @param list<ContentDraftChecksItem> $checks The current version against the brief: mentions (written or said), `spokenMentions` (must be said), hashtags, disclosure, prohibited claims (in the caption and in what is said, word for word, and by meaning where the organization saved an AI key), length and frame
+     * @param ContentDraftTranscript|null $transcript What is said in the current version's video, heard by our own speech-to-text; `text` is empty when nobody speaks. Null when the draft is not a video file at a public https address (a page that plays it cannot be heard)
+     * @param ContentDraftPostMatch|null $postMatch The published post compared with this draft, once; null until then. `ok: false`: the publication waits for a reviewer and earns nothing meanwhile (fraud alert `draft_mismatch`)
      * @param array<string, mixed> $raw the parsed JSON this object was built from
      */
     public function __construct(
@@ -22,12 +23,16 @@ final class ContentDraft
         public readonly string $campaignId,
         public readonly string $creatorId,
         public readonly string $platform,
+        public readonly ?string $angle,
+        public readonly ?string $hook,
         public readonly string $status,
         public readonly array $rounds,
         public readonly array $checks,
+        public readonly ?ContentDraftTranscript $transcript,
         public readonly ?string $publicationId,
         public readonly ?ContentDraftPostMatch $postMatch,
         public readonly string $submittedAt,
+        public readonly ?string $slaWarnedAt,
         public readonly ?string $decidedAt,
         public readonly string $createdAt,
         public readonly string $creatorName,
@@ -48,12 +53,16 @@ final class ContentDraft
             campaignId: $data['campaignId'],
             creatorId: $data['creatorId'],
             platform: $data['platform'],
+            angle: $data['angle'] ?? null,
+            hook: $data['hook'] ?? null,
             status: $data['status'],
             rounds: array_values(array_map(static fn ($v) => ContentDraftRoundsItem::fromArray($v), $data['rounds'])),
             checks: array_values(array_map(static fn ($v) => ContentDraftChecksItem::fromArray($v), $data['checks'])),
+            transcript: isset($data['transcript']) ? ContentDraftTranscript::fromArray($data['transcript']) : null,
             publicationId: $data['publicationId'] ?? null,
             postMatch: isset($data['postMatch']) ? ContentDraftPostMatch::fromArray($data['postMatch']) : null,
             submittedAt: $data['submittedAt'],
+            slaWarnedAt: $data['slaWarnedAt'] ?? null,
             decidedAt: $data['decidedAt'] ?? null,
             createdAt: $data['createdAt'],
             creatorName: $data['creatorName'],

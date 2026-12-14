@@ -26,7 +26,7 @@ final class PublicationsMetricsResource
      *
      * For a clip whose platform cannot be synced: stores the view count a reviewer read off the post as a manual snapshot and settles the clip, so views above what was already paid earn from the campaign budget at the campaign's rate. Returns what was credited now and the clip's total. What is credited counts against the token's daily cap; passing it undoes the call.
      *
-     * Operation `publications.metrics.record`: POST /api/v1/publications/{id}/metrics. Audience: business. Scopes: publications:write, money:write. Moves money: counts against the token's daily spending cap.
+     * Operation `publications.metrics.record`: POST /api/v1/publications/{id}/metrics. Audience: business. Scopes: publications:write, money:write. Moves money: counts against the token's daily spending cap. Supports the option 'dryRun' => true.
      *
      * @param array{views: int} $params
      * @param RequestOptions $options

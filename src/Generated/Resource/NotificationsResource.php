@@ -44,7 +44,7 @@ final class NotificationsResource
      *
      * Marks the given notifications read, or every unread business notification of the token holder when `ids` is absent. Returns how many changed. Free.
      *
-     * Operation `notifications.mark_read`: POST /api/v1/notifications/read. Audience: business. Scopes: notifications:write.
+     * Operation `notifications.mark_read`: POST /api/v1/notifications/read. Audience: business. Scopes: notifications:write. Supports the option 'dryRun' => true.
      *
      * @param array{ids?: list<string>} $params
      * @param RequestOptions $options

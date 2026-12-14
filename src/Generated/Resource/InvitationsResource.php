@@ -43,11 +43,11 @@ final class InvitationsResource
     /**
      * Invite creators, an email address, or create an open link
      *
-     * Also in bulk: a list of email addresses, one of the organization's creator lists, or the creators of another of its campaigns (`target.kind` emails, list, campaign). With `followUpDays` an unanswered invitation is sent again by itself. Invites up to 500 creators by id (each is notified), one email address (an email is sent), or makes an open link anyone can accept. Creators already invited or participating are skipped and listed in skippedCreatorIds. Free; nothing is owed until an invited creator earns.
+     * Also in bulk: a list of email addresses, one of the organization's creator lists, or the creators of another of its campaigns (`target.kind` emails, list, campaign). With `followUpDays` an unanswered invitation is sent again by itself; `steps` makes that a sequence with a message per step, and `variantB` splits the recipients evenly between two subjects or messages (counts: invitations.stats). Every step goes out as an in-app notification and an email: no platform lets us send a direct message to a social account, so there is no DM step. A sequence stops when the creator joins, declines or writes to you. Invites up to 500 creators by id (each is notified), one email address (an email is sent), or makes an open link anyone can accept. Creators already invited or participating are skipped and listed in skippedCreatorIds. Free; nothing is owed until an invited creator earns.
      *
-     * Operation `invitations.create`: POST /api/v1/invitations. Audience: business. Scopes: invitations:write.
+     * Operation `invitations.create`: POST /api/v1/invitations. Audience: business. Scopes: invitations:write. Supports the option 'dryRun' => true.
      *
-     * @param array{campaignId: string, target: mixed, message?: string, followUpDays?: list<int>, expiresAt?: string} $params
+     * @param array{campaignId: string, target: mixed, message?: string, subject?: string, followUpDays?: list<int>, steps?: list<array{afterDays: int, message?: string}>, variantB?: array{subject?: string, message?: string}, expiresAt?: string} $params
      * @param RequestOptions $options
      *
      * @return Envelope<list<Model\Invitation>>
@@ -62,7 +62,7 @@ final class InvitationsResource
      *
      * Withdraws a pending invitation: its link stops working. An invitation that was already accepted is not undone.
      *
-     * Operation `invitations.revoke`: DELETE /api/v1/invitations/{id}. Audience: business. Scopes: invitations:write. Destructive.
+     * Operation `invitations.revoke`: DELETE /api/v1/invitations/{id}. Audience: business. Scopes: invitations:write. Destructive. Supports the option 'dryRun' => true.
      *
      * @param RequestOptions $options
      *
@@ -78,7 +78,7 @@ final class InvitationsResource
      *
      * Notifies the invited creator (or emails the invited address) once more and renews the invitation when it had expired. For pending or expired invitations; an accepted or revoked one answers 409. Free.
      *
-     * Operation `invitations.resend`: POST /api/v1/invitations/{id}/resend. Audience: business. Scopes: invitations:write.
+     * Operation `invitations.resend`: POST /api/v1/invitations/{id}/resend. Audience: business. Scopes: invitations:write. Supports the option 'dryRun' => true.
      *
      * @param array{expiresAt?: string} $params
      * @param RequestOptions $options
@@ -88,5 +88,22 @@ final class InvitationsResource
     public function resend(string $id, array $params = [], array $options = []): Model\Invitation
     {
         return $this->client->request('invitations.resend', ['id' => $id] + $params, $options);
+    }
+
+    /**
+     * Counts per send, per variant and per step of a campaign's invitations
+     *
+     * For each send (one invitations.create call to creators or email addresses), newest first: how many invitations each step went out for, and how many were opened and accepted at that step, per variant. Step 0 is the invitation, step n its n-th follow-up. `opened` counts invitations whose page was opened, at the step current when it first was; we do not see whether an email was opened, and a creator can join from the app without opening the page. Reads only.
+     *
+     * Operation `invitations.stats`: GET /api/v1/invitations/stats. Audience: business. Scopes: invitations:read.
+     *
+     * @param array{campaignId: string} $params
+     * @param RequestOptions $options
+     *
+     * @return list<Model\InvitationSendStats>
+     */
+    public function stats(array $params, array $options = []): array
+    {
+        return $this->client->request('invitations.stats', $params, $options);
     }
 }

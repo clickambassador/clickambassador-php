@@ -37,7 +37,14 @@ final class CreatorPublicationsSubmitResult
         public readonly ?string $angle,
         public readonly ?string $adCode,
         public readonly ?string $adCodeAt,
+        public readonly ?string $adCodeExpiresAt,
+        public readonly ?string $adCodeUsedAt,
+        public readonly ?string $adCodeRemindedAt,
+        public readonly ?string $hook,
+        public readonly ?int $approvedViews,
+        public readonly ?int $termsVersion,
         public readonly ?string $duplicateOfId,
+        public readonly ?string $topPerformerAt,
         public readonly array $raw = [],
     ) {
     }
@@ -69,7 +76,14 @@ final class CreatorPublicationsSubmitResult
             angle: $data['angle'] ?? null,
             adCode: $data['adCode'] ?? null,
             adCodeAt: $data['adCodeAt'] ?? null,
+            adCodeExpiresAt: $data['adCodeExpiresAt'] ?? null,
+            adCodeUsedAt: $data['adCodeUsedAt'] ?? null,
+            adCodeRemindedAt: $data['adCodeRemindedAt'] ?? null,
+            hook: $data['hook'] ?? null,
+            approvedViews: $data['approvedViews'] ?? null,
+            termsVersion: $data['termsVersion'] ?? null,
             duplicateOfId: $data['duplicateOfId'] ?? null,
+            topPerformerAt: $data['topPerformerAt'] ?? null,
             raw: $data,
         );
     }

@@ -10,6 +10,11 @@ final class PublicCompany
 {
     /**
      * @param list<PublicCompanySocialLinksItem> $socialLinks
+     * @param PublicCampaignCard|null $featuredCampaign The first of featuredCampaigns
+     * @param list<PublicCampaignCard> $featuredCampaigns Campaigns the company pins to the top, in its order, while they are listed
+     * @param list<'campaigns'|'about'|'values'|'results'|'creators'|'gallery'|'faq'|'press'|'guidelines'|'contact'> $sections The page's sections in the company's order, hidden ones left out
+     * @param PublicCompanyPage $page The company's own words and media; a hidden section's content is empty
+     * @param list<PublicCompanyTopCreatorsItem> $topCreators Creators with the most verified views in the company's campaigns who agreed to have their work shown (`showcaseClips` on their profile). Empty when the page hides the section
      * @param list<PublicReview> $reviews
      * @param list<PublicCompanyBrandsItem> $brands
      * @param PublicCompanyCampaigns $campaigns The company's open campaigns, one page of them
@@ -31,6 +36,11 @@ final class PublicCompany
         public readonly ?string $accentColor,
         public readonly array $socialLinks,
         public readonly ?PublicCampaignCard $featuredCampaign,
+        public readonly array $featuredCampaigns,
+        public readonly array $sections,
+        public readonly PublicCompanyPage $page,
+        public readonly array $topCreators,
+        public readonly CompanyTrust $trust,
         public readonly array $reviews,
         public readonly array $brands,
         public readonly PublicCompanyCampaigns $campaigns,
@@ -59,6 +69,11 @@ final class PublicCompany
             accentColor: $data['accentColor'] ?? null,
             socialLinks: array_values(array_map(static fn ($v) => PublicCompanySocialLinksItem::fromArray($v), $data['socialLinks'])),
             featuredCampaign: isset($data['featuredCampaign']) ? PublicCampaignCard::fromArray($data['featuredCampaign']) : null,
+            featuredCampaigns: array_values(array_map(static fn ($v) => PublicCampaignCard::fromArray($v), $data['featuredCampaigns'])),
+            sections: $data['sections'],
+            page: PublicCompanyPage::fromArray($data['page']),
+            topCreators: array_values(array_map(static fn ($v) => PublicCompanyTopCreatorsItem::fromArray($v), $data['topCreators'])),
+            trust: CompanyTrust::fromArray($data['trust']),
             reviews: array_values(array_map(static fn ($v) => PublicReview::fromArray($v), $data['reviews'])),
             brands: array_values(array_map(static fn ($v) => PublicCompanyBrandsItem::fromArray($v), $data['brands'])),
             campaigns: PublicCompanyCampaigns::fromArray($data['campaigns']),

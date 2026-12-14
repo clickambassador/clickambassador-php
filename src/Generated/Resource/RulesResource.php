@@ -43,7 +43,7 @@ final class RulesResource
      *
      * Adds a rule that runs from now on. `auto_approve` accepts applicants as they apply, with the creating member's permissions. `view_milestone` pays `bonusCents` from the campaign budget each time a verified publication reaches `views`, once per publication: that is a standing commitment of money, so creating or changing such a rule needs the scope `money:write` and `bonusCents` within the token's daily cap. The other triggers only notify. View-based triggers are for clipping campaigns.
      *
-     * Operation `rules.create`: POST /api/v1/rules. Audience: business. Scopes: campaigns:write.
+     * Operation `rules.create`: POST /api/v1/rules. Audience: business. Scopes: campaigns:write. Supports the option 'dryRun' => true.
      *
      * @param array{campaignId: string, trigger: 'budget_threshold'|'auto_approve'|'invitation_accepted'|'view_milestone'|'high_performer'|'performance_decline', config?: mixed, enabled?: bool} $params
      * @param RequestOptions $options
@@ -60,7 +60,7 @@ final class RulesResource
      *
      * Changes `enabled`, `config` (replaces the rule's settings; the trigger cannot change), or both. A switched-off rule does nothing until switched on again. Thresholds already announced are not announced again.
      *
-     * Operation `rules.update`: PATCH /api/v1/rules/{id}. Audience: business. Scopes: campaigns:write.
+     * Operation `rules.update`: PATCH /api/v1/rules/{id}. Audience: business. Scopes: campaigns:write. Supports the option 'dryRun' => true.
      *
      * @param array{enabled?: bool, config?: mixed} $params
      * @param RequestOptions $options
@@ -77,7 +77,7 @@ final class RulesResource
      *
      * Removes the rule for good; it stops acting at once. What it already did (approvals, bonuses) stays. To pause a rule instead, use rules.update with enabled false.
      *
-     * Operation `rules.delete`: DELETE /api/v1/rules/{id}. Audience: business. Scopes: campaigns:write. Destructive.
+     * Operation `rules.delete`: DELETE /api/v1/rules/{id}. Audience: business. Scopes: campaigns:write. Destructive. Supports the option 'dryRun' => true.
      *
      * @param RequestOptions $options
      *

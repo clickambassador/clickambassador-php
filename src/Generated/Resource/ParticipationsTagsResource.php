@@ -26,7 +26,7 @@ final class ParticipationsTagsResource
      *
      * Sets the organization's private labels on one participant (for sorting the participant list). Replaces the whole set; send an empty list to clear. The creator never sees them. Free.
      *
-     * Operation `participations.tags.set`: PUT /api/v1/participations/{id}/tags. Audience: business. Scopes: participations:write.
+     * Operation `participations.tags.set`: PUT /api/v1/participations/{id}/tags. Audience: business. Scopes: participations:write. Supports the option 'dryRun' => true.
      *
      * @param array{tags: list<string>} $params
      * @param RequestOptions $options

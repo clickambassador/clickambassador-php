@@ -44,7 +44,7 @@ final class DisputesResource
      *
      * Asks the platform to review a record of one of the organization's campaigns: a publication (invalid_submission, suspicious_views, rule_violation) or a conversion (ineligible_conversion, rule_violation). The platform's team decides and both sides see the decision; no money moves by opening a dispute. One open dispute per record: a second answers 409.
      *
-     * Operation `disputes.open`: POST /api/v1/disputes. Audience: business. Scopes: finance:write.
+     * Operation `disputes.open`: POST /api/v1/disputes. Audience: business. Scopes: finance:write. Supports the option 'dryRun' => true.
      *
      * @param array{subjectType: 'publication'|'conversion', subjectId: string, category: 'invalid_submission'|'suspicious_views'|'ineligible_conversion'|'rule_violation', reason: string} $params
      * @param RequestOptions $options

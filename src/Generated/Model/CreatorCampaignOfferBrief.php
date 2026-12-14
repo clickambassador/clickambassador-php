@@ -12,9 +12,10 @@ final class CreatorCampaignOfferBrief
      * @param string $objective Required to publish. What the content should achieve
      * @param string|null $messaging Key points to get across
      * @param list<string> $requiredMentions Accounts or names every publication must mention
+     * @param list<string> $spokenMentions Names that must be said out loud in the video, checked against what is heard in a draft
      * @param list<string> $hashtags Hashtags every publication must carry
      * @param list<string> $prohibitedClaims Things creators must not say
-     * @param list<string> $angles Content angles creators can pick from, like "before and after" or "day in the life"
+     * @param list<mixed> $angles Content angles creators pick from when they send a draft or a clip, each with its own hooks, beats, examples and optionally its own rate. A plain string is an angle of that name and nothing more
      * @param string|null $lengthGuidance How long a clip should be, like 15 to 45 seconds
      * @param int|null $minSeconds Shortest clip accepted, in seconds; drafts are checked against it
      * @param int|null $maxSeconds Longest clip accepted, in seconds; drafts are checked against it
@@ -30,6 +31,7 @@ final class CreatorCampaignOfferBrief
         public readonly string $objective,
         public readonly ?string $messaging,
         public readonly array $requiredMentions,
+        public readonly array $spokenMentions,
         public readonly array $hashtags,
         public readonly array $prohibitedClaims,
         public readonly array $angles,
@@ -55,6 +57,7 @@ final class CreatorCampaignOfferBrief
             objective: $data['objective'],
             messaging: $data['messaging'] ?? null,
             requiredMentions: $data['requiredMentions'],
+            spokenMentions: $data['spokenMentions'],
             hashtags: $data['hashtags'],
             prohibitedClaims: $data['prohibitedClaims'],
             angles: $data['angles'],

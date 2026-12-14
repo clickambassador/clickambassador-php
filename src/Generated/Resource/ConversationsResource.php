@@ -44,7 +44,7 @@ final class ConversationsResource
      *
      * Returns the thread between the organization and one creator about `subject` (direct when absent), creating it when it does not exist. A subject must be between this organization and this creator: a campaign the creator takes part in, an invitation or application of theirs, or an order from them. Nothing is sent and the creator sees nothing until messages.send. Free.
      *
-     * Operation `conversations.start`: POST /api/v1/conversations. Audience: business. Scopes: messages:write.
+     * Operation `conversations.start`: POST /api/v1/conversations. Audience: business. Scopes: messages:write. Supports the option 'dryRun' => true.
      *
      * @param array{creatorId: string, subject?: mixed} $params
      * @param RequestOptions $options
@@ -78,7 +78,7 @@ final class ConversationsResource
      *
      * Records that the token holder has read the thread up to now and clears its message notifications. Read state is per member: colleagues still see it unread. Free.
      *
-     * Operation `conversations.mark_read`: POST /api/v1/conversations/{id}/read. Audience: business. Scopes: messages:write.
+     * Operation `conversations.mark_read`: POST /api/v1/conversations/{id}/read. Audience: business. Scopes: messages:write. Supports the option 'dryRun' => true.
      *
      * @param RequestOptions $options
      *
@@ -94,7 +94,7 @@ final class ConversationsResource
      *
      * With `blocked` true the creator can no longer write to the organization in any thread (they can still read what was sent), and the organization cannot write to them until it unblocks. Reversible with `blocked` false.
      *
-     * Operation `conversations.block`: PUT /api/v1/conversations/{id}/block. Audience: business. Scopes: messages:write.
+     * Operation `conversations.block`: PUT /api/v1/conversations/{id}/block. Audience: business. Scopes: messages:write. Supports the option 'dryRun' => true.
      *
      * @param array{blocked: bool} $params
      * @param RequestOptions $options
@@ -111,7 +111,7 @@ final class ConversationsResource
      *
      * Flags the thread for the platform's team, who will read it. Use it for abuse, spam or attempts to move payment off the platform. The creator is not told. A new report reopens one that was resolved.
      *
-     * Operation `conversations.report`: POST /api/v1/conversations/{id}/report. Audience: business. Scopes: messages:write.
+     * Operation `conversations.report`: POST /api/v1/conversations/{id}/report. Audience: business. Scopes: messages:write. Supports the option 'dryRun' => true.
      *
      * @param array{reason: string} $params
      * @param RequestOptions $options

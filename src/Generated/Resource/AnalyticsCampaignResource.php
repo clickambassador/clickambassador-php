@@ -16,8 +16,13 @@ use ClickAmbassador\Requester;
  */
 final class AnalyticsCampaignResource
 {
+    public readonly AnalyticsCampaignFunnelResource $funnel;
+    public readonly AnalyticsCampaignClipsResource $clips;
+
     public function __construct(private readonly Requester $client)
     {
+        $this->funnel = new AnalyticsCampaignFunnelResource($client);
+        $this->clips = new AnalyticsCampaignClipsResource($client);
     }
 
     /**

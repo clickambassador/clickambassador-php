@@ -24,11 +24,11 @@ final class CreatorPublicationsAdCodeResource
     /**
      * Give the brand the ad code of a clip, or withdraw it
      *
-     * In a campaign whose rights include paid ads (`rights.paidAds` on the publication), the brand needs the creator's authorization to run each clip as an ad: on TikTok the Spark Ads code (the clip's Ad settings, Generate code), on Instagram and Facebook the partnership ad code. Send it as `code`; send null to withdraw it. The brand reads it on the publication. Refused (422) where the campaign does not run ads. Moves no money.
+     * In a campaign whose rights include paid ads (`rights.paidAds` on the publication), the brand needs the creator's authorization to run each clip as an ad: on TikTok the Spark Ads code (the clip's Ad settings, Generate code), on Instagram and Facebook the partnership ad code. Send it as `code`, with `expiresAt` when the platform gave the code an end date (a TikTok Spark code is generated for 7, 30, 60 or 365 days), so the brand is warned before it lapses; send null to withdraw it. The creator is asked for it when the clip is verified and reminded once if none arrives. The brand reads it on the publication. Refused (422) where the campaign does not run ads. Moves no money.
      *
      * Operation `creator.publications.ad_code.set`: PUT /api/v1/creator/publications/{id}/ad-code. Audience: creator. Scopes: content:write.
      *
-     * @param array{code: string|null} $params
+     * @param array{code: string|null, expiresAt?: string|null} $params
      * @param RequestOptions $options
      *
      * @return Model\CreatorPublicationsAdCodeSetResult

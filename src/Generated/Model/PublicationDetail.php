@@ -11,8 +11,12 @@ final class PublicationDetail
     /**
      * @param 'tiktok'|'instagram'|'youtube'|'facebook'|'x' $platform
      * @param 'submitted'|'pending_verification'|'verified'|'rejected'|'restricted'|'removed'|'unavailable' $status
-     * @param string|null $angle Which of the brief's angles the clip takes, when the creator said
+     * @param string|null $angle The id of the brief's angle the clip takes (`brief.angles[].id`), when the creator said, at submission or on the draft it was made from
      * @param string|null $adCode The creator's authorization to run the clip as a paid ad (a TikTok Spark Ads code, a Meta partnership ad code), in a campaign whose `config.rights.paidAds` is on
+     * @param string|null $adCodeExpiresAt When the platform stops honouring the ad code, where the creator said
+     * @param string|null $adCodeUsedAt When a member marked the ad code as put into an ad (publications.ad_code.mark_used)
+     * @param string|null $adCodeRemindedAt When the creator was reminded that the clip has no ad code yet; sent once
+     * @param string|null $hook The hook of that angle's library the clip opens with, when the creator said
      * @param string|null $duplicateOfId The earlier publication this is the same video as (by the same creator on another account, or by another creator in the campaign). The first post of a video counts; a later one waits in `pending_verification` with a `duplicate_clip` fraud alert until a reviewer decides. Detected where the platform publishes pictures of the video (YouTube)
      * @param list<PublicationDetailHistoryItem> $history
      * @param list<PublicationDetailDailyItem> $daily
@@ -40,7 +44,14 @@ final class PublicationDetail
         public readonly ?string $angle,
         public readonly ?string $adCode,
         public readonly ?string $adCodeAt,
+        public readonly ?string $adCodeExpiresAt,
+        public readonly ?string $adCodeUsedAt,
+        public readonly ?string $adCodeRemindedAt,
+        public readonly ?string $hook,
+        public readonly ?int $approvedViews,
+        public readonly ?int $termsVersion,
         public readonly ?string $duplicateOfId,
+        public readonly ?string $topPerformerAt,
         public readonly string $campaignName,
         public readonly string $currency,
         public readonly array $history,
@@ -76,7 +87,14 @@ final class PublicationDetail
             angle: $data['angle'] ?? null,
             adCode: $data['adCode'] ?? null,
             adCodeAt: $data['adCodeAt'] ?? null,
+            adCodeExpiresAt: $data['adCodeExpiresAt'] ?? null,
+            adCodeUsedAt: $data['adCodeUsedAt'] ?? null,
+            adCodeRemindedAt: $data['adCodeRemindedAt'] ?? null,
+            hook: $data['hook'] ?? null,
+            approvedViews: $data['approvedViews'] ?? null,
+            termsVersion: $data['termsVersion'] ?? null,
             duplicateOfId: $data['duplicateOfId'] ?? null,
+            topPerformerAt: $data['topPerformerAt'] ?? null,
             campaignName: $data['campaignName'],
             currency: $data['currency'],
             history: array_values(array_map(static fn ($v) => PublicationDetailHistoryItem::fromArray($v), $data['history'])),

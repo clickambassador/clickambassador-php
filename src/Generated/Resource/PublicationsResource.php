@@ -18,10 +18,16 @@ use ClickAmbassador\Requester;
  */
 final class PublicationsResource
 {
+    public readonly PublicationsAdCodesResource $adCodes;
+    public readonly PublicationsAdCodeResource $adCode;
+    public readonly PublicationsViewsResource $views;
     public readonly PublicationsMetricsResource $metrics;
 
     public function __construct(private readonly Requester $client)
     {
+        $this->adCodes = new PublicationsAdCodesResource($client);
+        $this->adCode = new PublicationsAdCodeResource($client);
+        $this->views = new PublicationsViewsResource($client);
         $this->metrics = new PublicationsMetricsResource($client);
     }
 
@@ -43,11 +49,28 @@ final class PublicationsResource
     }
 
     /**
+     * A campaign's verified clips totalled by angle
+     *
+     * For comparing the brief's angles: per angle (`brief.angles[].id`) the number of verified clips, their views and what they earned, most viewed first, and within each angle the same per hook (`hooks`) for the clips whose creator said which hook they used. Clips that named no angle are the row whose `angle` is null. The clips themselves: publications.list with `angle`. Reads only.
+     *
+     * Operation `publications.by_angle`: GET /api/v1/publications/by-angle. Audience: business. Scopes: publications:read.
+     *
+     * @param array{campaignId: string} $params
+     * @param RequestOptions $options
+     *
+     * @return list<Model\AngleTotals>
+     */
+    public function byAngle(array $params, array $options = []): array
+    {
+        return $this->client->request('publications.by_angle', $params, $options);
+    }
+
+    /**
      * Approve, reject, flag or send back a publication
      *
      * Decides on a submitted clip. `approve` verifies it, so its views earn from the campaign budget; `reject` ends it; `request_changes` sends it back to the creator; `flag` raises it for a fraud check. Every decision except `approve` needs a note the creator can read. What an approval credits at once counts against the token's daily cap; passing it undoes the call.
      *
-     * Operation `publications.review`: POST /api/v1/publications/{id}/review. Audience: business. Scopes: publications:write, money:write. Moves money: counts against the token's daily spending cap.
+     * Operation `publications.review`: POST /api/v1/publications/{id}/review. Audience: business. Scopes: publications:write, money:write. Moves money: counts against the token's daily spending cap. Supports the option 'dryRun' => true.
      *
      * @param array{decision: 'approve'|'reject'|'request_changes'|'flag', note?: string} $params
      * @param RequestOptions $options

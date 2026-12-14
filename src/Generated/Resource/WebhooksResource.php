@@ -47,7 +47,7 @@ final class WebhooksResource
      *
      * Operation `webhooks.create`: POST /api/v1/webhooks. Audience: business. Scopes: organization:write.
      *
-     * @param array{url: string, events?: list<'campaign.created'|'campaign.published'|'campaign.status_changed'|'campaign.budget_threshold'|'campaign.topup_failed'|'invoice.issued'|'invoice.paid'|'invoice.overdue'|'creator.invited'|'creator.applied'|'creator.approved'|'creator.rejected'|'participation.activated'|'participation.suspended'|'draft.submitted'|'draft.decided'|'publication.submitted'|'publication.verified'|'publication.rejected'|'publication.metrics.updated'|'referral.link.created'|'conversion.recorded'|'commission.approved'|'commission.reversed'|'earning.created'|'payout.requested'|'payout.completed'|'payout.failed'|'order.requested'|'order.accepted'|'order.declined'|'order.delivered'|'order.revision_requested'|'order.completed'|'order.cancelled'|'review.created'|'fraud.alert_opened'|'dispute.opened'|'dispute.resolved'>} $params
+     * @param array{url: string, events?: list<'campaign.created'|'campaign.updated'|'campaign.published'|'campaign.status_changed'|'campaign.paused'|'campaign.terms_changed'|'campaign.budget_threshold'|'campaign.budget_low'|'campaign.topup_failed'|'invoice.issued'|'invoice.paid'|'invoice.overdue'|'creator.invited'|'creator.applied'|'application.scored'|'creator.approved'|'creator.rejected'|'creator.waitlisted'|'participation.activated'|'participation.suspended'|'participation.quota_reminder'|'draft.submitted'|'draft.decided'|'draft.sla_warning'|'publication.submitted'|'publication.verified'|'publication.rejected'|'publication.metrics.updated'|'publication.top_performer'|'publication.ad_code_reminder'|'referral.link.created'|'conversion.recorded'|'commission.approved'|'commission.reversed'|'earning.created'|'payout.requested'|'payout.completed'|'payout.failed'|'order.requested'|'order.accepted'|'order.declined'|'order.delivered'|'order.revision_requested'|'order.completed'|'order.cancelled'|'review.created'|'fraud.alert_opened'|'dispute.opened'|'dispute.resolved'|'social_account.verification_lapsed'>} $params
      * @param RequestOptions $options
      *
      * @return Model\WebhookWithSecret
@@ -62,9 +62,9 @@ final class WebhooksResource
      *
      * Another https address, other event types (an empty list means all), or `enabled`: false pauses the address, true resumes it and starts its failure count again. An address is paused by itself after 25 failed attempts in a row (`disabledAt`, `disabledReason`); events that happened while it was paused are not sent later.
      *
-     * Operation `webhooks.update`: PATCH /api/v1/webhooks/{id}. Audience: business. Scopes: organization:write.
+     * Operation `webhooks.update`: PATCH /api/v1/webhooks/{id}. Audience: business. Scopes: organization:write. Supports the option 'dryRun' => true.
      *
-     * @param array{url?: string, events?: list<'campaign.created'|'campaign.published'|'campaign.status_changed'|'campaign.budget_threshold'|'campaign.topup_failed'|'invoice.issued'|'invoice.paid'|'invoice.overdue'|'creator.invited'|'creator.applied'|'creator.approved'|'creator.rejected'|'participation.activated'|'participation.suspended'|'draft.submitted'|'draft.decided'|'publication.submitted'|'publication.verified'|'publication.rejected'|'publication.metrics.updated'|'referral.link.created'|'conversion.recorded'|'commission.approved'|'commission.reversed'|'earning.created'|'payout.requested'|'payout.completed'|'payout.failed'|'order.requested'|'order.accepted'|'order.declined'|'order.delivered'|'order.revision_requested'|'order.completed'|'order.cancelled'|'review.created'|'fraud.alert_opened'|'dispute.opened'|'dispute.resolved'>, enabled?: bool} $params
+     * @param array{url?: string, events?: list<'campaign.created'|'campaign.updated'|'campaign.published'|'campaign.status_changed'|'campaign.paused'|'campaign.terms_changed'|'campaign.budget_threshold'|'campaign.budget_low'|'campaign.topup_failed'|'invoice.issued'|'invoice.paid'|'invoice.overdue'|'creator.invited'|'creator.applied'|'application.scored'|'creator.approved'|'creator.rejected'|'creator.waitlisted'|'participation.activated'|'participation.suspended'|'participation.quota_reminder'|'draft.submitted'|'draft.decided'|'draft.sla_warning'|'publication.submitted'|'publication.verified'|'publication.rejected'|'publication.metrics.updated'|'publication.top_performer'|'publication.ad_code_reminder'|'referral.link.created'|'conversion.recorded'|'commission.approved'|'commission.reversed'|'earning.created'|'payout.requested'|'payout.completed'|'payout.failed'|'order.requested'|'order.accepted'|'order.declined'|'order.delivered'|'order.revision_requested'|'order.completed'|'order.cancelled'|'review.created'|'fraud.alert_opened'|'dispute.opened'|'dispute.resolved'|'social_account.verification_lapsed'>, enabled?: bool} $params
      * @param RequestOptions $options
      *
      * @return Model\WebhooksUpdateResult
@@ -79,7 +79,7 @@ final class WebhooksResource
      *
      * Removes the address; events already queued for it are dropped. 404 when it is not the organization's.
      *
-     * Operation `webhooks.delete`: DELETE /api/v1/webhooks/{id}. Audience: business. Scopes: organization:write. Destructive.
+     * Operation `webhooks.delete`: DELETE /api/v1/webhooks/{id}. Audience: business. Scopes: organization:write. Destructive. Supports the option 'dryRun' => true.
      *
      * @param RequestOptions $options
      *

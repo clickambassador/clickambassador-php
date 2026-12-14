@@ -86,7 +86,7 @@ final class ClientTest extends TestCase
     {
         $client = TestClient::with(new FakeHttpClient());
         foreach ([fn() => $client->request('campaigns.nope'), fn() => $client->request('me.get', [], ['dryrun' => true]),
-            fn() => $client->request('campaigns.get'), fn() => $client->request('campaigns.pause', ['id' => 'c1'], ['dryRun' => true])] as $call) {
+            fn() => $client->request('campaigns.get'), fn() => $client->request('campaigns.refund', ['id' => 'c1'], ['dryRun' => true])] as $call) {
             try {
                 $call();
                 self::fail('Expected an InvalidArgumentException');

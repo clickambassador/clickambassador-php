@@ -46,7 +46,7 @@ final class CreatorDraftsResource
      *
      * Operation `creator.drafts.submit`: POST /api/v1/creator/drafts. Audience: creator. Scopes: content:write.
      *
-     * @param array{url: string, caption?: string, hashtags?: list<string>, note?: string, durationSeconds?: int|float, width?: int, height?: int, campaignId: string, platform: 'tiktok'|'instagram'|'youtube'|'facebook'|'x'} $params
+     * @param array{url: string, caption?: string, hashtags?: list<string>, note?: string, durationSeconds?: int|float, width?: int, height?: int, campaignId: string, platform: 'tiktok'|'instagram'|'youtube'|'facebook'|'x', angle?: string, hook?: string} $params
      * @param RequestOptions $options
      *
      * @return Model\CreatorDraft

@@ -13,6 +13,7 @@ final class PublicCampaignCard
      * @param 'draft'|'pending_review'|'scheduled'|'active'|'paused'|'budget_exhausted'|'completed'|'cancelled'|'archived' $status
      * @param 'public'|'application'|'invite_only' $accessMode
      * @param list<string> $platforms
+     * @param bool $orgVerified Whether the organization behind the campaign is verified
      * @param string|null $summary Clipping: the brief's length guidance. Ambassador: the product promoted
      * @param array<string, mixed> $raw the parsed JSON this object was built from
      */
@@ -28,6 +29,7 @@ final class PublicCampaignCard
         public readonly ?string $startsAt,
         public readonly ?string $endsAt,
         public readonly string $orgName,
+        public readonly bool $orgVerified,
         public readonly ?PublicCampaignCardBrand $brand,
         public readonly mixed $headline,
         public readonly ?string $summary,
@@ -53,6 +55,7 @@ final class PublicCampaignCard
             startsAt: $data['startsAt'] ?? null,
             endsAt: $data['endsAt'] ?? null,
             orgName: $data['orgName'],
+            orgVerified: $data['orgVerified'],
             brand: isset($data['brand']) ? PublicCampaignCardBrand::fromArray($data['brand']) : null,
             headline: $data['headline'] ?? null,
             summary: $data['summary'] ?? null,

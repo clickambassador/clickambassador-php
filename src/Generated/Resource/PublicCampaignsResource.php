@@ -46,12 +46,13 @@ final class PublicCampaignsResource
      *
      * Operation `public.campaigns.get`: GET /api/v1/public/campaigns/{id}. Audience: any. Needs no token.
      *
+     * @param array{locale?: string} $params
      * @param RequestOptions $options
      *
      * @return Model\PublicCampaign
      */
-    public function get(string $id, array $options = []): Model\PublicCampaign
+    public function get(string $id, array $params = [], array $options = []): Model\PublicCampaign
     {
-        return $this->client->request('public.campaigns.get', ['id' => $id], $options);
+        return $this->client->request('public.campaigns.get', ['id' => $id] + $params, $options);
     }
 }

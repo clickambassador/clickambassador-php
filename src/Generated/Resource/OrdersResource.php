@@ -110,7 +110,7 @@ final class OrdersResource
      *
      * Asks the creator to revise a delivered order, with a note saying what should change. Uses one of the revisions the package includes; when none are left the call answers 409 and the choice is to approve or to contact the creator. Free.
      *
-     * Operation `orders.request_revision`: POST /api/v1/orders/{id}/revision. Audience: business. Scopes: orders:write.
+     * Operation `orders.request_revision`: POST /api/v1/orders/{id}/revision. Audience: business. Scopes: orders:write. Supports the option 'dryRun' => true.
      *
      * @param array{note: string} $params
      * @param RequestOptions $options

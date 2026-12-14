@@ -42,7 +42,7 @@ final class RepliesResource
      *
      * Stores a reusable message text for the whole organization. At most 30: delete one first when full. Free.
      *
-     * Operation `replies.create`: POST /api/v1/replies. Audience: business. Scopes: organization:write.
+     * Operation `replies.create`: POST /api/v1/replies. Audience: business. Scopes: organization:write. Supports the option 'dryRun' => true.
      *
      * @param array{title: string, body: string} $params
      * @param RequestOptions $options
@@ -59,7 +59,7 @@ final class RepliesResource
      *
      * Replaces the title and body of the saved reply with this id (creates it when the id is unknown). Returns every saved reply.
      *
-     * Operation `replies.update`: PUT /api/v1/replies/{replyId}. Audience: business. Scopes: organization:write.
+     * Operation `replies.update`: PUT /api/v1/replies/{replyId}. Audience: business. Scopes: organization:write. Supports the option 'dryRun' => true.
      *
      * @param array{title: string, body: string} $params
      * @param RequestOptions $options
@@ -76,7 +76,7 @@ final class RepliesResource
      *
      * Removes the saved reply for the whole organization. Messages already sent with it are untouched. Returns the replies that remain.
      *
-     * Operation `replies.delete`: DELETE /api/v1/replies/{replyId}. Audience: business. Scopes: organization:write. Destructive.
+     * Operation `replies.delete`: DELETE /api/v1/replies/{replyId}. Audience: business. Scopes: organization:write. Destructive. Supports the option 'dryRun' => true.
      *
      * @param RequestOptions $options
      *

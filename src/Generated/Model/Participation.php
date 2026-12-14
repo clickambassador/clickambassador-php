@@ -9,7 +9,7 @@ namespace ClickAmbassador\Generated\Model;
 final class Participation
 {
     /**
-     * @param 'invited'|'applied'|'pending_approval'|'approved'|'active'|'suspended'|'rejected'|'completed'|'withdrawn' $status
+     * @param 'invited'|'applied'|'pending_approval'|'waitlisted'|'approved'|'active'|'suspended'|'rejected'|'completed'|'withdrawn' $status
      * @param list<ParticipationApplicationAnswersItem> $applicationAnswers
      * @param list<string> $tags
      * @param list<string> $socialAccountIds
@@ -24,13 +24,16 @@ final class Participation
         public readonly ?string $applicationNote,
         public readonly array $applicationAnswers,
         public readonly array $tags,
+        public readonly bool $shortlisted,
         public readonly ?string $invitationId,
         public readonly array $socialAccountIds,
+        public readonly ?string $source,
         public readonly ?array $compensationOverride,
         public readonly ?string $referralParticipantId,
         public readonly ?string $referralCode,
         public readonly ?string $referralUrl,
         public readonly ?string $acceptedAt,
+        public readonly ?string $waitlistedAt,
         public readonly string $createdAt,
         public readonly array $raw = [],
     ) {
@@ -49,13 +52,16 @@ final class Participation
             applicationNote: $data['applicationNote'] ?? null,
             applicationAnswers: array_values(array_map(static fn ($v) => ParticipationApplicationAnswersItem::fromArray($v), $data['applicationAnswers'])),
             tags: $data['tags'],
+            shortlisted: $data['shortlisted'],
             invitationId: $data['invitationId'] ?? null,
             socialAccountIds: $data['socialAccountIds'],
+            source: $data['source'] ?? null,
             compensationOverride: $data['compensationOverride'] ?? null,
             referralParticipantId: $data['referralParticipantId'] ?? null,
             referralCode: $data['referralCode'] ?? null,
             referralUrl: $data['referralUrl'] ?? null,
             acceptedAt: $data['acceptedAt'] ?? null,
+            waitlistedAt: $data['waitlistedAt'] ?? null,
             createdAt: $data['createdAt'],
             raw: $data,
         );

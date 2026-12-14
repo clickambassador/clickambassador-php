@@ -18,6 +18,7 @@ final class CreatorProfile
      * @param list<CreatorProfileLinksItem> $links
      * @param list<string> $featuredAccountIds
      * @param bool $listedPublicly Whether the creator appears in the public directory
+     * @param bool $showcaseClips Whether companies' public pages and campaign listings may show this creator's verified clips, with their name, the clip's views and a band of what they earned there (never the exact amount). Off unless the creator turns it on
      * @param bool $payoutsEnabled Whether the Stripe payout account, if any, can receive money
      * @param string|null $suspendedAt Set while the platform has suspended this creator: joining, messaging and payouts are refused
      * @param list<CreatorSocialAccount> $socialAccounts
@@ -44,6 +45,7 @@ final class CreatorProfile
         public readonly CreatorProfileSections $sections,
         public readonly array $featuredAccountIds,
         public readonly bool $listedPublicly,
+        public readonly bool $showcaseClips,
         public readonly bool $payoutsEnabled,
         public readonly ?string $suspendedAt,
         public readonly string $createdAt,
@@ -78,6 +80,7 @@ final class CreatorProfile
             sections: CreatorProfileSections::fromArray($data['sections']),
             featuredAccountIds: $data['featuredAccountIds'],
             listedPublicly: $data['listedPublicly'],
+            showcaseClips: $data['showcaseClips'],
             payoutsEnabled: $data['payoutsEnabled'],
             suspendedAt: $data['suspendedAt'] ?? null,
             createdAt: $data['createdAt'],

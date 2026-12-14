@@ -45,7 +45,7 @@ final class CreatorListsResource
      *
      * Makes an empty named list to collect creators in, for example a shortlist to invite together (read its members and pass their ids to invitations.create). Free.
      *
-     * Operation `creator_lists.create`: POST /api/v1/creator-lists. Audience: business. Scopes: creators:write.
+     * Operation `creator_lists.create`: POST /api/v1/creator-lists. Audience: business. Scopes: creators:write. Supports the option 'dryRun' => true.
      *
      * @param array{name: string} $params
      * @param RequestOptions $options
@@ -78,7 +78,7 @@ final class CreatorListsResource
      *
      * Changes the list's name; its members stay.
      *
-     * Operation `creator_lists.rename`: PATCH /api/v1/creator-lists/{id}. Audience: business. Scopes: creators:write.
+     * Operation `creator_lists.rename`: PATCH /api/v1/creator-lists/{id}. Audience: business. Scopes: creators:write. Supports the option 'dryRun' => true.
      *
      * @param array{name: string} $params
      * @param RequestOptions $options
@@ -95,7 +95,7 @@ final class CreatorListsResource
      *
      * Removes the list and its memberships for good. The creators themselves, and the organization's notes and pipeline status for them, stay.
      *
-     * Operation `creator_lists.delete`: DELETE /api/v1/creator-lists/{id}. Audience: business. Scopes: creators:write. Destructive.
+     * Operation `creator_lists.delete`: DELETE /api/v1/creator-lists/{id}. Audience: business. Scopes: creators:write. Destructive. Supports the option 'dryRun' => true.
      *
      * @param RequestOptions $options
      *

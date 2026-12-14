@@ -19,10 +19,12 @@ use ClickAmbassador\Requester;
 final class CreatorCampaignsResource
 {
     public readonly CreatorCampaignsAssetsResource $assets;
+    public readonly CreatorCampaignsClipsResource $clips;
 
     public function __construct(private readonly Requester $client)
     {
         $this->assets = new CreatorCampaignsAssetsResource($client);
+        $this->clips = new CreatorCampaignsClipsResource($client);
     }
 
     /**
@@ -49,13 +51,14 @@ final class CreatorCampaignsResource
      *
      * Operation `creator.campaigns.get`: GET /api/v1/creator/campaigns/{id}. Audience: creator. Scopes: applications:read.
      *
+     * @param array{locale?: string} $params
      * @param RequestOptions $options
      *
      * @return Model\CreatorCampaignOffer
      */
-    public function get(string $id, array $options = []): Model\CreatorCampaignOffer
+    public function get(string $id, array $params = [], array $options = []): Model\CreatorCampaignOffer
     {
-        return $this->client->request('creator.campaigns.get', ['id' => $id], $options);
+        return $this->client->request('creator.campaigns.get', ['id' => $id] + $params, $options);
     }
 
     /**
@@ -65,7 +68,7 @@ final class CreatorCampaignsResource
      *
      * Operation `creator.campaigns.join`: POST /api/v1/creator/campaigns/{id}/join. Audience: creator. Scopes: applications:write. Supports the option 'dryRun' => true.
      *
-     * @param array{applicationNote?: string, socialAccountIds?: list<string>, answers?: array<string, mixed>} $params
+     * @param array{applicationNote?: string, socialAccountIds?: list<string>, answers?: array<string, mixed>, ref?: string} $params
      * @param RequestOptions $options
      *
      * @return Model\CreatorParticipation

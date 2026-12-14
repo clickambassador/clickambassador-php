@@ -24,11 +24,11 @@ final class OrganizationPageResource
     /**
      * Edit the public company page
      *
-     * Changes what creators see on the organization's public page: tagline, description, industry, website, logo and cover (as addresses), accent colour (#rrggbb), up to 8 links and the featured campaign (one of this organization's). Only the fields sent change; send null to clear one. Public at once.
+     * Changes what creators see on the organization's public page, which is at /companies/<slug> and at the short /<slug>; `slug` changes that address. The header: tagline, description, industry, website, logo and cover (as addresses), accent colour (#rrggbb), up to 8 links. The page itself: `sections` (their order, and which are hidden), `about`, `values` (3 to 6 cards), `faq`, `gallery` (images and videos), `press`, `contact`, `guidelines` (do's, don'ts, approved and banned claims), `featuredCampaignIds` (pinned, in order; `featuredCampaignId` is the single form of the same thing), `stats` (which figures computed by Click Ambassador the page shows), `videoUrl`, `secondaryColor`, `logoDarkUrl`, `coverFocus`, `coverMobileUrl` (a crop for phones), `theme` (button corners and heading style, from fixed lists) and `seo` (title, description and image of a shared link; `noindex`). An address is one you host or the `url` assets.upload_url returned. Only the fields sent change, each as a whole; send null to clear one. Public at once.
      *
-     * Operation `organization.page.update`: PATCH /api/v1/organization/page. Audience: business. Scopes: organization:write.
+     * Operation `organization.page.update`: PATCH /api/v1/organization/page. Audience: business. Scopes: organization:write. Supports the option 'dryRun' => true.
      *
-     * @param array{tagline?: string|null, description?: string|null, industry?: string|null, website?: string|null, logoUrl?: string|null, coverUrl?: string|null, accentColor?: string|null, socialLinks?: list<array{label: string, url: string}>, featuredCampaignId?: string|null} $params
+     * @param array{slug?: string, tagline?: string|null, description?: string|null, industry?: string|null, website?: string|null, logoUrl?: string|null, coverUrl?: string|null, accentColor?: string|null, socialLinks?: list<array{label: string, url: string}>, featuredCampaignId?: string|null, sections?: array{order?: list<'campaigns'|'about'|'values'|'results'|'creators'|'gallery'|'faq'|'press'|'guidelines'|'contact'>, hidden?: list<'campaigns'|'about'|'values'|'results'|'creators'|'gallery'|'faq'|'press'|'guidelines'|'contact'>}|null, about?: string|null, values?: list<array{icon: 'dollar'|'bolt'|'clock'|'shield'|'heart'|'star'|'users'|'chart'|'message'|'globe', title: string, text: string}>|null, faq?: list<array{question: string, answer: string}>|null, gallery?: list<array{type?: 'image'|'video', url: string, caption?: string}>|null, press?: list<array{name: string, url: string, logoUrl?: string}>|null, contact?: list<array{label: string, value: mixed}>|null, featuredCampaignIds?: list<string>|null, stats?: list<'totalPaid'|'clipsVerified'|'averageCpm'|'payoutDays'|'draftSla'>|null, videoUrl?: string|null, secondaryColor?: string|null, logoDarkUrl?: string|null, coverMobileUrl?: string|null, theme?: array{buttons?: 'rounded'|'pill'|'square', headings?: 'heavy'|'medium'|'caps'}|null, coverFocus?: array{x: int, y: int}|null, seo?: array{title?: string, description?: string, imageUrl?: string, noindex?: bool}|null, guidelines?: array{dos?: list<string>, donts?: list<string>, approvedClaims?: list<string>, bannedClaims?: list<string>}|null} $params
      * @param RequestOptions $options
      *
      * @return Model\Organization
@@ -36,5 +36,37 @@ final class OrganizationPageResource
     public function update(array $params = [], array $options = []): Model\Organization
     {
         return $this->client->request('organization.page.update', $params, $options);
+    }
+
+    /**
+     * Recruiting links: visits and applications per source
+     *
+     * A link to the company page or to a campaign listing with `?ref=<source>` (letters, digits, - and _, like `?ref=tiktok-bio`) is counted under that source, and a creator who arrives by it and applies or joins keeps it on the application. Per source: `visits` (openings of the company page and of listings, one per visitor, page and day; bots are left out), `uniqueVisitors` (different visitors among them, told apart per day by a hash of address and browser that is not kept beyond it), `applicationsStarted` (join forms opened) and `applications` (creators who applied or joined). The row with `source` null counts openings without a ref. Most visited first. Reads only.
+     *
+     * Operation `organization.page.sources`: GET /api/v1/organization/page/sources. Audience: business. Scopes: analytics:read.
+     *
+     * @param RequestOptions $options
+     *
+     * @return list<Model\PageSource>
+     */
+    public function sources(array $options = []): array
+    {
+        return $this->client->request('organization.page.sources', [], $options);
+    }
+
+    /**
+     * Company page and listings in figures
+     *
+     * Over the company page and the organization's campaign listings together: `views` and `uniqueVisitors` (counted as in organization.page.sources), `applicationsStarted` (join forms opened by signed-in creators) and `applicationsFinished` (creators who applied or joined, by any way in), `sections` (for each part of the company page, in how many visits it scrolled into view) and `sources` (the rows of organization.page.sources). Counted from the day visitors were first told apart; earlier openings are in `views` only. Reads only.
+     *
+     * Operation `organization.page.analytics`: GET /api/v1/organization/page/analytics. Audience: business. Scopes: analytics:read.
+     *
+     * @param RequestOptions $options
+     *
+     * @return Model\PageAnalytics
+     */
+    public function analytics(array $options = []): Model\PageAnalytics
+    {
+        return $this->client->request('organization.page.analytics', [], $options);
     }
 }

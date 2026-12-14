@@ -10,6 +10,7 @@ final class AccountOrganization
 {
     /**
      * @param 'business'|'agency' $kind
+     * @param list<string> $previousSlugs
      * @param 'owner'|'admin'|'campaign_manager'|'recruiter'|'analyst'|'finance'|'viewer' $role
      * @param array<string, mixed> $raw the parsed JSON this object was built from
      */
@@ -18,6 +19,7 @@ final class AccountOrganization
         public readonly string $kind,
         public readonly string $name,
         public readonly string $slug,
+        public readonly array $previousSlugs,
         public readonly ?string $website,
         public readonly ?string $industry,
         public readonly ?string $description,
@@ -26,6 +28,8 @@ final class AccountOrganization
         public readonly ?string $tagline,
         public readonly ?string $accentColor,
         public readonly ?string $featuredCampaignId,
+        public readonly mixed $page,
+        public readonly mixed $verification,
         public readonly ?string $country,
         public readonly ?string $contactEmail,
         public readonly ?int $platformFeeBps,
@@ -49,6 +53,7 @@ final class AccountOrganization
             kind: $data['kind'],
             name: $data['name'],
             slug: $data['slug'],
+            previousSlugs: $data['previousSlugs'],
             website: $data['website'] ?? null,
             industry: $data['industry'] ?? null,
             description: $data['description'] ?? null,
@@ -57,6 +62,8 @@ final class AccountOrganization
             tagline: $data['tagline'] ?? null,
             accentColor: $data['accentColor'] ?? null,
             featuredCampaignId: $data['featuredCampaignId'] ?? null,
+            page: $data['page'] ?? null,
+            verification: $data['verification'] ?? null,
             country: $data['country'] ?? null,
             contactEmail: $data['contactEmail'] ?? null,
             platformFeeBps: $data['platformFeeBps'] ?? null,

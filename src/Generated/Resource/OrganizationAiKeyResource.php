@@ -43,7 +43,7 @@ final class OrganizationAiKeyResource
      *
      * Deletes the stored key. From then on drafts are checked for prohibited claims word for word only, and nothing more is billed to the key. Checks already made stay on their drafts.
      *
-     * Operation `organization.ai_key.remove`: DELETE /api/v1/organization/ai-key. Audience: business. Scopes: organization:write. Destructive.
+     * Operation `organization.ai_key.remove`: DELETE /api/v1/organization/ai-key. Audience: business. Scopes: organization:write. Destructive. Supports the option 'dryRun' => true.
      *
      * @param RequestOptions $options
      *

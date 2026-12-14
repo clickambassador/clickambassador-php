@@ -13,10 +13,15 @@ final class CreatorCampaignOffer
      * @param 'draft'|'pending_review'|'scheduled'|'active'|'paused'|'budget_exhausted'|'completed'|'cancelled'|'archived' $status
      * @param 'public'|'application'|'invite_only' $accessMode
      * @param list<string> $platforms
+     * @param bool $orgVerified Whether the organization behind the campaign is verified
      * @param string|null $summary Clipping: the brief's length guidance. Ambassador: the product promoted
      * @param CreatorCampaignOfferBrief|null $brief What to make and say. Null when the business has not written a valid one
      * @param mixed $terms What a creator earns. Program credentials and link templates are never included
+     * @param CreatorCampaignOfferUpcomingTerms|null $upcomingTerms A change of terms that creators were given notice of: `terms` still shows what is in force, this what changes and when. Clips submitted before `effectiveAt` keep the current terms
      * @param CreatorCampaignOfferPresentation $presentation Cover, gallery, highlights, FAQ, application questions and perks
+     * @param CreatorCampaignOfferStats|null $stats Counts the business chose to show (`presentation.liveStats`): accepted creators, verified clips, cents paid out to creators. Each null when switched off or still zero
+     * @param string|null $locale The translation applied to `name`, `description`, `presentation.highlights` and `presentation.faq` (see the `locale` query parameter); null: as the business first wrote them
+     * @param list<CreatorCampaignOfferExampleClipsItem>|null $exampleClips The campaign's most viewed verified clips, only of creators who agreed to have their work shown; each with the range of what it earned. Empty when the listing hides its `clips` section
      * @param array<string, mixed> $raw the parsed JSON this object was built from
      */
     public function __construct(
@@ -31,6 +36,7 @@ final class CreatorCampaignOffer
         public readonly ?string $startsAt,
         public readonly ?string $endsAt,
         public readonly string $orgName,
+        public readonly bool $orgVerified,
         public readonly ?CreatorCampaignOfferBrand $brand,
         public readonly mixed $headline,
         public readonly ?string $summary,
@@ -40,7 +46,11 @@ final class CreatorCampaignOffer
         public readonly ?CreatorCampaignOfferBrief $brief,
         public readonly CreatorCampaignOfferEligibility $eligibility,
         public readonly mixed $terms,
+        public readonly ?CreatorCampaignOfferUpcomingTerms $upcomingTerms,
         public readonly CreatorCampaignOfferPresentation $presentation,
+        public readonly ?CreatorCampaignOfferStats $stats,
+        public readonly ?string $locale,
+        public readonly ?array $exampleClips,
         public readonly ?CreatorParticipation $participation,
         public readonly ?CreatorCampaignOfferEligibilityCheck $eligibilityCheck,
         public readonly array $raw = [],
@@ -64,6 +74,7 @@ final class CreatorCampaignOffer
             startsAt: $data['startsAt'] ?? null,
             endsAt: $data['endsAt'] ?? null,
             orgName: $data['orgName'],
+            orgVerified: $data['orgVerified'],
             brand: isset($data['brand']) ? CreatorCampaignOfferBrand::fromArray($data['brand']) : null,
             headline: $data['headline'] ?? null,
             summary: $data['summary'] ?? null,
@@ -73,7 +84,11 @@ final class CreatorCampaignOffer
             brief: isset($data['brief']) ? CreatorCampaignOfferBrief::fromArray($data['brief']) : null,
             eligibility: CreatorCampaignOfferEligibility::fromArray($data['eligibility']),
             terms: $data['terms'] ?? null,
+            upcomingTerms: isset($data['upcomingTerms']) ? CreatorCampaignOfferUpcomingTerms::fromArray($data['upcomingTerms']) : null,
             presentation: CreatorCampaignOfferPresentation::fromArray($data['presentation']),
+            stats: isset($data['stats']) ? CreatorCampaignOfferStats::fromArray($data['stats']) : null,
+            locale: $data['locale'] ?? null,
+            exampleClips: isset($data['exampleClips']) ? array_values(array_map(static fn ($v) => CreatorCampaignOfferExampleClipsItem::fromArray($v), $data['exampleClips'])) : null,
             participation: isset($data['participation']) ? CreatorParticipation::fromArray($data['participation']) : null,
             eligibilityCheck: isset($data['eligibilityCheck']) ? CreatorCampaignOfferEligibilityCheck::fromArray($data['eligibilityCheck']) : null,
             raw: $data,

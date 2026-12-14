@@ -25,7 +25,7 @@ final class AssetsResource
     /**
      * The content library and campaign assets
      *
-     * Files and copy the organization gives creators to work with (videos, images, logos, captions), newest first. Without a filter: everything. `campaignId`: one campaign's assets. `library=true`: only assets not tied to a campaign. Reads only.
+     * Files and copy the organization gives creators to work with (videos, images, logos, captions), newest first. Without a filter: everything. `campaignId`: one campaign's assets. `library=true`: only assets not tied to a campaign. An asset with `angleId` or `platform` belongs to the kit of that angle or platform of its campaign. Reads only.
      *
      * Operation `assets.list`: GET /api/v1/assets. Audience: business. Scopes: content:read.
      *
@@ -44,9 +44,9 @@ final class AssetsResource
      *
      * Adds a file or a piece of copy to the library, or to one campaign when `campaignId` is given; creators with access see it at once. The asset is linked by URL; to store the file here first, see assets.upload_url. Free.
      *
-     * Operation `assets.create`: POST /api/v1/assets. Audience: business. Scopes: content:write.
+     * Operation `assets.create`: POST /api/v1/assets. Audience: business. Scopes: content:write. Supports the option 'dryRun' => true.
      *
-     * @param array{name: string, kind: 'video'|'audio'|'image'|'logo'|'document'|'caption'|'copy', url: string, access?: 'downloadable'|'view_only'|'participants_only', usageNotes?: string|null, campaignId?: string|null} $params
+     * @param array{name: string, kind: 'video'|'audio'|'image'|'logo'|'document'|'caption'|'copy', url: string, access?: 'downloadable'|'view_only'|'participants_only', usageNotes?: string|null, campaignId?: string|null, angleId?: string|null, platform?: 'tiktok'|'instagram'|'youtube'|'facebook'|'x'|null} $params
      * @param RequestOptions $options
      *
      * @return Model\Asset
@@ -78,9 +78,9 @@ final class AssetsResource
      *
      * Changes the fields sent and leaves the rest. Setting `campaignId` moves the asset between the library (null) and a campaign of this organization.
      *
-     * Operation `assets.update`: PATCH /api/v1/assets/{id}. Audience: business. Scopes: content:write.
+     * Operation `assets.update`: PATCH /api/v1/assets/{id}. Audience: business. Scopes: content:write. Supports the option 'dryRun' => true.
      *
-     * @param array{name?: string, kind?: 'video'|'audio'|'image'|'logo'|'document'|'caption'|'copy', url?: string, access?: 'downloadable'|'view_only'|'participants_only', usageNotes?: string|null, campaignId?: string|null} $params
+     * @param array{name?: string, kind?: 'video'|'audio'|'image'|'logo'|'document'|'caption'|'copy', url?: string, access?: 'downloadable'|'view_only'|'participants_only', usageNotes?: string|null, campaignId?: string|null, angleId?: string|null, platform?: 'tiktok'|'instagram'|'youtube'|'facebook'|'x'|null} $params
      * @param RequestOptions $options
      *
      * @return Model\Asset
@@ -95,7 +95,7 @@ final class AssetsResource
      *
      * Removes the asset from the library and from its campaign; creators can no longer open it here. The file at its address is not touched. Cannot be undone.
      *
-     * Operation `assets.delete`: DELETE /api/v1/assets/{id}. Audience: business. Scopes: content:write. Destructive.
+     * Operation `assets.delete`: DELETE /api/v1/assets/{id}. Audience: business. Scopes: content:write. Destructive. Supports the option 'dryRun' => true.
      *
      * @param RequestOptions $options
      *

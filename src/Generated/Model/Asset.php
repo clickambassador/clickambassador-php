@@ -11,6 +11,7 @@ final class Asset
     /**
      * @param 'video'|'audio'|'image'|'logo'|'document'|'caption'|'copy' $kind
      * @param 'downloadable'|'view_only'|'participants_only' $access
+     * @param 'tiktok'|'instagram'|'youtube'|'facebook'|'x'|null $platform
      * @param array<string, mixed> $raw the parsed JSON this object was built from
      */
     public function __construct(
@@ -22,6 +23,8 @@ final class Asset
         public readonly string $url,
         public readonly string $access,
         public readonly ?string $usageNotes,
+        public readonly ?string $angleId,
+        public readonly ?string $platform,
         public readonly ?string $uploadedBy,
         public readonly string $createdAt,
         public readonly array $raw = [],
@@ -42,6 +45,8 @@ final class Asset
             url: $data['url'],
             access: $data['access'],
             usageNotes: $data['usageNotes'] ?? null,
+            angleId: $data['angleId'] ?? null,
+            platform: $data['platform'] ?? null,
             uploadedBy: $data['uploadedBy'] ?? null,
             createdAt: $data['createdAt'],
             raw: $data,

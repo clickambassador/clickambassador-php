@@ -17,6 +17,8 @@ final class Campaign
      * @param array<string, mixed> $config Compensation and program settings. A connected program's credentials are reduced to their kind; secrets never leave the server
      * @param array<string, mixed> $brief
      * @param array<string, mixed> $presentation
+     * @param 'manual'|'moderation'|'payment_failed'|null $pausedReason Why a `paused` campaign is paused: `manual` (a member paused it), `moderation` (Click Ambassador did; `moderationNote` says why), `payment_failed` (an invoice of the organization is overdue). Null in every other status; a campaign out of money is `budget_exhausted`, not paused
+     * @param string|null $pausedBy The user who paused it; null when it was paused automatically
      * @param array<string, mixed> $raw the parsed JSON this object was built from
      */
     public function __construct(
@@ -42,8 +44,11 @@ final class Campaign
         public readonly int $earnedCents,
         public readonly int $paidCents,
         public readonly ?string $moderationNote,
+        public readonly ?string $pausedReason,
+        public readonly ?string $pausedBy,
         public readonly ?string $createdBy,
         public readonly ?string $publishedAt,
+        public readonly int $termsVersion,
         public readonly string $createdAt,
         public readonly array $raw = [],
     ) {
@@ -77,8 +82,11 @@ final class Campaign
             earnedCents: $data['earnedCents'],
             paidCents: $data['paidCents'],
             moderationNote: $data['moderationNote'] ?? null,
+            pausedReason: $data['pausedReason'] ?? null,
+            pausedBy: $data['pausedBy'] ?? null,
             createdBy: $data['createdBy'] ?? null,
             publishedAt: $data['publishedAt'] ?? null,
+            termsVersion: $data['termsVersion'],
             createdAt: $data['createdAt'],
             raw: $data,
         );

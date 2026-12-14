@@ -11,6 +11,7 @@ final class CreatorRelationship
     /**
      * @param 'prospect'|'contacted'|'interested'|'invitation_sent'|'registered'|'application_received'|'approved'|'active'|'inactive' $pipelineStatus
      * @param list<string> $tags
+     * @param array<string, mixed> $customFields Values of the organization's custom fields (creator_fields.list), by field id
      * @param array<string, mixed> $raw the parsed JSON this object was built from
      */
     public function __construct(
@@ -22,6 +23,8 @@ final class CreatorRelationship
         public readonly array $tags,
         public readonly ?string $source,
         public readonly ?string $preferredCompensation,
+        public readonly ?string $ownerUserId,
+        public readonly array $customFields,
         public readonly string $createdAt,
         public readonly array $raw = [],
     ) {
@@ -41,6 +44,8 @@ final class CreatorRelationship
             tags: $data['tags'],
             source: $data['source'] ?? null,
             preferredCompensation: $data['preferredCompensation'] ?? null,
+            ownerUserId: $data['ownerUserId'] ?? null,
+            customFields: $data['customFields'],
             createdAt: $data['createdAt'],
             raw: $data,
         );

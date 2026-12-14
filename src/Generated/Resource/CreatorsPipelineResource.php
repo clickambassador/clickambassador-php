@@ -26,7 +26,7 @@ final class CreatorsPipelineResource
      *
      * Sets where the creator stands in this organization's recruiting pipeline, forwards or backwards. Invitations, applications and approvals also advance it on their own. Private to the organization. Free.
      *
-     * Operation `creators.pipeline.set`: PUT /api/v1/creators/{creatorId}/pipeline. Audience: business. Scopes: creators:write.
+     * Operation `creators.pipeline.set`: PUT /api/v1/creators/{creatorId}/pipeline. Audience: business. Scopes: creators:write. Supports the option 'dryRun' => true.
      *
      * @param array{status: 'prospect'|'contacted'|'interested'|'invitation_sent'|'registered'|'application_received'|'approved'|'active'|'inactive'} $params
      * @param RequestOptions $options

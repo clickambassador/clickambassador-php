@@ -19,6 +19,8 @@ use ClickAmbassador\Requester;
 final class CampaignsResource
 {
     public readonly CampaignsProgramResource $program;
+    public readonly CampaignsTermsResource $terms;
+    public readonly CampaignsReferralResource $referral;
     public readonly CampaignsListingResource $listing;
     public readonly CampaignsCompensationResource $compensation;
     public readonly CampaignsConversionSecretResource $conversionSecret;
@@ -27,6 +29,8 @@ final class CampaignsResource
     public function __construct(private readonly Requester $client)
     {
         $this->program = new CampaignsProgramResource($client);
+        $this->terms = new CampaignsTermsResource($client);
+        $this->referral = new CampaignsReferralResource($client);
         $this->listing = new CampaignsListingResource($client);
         $this->compensation = new CampaignsCompensationResource($client);
         $this->conversionSecret = new CampaignsConversionSecretResource($client);
@@ -57,7 +61,7 @@ final class CampaignsResource
      *
      * Operation `campaigns.create`: POST /api/v1/campaigns. Audience: business. Scopes: campaigns:write. Supports the option 'dryRun' => true.
      *
-     * @param array{name: string, description?: string|null, brandId?: string|null, accessMode?: 'public'|'application'|'invite_only', startsAt?: string|null, endsAt?: string|null, platforms?: list<'tiktok'|'instagram'|'youtube'|'facebook'|'x'>, industry?: string|null, eligibility?: array{countries?: list<string>, platforms?: list<'tiktok'|'instagram'|'youtube'|'facebook'|'x'>, minFollowers?: int|null, categories?: list<string>, requireVerifiedAccount?: bool, requireApproval?: bool, autoApprove?: bool}, config?: mixed, brief?: array{objective?: string, messaging?: string, requiredMentions?: list<string>, hashtags?: list<string>, prohibitedClaims?: list<string>, angles?: list<string>, lengthGuidance?: string, minSeconds?: int, maxSeconds?: int, aspectRatio?: '9:16'|'16:9'|'1:1'|'4:5', editingRequirements?: string, platformNotes?: array<string, mixed>, disclosure?: string, publicationInstructions?: string, exampleUrls?: list<string>}, currency?: string, budgetCents?: int, type: 'clipping'|'ambassador', useDefaults?: bool} $params
+     * @param array{name: string, description?: string|null, brandId?: string|null, accessMode?: 'public'|'application'|'invite_only', startsAt?: string|null, endsAt?: string|null, platforms?: list<'tiktok'|'instagram'|'youtube'|'facebook'|'x'>, industry?: string|null, eligibility?: array{countries?: list<string>, platforms?: list<'tiktok'|'instagram'|'youtube'|'facebook'|'x'>, minFollowers?: int|null, categories?: list<string>, requireVerifiedAccount?: bool, requireApproval?: bool, autoApprove?: bool, maxActiveCreators?: int|null}, config?: mixed, brief?: array{objective?: string, messaging?: string, requiredMentions?: list<string>, spokenMentions?: list<string>, hashtags?: list<string>, prohibitedClaims?: list<string>, angles?: list<mixed>, lengthGuidance?: string, minSeconds?: int, maxSeconds?: int, aspectRatio?: '9:16'|'16:9'|'1:1'|'4:5', editingRequirements?: string, platformNotes?: array<string, mixed>, disclosure?: string, publicationInstructions?: string, exampleUrls?: list<string>}, currency?: string, budgetCents?: int, type: 'clipping'|'ambassador', useDefaults?: bool} $params
      * @param RequestOptions $options
      *
      * @return Model\Campaign
@@ -86,11 +90,11 @@ final class CampaignsResource
     /**
      * Update a draft, paused or budget-exhausted campaign
      *
-     * Changes the fields sent and leaves the rest. Only a draft, paused or budget-exhausted campaign can be edited; a running one must be paused first (campaigns.pause). A connected program's credentials cannot be written here.
+     * Changes the fields sent and leaves the rest. Only a draft, paused or budget-exhausted campaign can be edited; a running one must be paused first (campaigns.pause). After publishing, `config` is fixed here: rates, caps and the other money terms of a clipping campaign change with campaigns.terms.update, on a running campaign too. The one exception is `{"config": {"onBudgetExhausted": "pause" | "end"}}` sent alone: it changes on any published campaign, running too, and `end` on a campaign whose budget is already used up completes it at once. Two more travel alone the same way: `{"config": {"funding": {"autoTopUp": {belowCents, amountCents, maxPerMonthCents?}}}}` (or `autoTopUp: null` to switch it off) changes the automatic top-up of a rolling-funded campaign in any published status, running too, and nothing else of `funding`; `{"config": {"controls": [...]}}` replaces the rules of a published ambassador campaign while it is paused or budget-exhausted (a clipping campaign's controls change with campaigns.terms.update). A connected program's credentials cannot be written here.
      *
-     * Operation `campaigns.update`: PATCH /api/v1/campaigns/{id}. Audience: business. Scopes: campaigns:write.
+     * Operation `campaigns.update`: PATCH /api/v1/campaigns/{id}. Audience: business. Scopes: campaigns:write. Supports the option 'dryRun' => true.
      *
-     * @param array{name?: string, description?: string|null, brandId?: string|null, accessMode?: 'public'|'application'|'invite_only', startsAt?: string|null, endsAt?: string|null, platforms?: list<'tiktok'|'instagram'|'youtube'|'facebook'|'x'>, industry?: string|null, eligibility?: array{countries?: list<string>, platforms?: list<'tiktok'|'instagram'|'youtube'|'facebook'|'x'>, minFollowers?: int|null, categories?: list<string>, requireVerifiedAccount?: bool, requireApproval?: bool, autoApprove?: bool}, config?: mixed, brief?: array{objective?: string, messaging?: string, requiredMentions?: list<string>, hashtags?: list<string>, prohibitedClaims?: list<string>, angles?: list<string>, lengthGuidance?: string, minSeconds?: int, maxSeconds?: int, aspectRatio?: '9:16'|'16:9'|'1:1'|'4:5', editingRequirements?: string, platformNotes?: array<string, mixed>, disclosure?: string, publicationInstructions?: string, exampleUrls?: list<string>}, currency?: string, budgetCents?: int} $params
+     * @param array{name?: string, description?: string|null, brandId?: string|null, accessMode?: 'public'|'application'|'invite_only', startsAt?: string|null, endsAt?: string|null, platforms?: list<'tiktok'|'instagram'|'youtube'|'facebook'|'x'>, industry?: string|null, eligibility?: array{countries?: list<string>, platforms?: list<'tiktok'|'instagram'|'youtube'|'facebook'|'x'>, minFollowers?: int|null, categories?: list<string>, requireVerifiedAccount?: bool, requireApproval?: bool, autoApprove?: bool, maxActiveCreators?: int|null}, config?: mixed, brief?: array{objective?: string, messaging?: string, requiredMentions?: list<string>, spokenMentions?: list<string>, hashtags?: list<string>, prohibitedClaims?: list<string>, angles?: list<mixed>, lengthGuidance?: string, minSeconds?: int, maxSeconds?: int, aspectRatio?: '9:16'|'16:9'|'1:1'|'4:5', editingRequirements?: string, platformNotes?: array<string, mixed>, disclosure?: string, publicationInstructions?: string, exampleUrls?: list<string>}, currency?: string, budgetCents?: int} $params
      * @param RequestOptions $options
      *
      * @return Model\Campaign
@@ -98,6 +102,23 @@ final class CampaignsResource
     public function update(string $id, array $params = [], array $options = []): Model\Campaign
     {
         return $this->client->request('campaigns.update', ['id' => $id] + $params, $options);
+    }
+
+    /**
+     * Compare a campaign document with the live campaign, changing nothing
+     *
+     * Send the campaign as you want it (the fields of campaigns.update, and `listing` as campaigns.listing.update takes it); the answer lists every field that differs, with its value now (`from`), in the document (`to`) and the operation that would make the change (`via`): campaigns.update, campaigns.terms.update for the money terms of a published clipping campaign, campaigns.listing.update, campaigns.fund or campaigns.budget.lower for the budget of a published one. Only the fields sent are compared; an object sent (`config`, `eligibility`, `brief`, `listing`) stands for the whole object, so a field it leaves out reads as removed (`to: null`). Defaults, key order and date spelling make no difference. A connected referral program is not part of the document. Needs the permission to manage campaigns. Nothing is changed, with or without dry_run; a change the campaign's status would refuse is still listed, and its operation's own dry run says so.
+     *
+     * Operation `campaigns.diff`: POST /api/v1/campaigns/{id}/diff. Audience: business. Scopes: campaigns:read. Supports the option 'dryRun' => true.
+     *
+     * @param array{name?: string, description?: string|null, brandId?: string|null, accessMode?: 'public'|'application'|'invite_only', startsAt?: string|null, endsAt?: string|null, platforms?: list<'tiktok'|'instagram'|'youtube'|'facebook'|'x'>, industry?: string|null, eligibility?: array{countries?: list<string>, platforms?: list<'tiktok'|'instagram'|'youtube'|'facebook'|'x'>, minFollowers?: int|null, categories?: list<string>, requireVerifiedAccount?: bool, requireApproval?: bool, autoApprove?: bool, maxActiveCreators?: int|null}, config?: mixed, brief?: array{objective?: string, messaging?: string, requiredMentions?: list<string>, spokenMentions?: list<string>, hashtags?: list<string>, prohibitedClaims?: list<string>, angles?: list<mixed>, lengthGuidance?: string, minSeconds?: int, maxSeconds?: int, aspectRatio?: '9:16'|'16:9'|'1:1'|'4:5', editingRequirements?: string, platformNotes?: array<string, mixed>, disclosure?: string, publicationInstructions?: string, exampleUrls?: list<string>}, currency?: string, budgetCents?: int, listing?: array{sections?: array{order?: list<'stats'|'about'|'gallery'|'clips'|'offer'|'pay'|'calculator'|'perks'|'brief'|'eligibility'|'questions'|'faq'|'dates'>, hidden?: list<'stats'|'about'|'gallery'|'clips'|'offer'|'pay'|'calculator'|'perks'|'brief'|'eligibility'|'questions'|'faq'|'dates'>}, language?: string, translations?: array<string, mixed>, coverUrl?: string, gallery?: list<mixed>, liveStats?: list<'creators'|'clips'|'paid'>, highlights?: list<string>, faq?: list<array{question: string, answer: string}>, questions?: list<array{id: string, label: string, type: 'short_text'|'long_text'|'single_choice'|'link'|'file', options?: list<string>, required?: bool}>, welcomeMessage?: string, perks?: list<string>}} $params
+     * @param RequestOptions $options
+     *
+     * @return Model\CampaignDiff
+     */
+    public function diff(string $id, array $params = [], array $options = []): Model\CampaignDiff
+    {
+        return $this->client->request('campaigns.diff', ['id' => $id] + $params, $options);
     }
 
     /**
@@ -121,7 +142,7 @@ final class CampaignsResource
      *
      * Stops new joins, submissions and earnings on an active campaign until it is resumed. What creators already earned stays owed. Reversible.
      *
-     * Operation `campaigns.pause`: POST /api/v1/campaigns/{id}/pause. Audience: business. Scopes: campaigns:write.
+     * Operation `campaigns.pause`: POST /api/v1/campaigns/{id}/pause. Audience: business. Scopes: campaigns:write. Supports the option 'dryRun' => true.
      *
      * @param RequestOptions $options
      *
@@ -137,7 +158,7 @@ final class CampaignsResource
      *
      * Sets a paused campaign (or one whose budget was topped up after running out) running again: creators can join, submit and earn from the budget. The campaigns state machine refuses any other starting status with a 409.
      *
-     * Operation `campaigns.resume`: POST /api/v1/campaigns/{id}/resume. Audience: business. Scopes: campaigns:write.
+     * Operation `campaigns.resume`: POST /api/v1/campaigns/{id}/resume. Audience: business. Scopes: campaigns:write. Supports the option 'dryRun' => true.
      *
      * @param RequestOptions $options
      *
@@ -153,7 +174,7 @@ final class CampaignsResource
      *
      * Ends a running or paused campaign for good: no new joins, submissions or earnings. What creators already earned stays owed and is paid out; the unspent budget can then be returned with campaigns.refund. Cannot be reopened.
      *
-     * Operation `campaigns.complete`: POST /api/v1/campaigns/{id}/complete. Audience: business. Scopes: campaigns:write. Destructive.
+     * Operation `campaigns.complete`: POST /api/v1/campaigns/{id}/complete. Audience: business. Scopes: campaigns:write. Destructive. Supports the option 'dryRun' => true.
      *
      * @param RequestOptions $options
      *
@@ -165,19 +186,37 @@ final class CampaignsResource
     }
 
     /**
-     * Cancel a campaign
+     * Cancel a campaign, optionally refunding its unspent budget at once
      *
-     * Calls a campaign off before or while it runs. Creators are told, nothing more is earned, earnings already recorded stay owed, and the unspent budget can be returned with campaigns.refund. Cannot be undone.
+     * Calls a campaign off before or while it runs. Creators are told, nothing more is earned, and earnings already recorded stay owed. Cannot be undone. The unspent budget returns by itself once no earning is still waiting out its hold; with `refund: true` (needs the finance.manage permission) what is unspent now is sent back in the same call and the answer's `refund` says how much and by which route. Money reserved for earnings on hold is not part of it: what remains of it after the holds returns by itself. A card refund is sent at once; the bank usually shows it within 5 to 10 business days. dry_run=true answers what would be refunded.
      *
-     * Operation `campaigns.cancel`: POST /api/v1/campaigns/{id}/cancel. Audience: business. Scopes: campaigns:write. Destructive.
+     * Operation `campaigns.cancel`: POST /api/v1/campaigns/{id}/cancel. Audience: business. Scopes: campaigns:write. Destructive. Supports the option 'dryRun' => true.
      *
+     * @param array{refund?: bool} $params
+     * @param RequestOptions $options
+     *
+     * @return Model\CampaignsCancelResult
+     */
+    public function cancel(string $id, array $params = [], array $options = []): Model\CampaignsCancelResult
+    {
+        return $this->client->request('campaigns.cancel', ['id' => $id] + $params, $options);
+    }
+
+    /**
+     * Copy a campaign into a new draft
+     *
+     * Creates a draft with the source campaign's type, description, brand, access mode, platforms, eligibility, config, brief, listing and its own assets, in any status of the source. The planned budget is the source's budget. Not copied: start and end dates, money paid in, participants, invitations, and a connected Referalli program (its credentials belong to one campaign: set it again with campaigns.program.connect). Nothing is visible to creators and no money moves until the draft is funded and published.
+     *
+     * Operation `campaigns.clone`: POST /api/v1/campaigns/{id}/clone. Audience: business. Scopes: campaigns:write. Supports the option 'dryRun' => true.
+     *
+     * @param array{name?: string} $params
      * @param RequestOptions $options
      *
      * @return Model\Campaign
      */
-    public function cancel(string $id, array $options = []): Model\Campaign
+    public function clone(string $id, array $params = [], array $options = []): Model\Campaign
     {
-        return $this->client->request('campaigns.cancel', ['id' => $id], $options);
+        return $this->client->request('campaigns.clone', ['id' => $id] + $params, $options);
     }
 
     /**
@@ -185,7 +224,7 @@ final class CampaignsResource
      *
      * Hides a completed or cancelled campaign from the working lists. Its records and money history stay readable; an archived campaign can no longer be edited.
      *
-     * Operation `campaigns.archive`: POST /api/v1/campaigns/{id}/archive. Audience: business. Scopes: campaigns:write.
+     * Operation `campaigns.archive`: POST /api/v1/campaigns/{id}/archive. Audience: business. Scopes: campaigns:write. Supports the option 'dryRun' => true.
      *
      * @param RequestOptions $options
      *

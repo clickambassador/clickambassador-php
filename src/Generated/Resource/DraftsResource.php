@@ -60,7 +60,7 @@ final class DraftsResource
      *
      * The creator may now post it and submit the publication with this draft's id; one approved draft backs one publication. Needs the member to review content; moves no money. A note is optional.
      *
-     * Operation `drafts.approve`: POST /api/v1/drafts/{id}/approve. Audience: business. Scopes: publications:write.
+     * Operation `drafts.approve`: POST /api/v1/drafts/{id}/approve. Audience: business. Scopes: publications:write. Supports the option 'dryRun' => true.
      *
      * @param array{note?: string, comments?: list<array{atSeconds?: int|float, text: string}>} $params
      * @param RequestOptions $options
@@ -77,7 +77,7 @@ final class DraftsResource
      *
      * Sends the draft back with a note or comments (optionally at a second of the video); the creator answers with a new version. Allowed `config.approval.maxRevisions` times per draft, then it must be approved or rejected (409).
      *
-     * Operation `drafts.request_changes`: POST /api/v1/drafts/{id}/request-changes. Audience: business. Scopes: publications:write.
+     * Operation `drafts.request_changes`: POST /api/v1/drafts/{id}/request-changes. Audience: business. Scopes: publications:write. Supports the option 'dryRun' => true.
      *
      * @param array{note?: string, comments?: list<array{atSeconds?: int|float, text: string}>} $params
      * @param RequestOptions $options
@@ -94,7 +94,7 @@ final class DraftsResource
      *
      * Ends this draft with a reason the creator reads. The creator can send a different draft.
      *
-     * Operation `drafts.reject`: POST /api/v1/drafts/{id}/reject. Audience: business. Scopes: publications:write.
+     * Operation `drafts.reject`: POST /api/v1/drafts/{id}/reject. Audience: business. Scopes: publications:write. Supports the option 'dryRun' => true.
      *
      * @param array{note?: string, comments?: list<array{atSeconds?: int|float, text: string}>} $params
      * @param RequestOptions $options
@@ -111,7 +111,7 @@ final class DraftsResource
      *
      * Approves, sends back or rejects up to 100 pending drafts of the organization in one call, with one note for all (required unless approving). Each draft is answered by itself: `results` says which went through and why another did not (already answered, the revision limit); an id that is not one of the organization's drafts fails the whole call with 404. Approving pays a campaign's sample fee where one is set.
      *
-     * Operation `drafts.bulk_review`: POST /api/v1/drafts/bulk-review. Audience: business. Scopes: publications:write.
+     * Operation `drafts.bulk_review`: POST /api/v1/drafts/bulk-review. Audience: business. Scopes: publications:write. Supports the option 'dryRun' => true.
      *
      * @param array{note?: string, comments?: list<array{atSeconds?: int|float, text: string}>, draftIds: list<string>, decision: 'approve'|'request_changes'|'reject'} $params
      * @param RequestOptions $options

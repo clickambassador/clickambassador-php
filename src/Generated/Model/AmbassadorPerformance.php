@@ -9,7 +9,7 @@ namespace ClickAmbassador\Generated\Model;
 final class AmbassadorPerformance
 {
     /**
-     * @param 'invited'|'applied'|'pending_approval'|'approved'|'active'|'suspended'|'rejected'|'completed'|'withdrawn' $participationStatus
+     * @param 'invited'|'applied'|'pending_approval'|'waitlisted'|'approved'|'active'|'suspended'|'rejected'|'completed'|'withdrawn' $participationStatus
      * @param 'draft'|'pending_review'|'scheduled'|'active'|'paused'|'budget_exhausted'|'completed'|'cancelled'|'archived' $campaignStatus
      * @param int|float|null $conversionRate
      * @param int $revenueCents Integer cents

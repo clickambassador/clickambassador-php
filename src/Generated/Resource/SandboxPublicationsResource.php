@@ -28,7 +28,7 @@ final class SandboxPublicationsResource
      *
      * Operation `sandbox.publications.submit`: POST /api/v1/sandbox/publications. Audience: business. Scopes: campaigns:write.
      *
-     * @param array{campaignId: string, creatorId: string, platform: 'tiktok'|'instagram'|'youtube'|'facebook'|'x', views?: int, draftId?: string} $params
+     * @param array{campaignId: string, creatorId: string, platform: 'tiktok'|'instagram'|'youtube'|'facebook'|'x', views?: int, draftId?: string, videoUrl?: string} $params
      * @param RequestOptions $options
      *
      * @return Model\SandboxPublicationsSubmitResult

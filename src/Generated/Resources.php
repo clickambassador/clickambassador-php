@@ -19,6 +19,7 @@ abstract class Resources implements Requester
     public readonly Resource\OperationsResource $operations;
     public readonly Resource\CampaignsResource $campaigns;
     public readonly Resource\ParticipationsResource $participations;
+    public readonly Resource\RateCardsResource $rateCards;
     public readonly Resource\InvitationsResource $invitations;
     public readonly Resource\DraftsResource $drafts;
     public readonly Resource\PublicationsResource $publications;
@@ -28,10 +29,14 @@ abstract class Resources implements Requester
     public readonly Resource\InvoicesResource $invoices;
     public readonly Resource\DisputesResource $disputes;
     public readonly Resource\AnalyticsResource $analytics;
+    public readonly Resource\ReportsResource $reports;
+    public readonly Resource\ExportsResource $exports;
     public readonly Resource\CreatorsResource $creators;
     public readonly Resource\PipelineResource $pipeline;
     public readonly Resource\CreatorListsResource $creatorLists;
     public readonly Resource\SavedSearchesResource $savedSearches;
+    public readonly Resource\CreatorFieldsResource $creatorFields;
+    public readonly Resource\CreatorTasksResource $creatorTasks;
     public readonly Resource\RulesResource $rules;
     public readonly Resource\WebhooksResource $webhooks;
     public readonly Resource\SandboxResource $sandbox;
@@ -68,6 +73,7 @@ abstract class Resources implements Requester
         $this->operations = new Resource\OperationsResource($this);
         $this->campaigns = new Resource\CampaignsResource($this);
         $this->participations = new Resource\ParticipationsResource($this);
+        $this->rateCards = new Resource\RateCardsResource($this);
         $this->invitations = new Resource\InvitationsResource($this);
         $this->drafts = new Resource\DraftsResource($this);
         $this->publications = new Resource\PublicationsResource($this);
@@ -77,10 +83,14 @@ abstract class Resources implements Requester
         $this->invoices = new Resource\InvoicesResource($this);
         $this->disputes = new Resource\DisputesResource($this);
         $this->analytics = new Resource\AnalyticsResource($this);
+        $this->reports = new Resource\ReportsResource($this);
+        $this->exports = new Resource\ExportsResource($this);
         $this->creators = new Resource\CreatorsResource($this);
         $this->pipeline = new Resource\PipelineResource($this);
         $this->creatorLists = new Resource\CreatorListsResource($this);
         $this->savedSearches = new Resource\SavedSearchesResource($this);
+        $this->creatorFields = new Resource\CreatorFieldsResource($this);
+        $this->creatorTasks = new Resource\CreatorTasksResource($this);
         $this->rules = new Resource\RulesResource($this);
         $this->webhooks = new Resource\WebhooksResource($this);
         $this->sandbox = new Resource\SandboxResource($this);

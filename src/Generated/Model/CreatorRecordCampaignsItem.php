@@ -11,7 +11,7 @@ final class CreatorRecordCampaignsItem
     /**
      * @param 'clipping'|'ambassador' $type
      * @param 'draft'|'pending_review'|'scheduled'|'active'|'paused'|'budget_exhausted'|'completed'|'cancelled'|'archived' $campaignStatus
-     * @param 'invited'|'applied'|'pending_approval'|'approved'|'active'|'suspended'|'rejected'|'completed'|'withdrawn' $participationStatus
+     * @param 'invited'|'applied'|'pending_approval'|'waitlisted'|'approved'|'active'|'suspended'|'rejected'|'completed'|'withdrawn' $participationStatus
      * @param array<string, mixed> $raw the parsed JSON this object was built from
      */
     public function __construct(

@@ -10,5 +10,5 @@ Never put an API token in an issue, a pull request or a log. If a token leaked, 
 Releases are built by GitHub Actions and carry a build-provenance attestation. Verify a downloaded archive with:
 
 ```sh
-gh attestation verify clickambassador-php-0.1.1.zip --repo clickambassador/clickambassador-php
+gh attestation verify clickambassador-php-0.1.2.zip --repo clickambassador/clickambassador-php
 ```

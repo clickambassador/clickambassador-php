@@ -9,12 +9,14 @@ namespace ClickAmbassador\Generated\Model;
 final class PublicCampaignCompany
 {
     /**
+     * @param PublicCampaignCompanyGuidelines|null $guidelines The company's brand guidelines (do's, don'ts, approved and banned claims) every brief is read with; null when it wrote none
      * @param array<string, mixed> $raw the parsed JSON this object was built from
      */
     public function __construct(
         public readonly string $slug,
         public readonly string $name,
         public readonly bool $verified,
+        public readonly ?PublicCampaignCompanyGuidelines $guidelines,
         public readonly array $raw = [],
     ) {
     }
@@ -28,6 +30,7 @@ final class PublicCampaignCompany
             slug: $data['slug'],
             name: $data['name'],
             verified: $data['verified'],
+            guidelines: isset($data['guidelines']) ? PublicCampaignCompanyGuidelines::fromArray($data['guidelines']) : null,
             raw: $data,
         );
     }

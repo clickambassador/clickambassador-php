@@ -9,15 +9,18 @@ namespace ClickAmbassador\Generated\Model;
 final class CreatorDraftPostMatch
 {
     /**
+     * @param bool|null $ok False when a check failed, true when every check that ran passed, null when none could run
      * @param list<string> $problems
-     * @param 'match'|'differ'|'unread'|null $frames The video itself, where the platform publishes pictures of it (YouTube): `match` when those pictures are moments of the approved draft, `differ` when they are not (a problem), `unread` when the draft is a link to a page and not a video file; absent where the platform gives no pictures
+     * @param 'match'|'differ'|'unread'|null $frames The `video` check in one word; `unread`: the draft is a link to a page and not a video file
+     * @param CreatorDraftPostMatchChecks|null $checks Each comparison. `ok: null` with a `reason` means it could not run (`platform_does_not_expose_text`, `platform_does_not_expose_length`, `platform_does_not_expose_media`, `draft_is_not_a_video_file`, `draft_does_not_state_its_length`, `could_not_be_heard`, `no_speech`): never a pass. `video`: `stills_phash` compares the pictures a platform publishes of the video (YouTube) with the draft's frames, `frame_phash` the posted file itself (sandbox `videoUrl`). `audio`: `transcript` compares what is said, where the posted file can be heard
      * @param array<string, mixed> $raw the parsed JSON this object was built from
      */
     public function __construct(
         public readonly string $checkedAt,
-        public readonly bool $ok,
+        public readonly ?bool $ok,
         public readonly array $problems,
         public readonly ?string $frames,
+        public readonly ?CreatorDraftPostMatchChecks $checks,
         public readonly array $raw = [],
     ) {
     }
@@ -29,9 +32,10 @@ final class CreatorDraftPostMatch
     {
         return new self(
             checkedAt: $data['checkedAt'],
-            ok: $data['ok'],
+            ok: $data['ok'] ?? null,
             problems: $data['problems'],
             frames: $data['frames'] ?? null,
+            checks: isset($data['checks']) ? CreatorDraftPostMatchChecks::fromArray($data['checks']) : null,
             raw: $data,
         );
     }

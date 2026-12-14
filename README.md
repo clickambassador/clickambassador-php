@@ -5,7 +5,7 @@ creator-distribution marketplace: businesses run clipping campaigns (paid per ve
 campaigns (paid per referral outcome); creators join, publish, earn and get paid. Everything a business or a
 creator can do in the dashboard is an API operation, and this package has a method for each one.
 
-- Every operation (206), grouped by resource, generated from the API's OpenAPI document
+- Every operation (280), grouped by resource, generated from the API's OpenAPI document
 - Read-only typed DTOs for every response, array shapes for every request (PHPStan and PhpStorm check your calls)
 - Typed exceptions, automatic retries, idempotency keys, dry runs, pagination helpers
 - PSR-18 / PSR-17, with Guzzle as the default HTTP client; PHP 8.1 or later
@@ -277,7 +277,7 @@ Bump `src/Version.php`, add the section to `CHANGELOG.md`, tag `vX.Y.Z` and push
 tests, zips the tagged source, attests its build provenance and attaches it to a GitHub release. Verify a download:
 
 ```sh
-gh attestation verify clickambassador-php-0.1.1.zip --repo clickambassador/clickambassador-php
+gh attestation verify clickambassador-php-0.1.2.zip --repo clickambassador/clickambassador-php
 ```
 
 Packagist reads versions from the repository's tags, so there is nothing to upload. The owner sets it up once:

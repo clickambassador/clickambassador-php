@@ -9,7 +9,7 @@ namespace ClickAmbassador\Generated\Model;
 final class CreatorParticipation
 {
     /**
-     * @param 'invited'|'applied'|'pending_approval'|'approved'|'active'|'suspended'|'rejected'|'completed'|'withdrawn' $status
+     * @param 'invited'|'applied'|'pending_approval'|'waitlisted'|'approved'|'active'|'suspended'|'rejected'|'completed'|'withdrawn' $status
      * @param list<CreatorParticipationApplicationAnswersItem> $applicationAnswers
      * @param list<string> $socialAccountIds
      * @param mixed $compensationOverride Terms agreed with this creator that replace the campaign's, when the business set any
@@ -24,11 +24,13 @@ final class CreatorParticipation
         public readonly array $applicationAnswers,
         public readonly ?string $invitationId,
         public readonly array $socialAccountIds,
+        public readonly ?string $source,
         public readonly mixed $compensationOverride,
         public readonly ?string $referralParticipantId,
         public readonly ?string $referralCode,
         public readonly ?string $referralUrl,
         public readonly ?string $acceptedAt,
+        public readonly ?string $waitlistedAt,
         public readonly string $createdAt,
         public readonly array $raw = [],
     ) {
@@ -48,11 +50,13 @@ final class CreatorParticipation
             applicationAnswers: array_values(array_map(static fn ($v) => CreatorParticipationApplicationAnswersItem::fromArray($v), $data['applicationAnswers'])),
             invitationId: $data['invitationId'] ?? null,
             socialAccountIds: $data['socialAccountIds'],
+            source: $data['source'] ?? null,
             compensationOverride: $data['compensationOverride'] ?? null,
             referralParticipantId: $data['referralParticipantId'] ?? null,
             referralCode: $data['referralCode'] ?? null,
             referralUrl: $data['referralUrl'] ?? null,
             acceptedAt: $data['acceptedAt'] ?? null,
+            waitlistedAt: $data['waitlistedAt'] ?? null,
             createdAt: $data['createdAt'],
             raw: $data,
         );

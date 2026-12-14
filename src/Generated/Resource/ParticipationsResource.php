@@ -18,12 +18,14 @@ use ClickAmbassador\Requester;
  */
 final class ParticipationsResource
 {
+    public readonly ParticipationsShortlistResource $shortlist;
     public readonly ParticipationsTagsResource $tags;
     public readonly ParticipationsTermsResource $terms;
     public readonly ParticipationsActivityBonusResource $activityBonus;
 
     public function __construct(private readonly Requester $client)
     {
+        $this->shortlist = new ParticipationsShortlistResource($client);
         $this->tags = new ParticipationsTagsResource($client);
         $this->terms = new ParticipationsTermsResource($client);
         $this->activityBonus = new ParticipationsActivityBonusResource($client);
@@ -32,11 +34,11 @@ final class ParticipationsResource
     /**
      * List a campaign's participants and applications
      *
-     * Everyone who joined, applied to or was invited into one campaign, with the creator's public identity. Filter by status (`applied` and `pending_approval` are the ones waiting for a decision). Reads only.
+     * Everyone who joined, applied to or was invited into one campaign, with the creator's public identity. Filter by status (`applied` and `pending_approval` are the ones waiting for a decision; `waitlisted` ones are accepted and waiting for a seat under eligibility.maxActiveCreators) and by `shortlisted`. Each row carries a `score`, 0 to 100, computed when read from records only (verified audience 20, verified views 25, approval rate 25, completed campaigns 15, a category the campaign asks for 15), with its parts; `sort=score` puts the strongest first. Reads only.
      *
      * Operation `participations.list`: GET /api/v1/participations. Audience: business. Scopes: participations:read.
      *
-     * @param array{limit?: int, offset?: int, campaignId: string, status?: 'invited'|'applied'|'pending_approval'|'approved'|'active'|'suspended'|'rejected'|'completed'|'withdrawn'} $params
+     * @param array{limit?: int, offset?: int, campaignId: string, status?: 'invited'|'applied'|'pending_approval'|'waitlisted'|'approved'|'active'|'suspended'|'rejected'|'completed'|'withdrawn', shortlisted?: bool, sort?: 'newest'|'score'} $params
      * @param RequestOptions $options
      *
      * @return Page<Model\ParticipationsListItem>
@@ -49,27 +51,28 @@ final class ParticipationsResource
     /**
      * Approve an application
      *
-     * Accepts a creator who applied: they become an active participant, are told, and can start publishing or referring. From then on what they earn is charged to the campaign budget.
+     * Accepts a creator who applied: they become an active participant, are told, and can start publishing or referring. From then on what they earn is charged to the campaign budget. `terms` sets this creator's own pay in the same step (the shape participations.terms.set takes); `rateCardId` does the same from a saved rate card (rate_cards.list). Only that creator sees their terms. When the campaign has eligibility.maxActiveCreators and every seat is taken, the creator becomes `waitlisted` instead and gets the next seat that frees; approving a `waitlisted` creator seats them when one is free.
      *
-     * Operation `participations.approve`: POST /api/v1/participations/{id}/approve. Audience: business. Scopes: participations:write.
+     * Operation `participations.approve`: POST /api/v1/participations/{id}/approve. Audience: business. Scopes: participations:write. Supports the option 'dryRun' => true.
      *
+     * @param array{terms?: mixed, rateCardId?: string} $params
      * @param RequestOptions $options
      *
      * @return Model\Participation
      */
-    public function approve(string $id, array $options = []): Model\Participation
+    public function approve(string $id, array $params = [], array $options = []): Model\Participation
     {
-        return $this->client->request('participations.approve', ['id' => $id], $options);
+        return $this->client->request('participations.approve', ['id' => $id] + $params, $options);
     }
 
     /**
      * Reject an application
      *
-     * Declines a creator's application; they are told, with the note when one is given. The creator cannot work on the campaign.
+     * Declines a creator's application (or takes them off the waitlist); they are told, with the note when one is given. The creator cannot work on the campaign. For a note you send often, keep it as a saved reply (replies.create, replies.list) and send its text here. `inviteToCampaignId` invites the creator to another of your campaigns in the same step.
      *
-     * Operation `participations.reject`: POST /api/v1/participations/{id}/reject. Audience: business. Scopes: participations:write.
+     * Operation `participations.reject`: POST /api/v1/participations/{id}/reject. Audience: business. Scopes: participations:write. Supports the option 'dryRun' => true.
      *
-     * @param array{note?: string} $params
+     * @param array{note?: string, inviteToCampaignId?: string} $params
      * @param RequestOptions $options
      *
      * @return Model\Participation
@@ -84,7 +87,7 @@ final class ParticipationsResource
      *
      * Stops an accepted creator from submitting and earning on this campaign until reinstated; they are told, with the reason when given. What they already earned stays owed. Reversible with participations.reinstate.
      *
-     * Operation `participations.suspend`: POST /api/v1/participations/{id}/suspend. Audience: business. Scopes: participations:write.
+     * Operation `participations.suspend`: POST /api/v1/participations/{id}/suspend. Audience: business. Scopes: participations:write. Supports the option 'dryRun' => true.
      *
      * @param array{note?: string} $params
      * @param RequestOptions $options
@@ -101,7 +104,7 @@ final class ParticipationsResource
      *
      * Lets a suspended creator work on the campaign again; they are told. From then on what they earn is charged to the campaign budget as before.
      *
-     * Operation `participations.reinstate`: POST /api/v1/participations/{id}/reinstate. Audience: business. Scopes: participations:write.
+     * Operation `participations.reinstate`: POST /api/v1/participations/{id}/reinstate. Audience: business. Scopes: participations:write. Supports the option 'dryRun' => true.
      *
      * @param RequestOptions $options
      *
@@ -117,7 +120,7 @@ final class ParticipationsResource
      *
      * Closes one creator's work on the campaign as done. They stop earning on it, keep what they earned, and both sides can then review each other (reviews.create). Cannot be reopened.
      *
-     * Operation `participations.complete`: POST /api/v1/participations/{id}/complete. Audience: business. Scopes: participations:write.
+     * Operation `participations.complete`: POST /api/v1/participations/{id}/complete. Audience: business. Scopes: participations:write. Supports the option 'dryRun' => true.
      *
      * @param RequestOptions $options
      *

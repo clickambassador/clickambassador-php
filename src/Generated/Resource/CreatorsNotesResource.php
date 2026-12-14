@@ -24,11 +24,11 @@ final class CreatorsNotesResource
     /**
      * Edit the organization's private notes about a creator
      *
-     * Sets notes, tags, where the creator was found and the pay they prefer. Only the fields sent change; the first call starts the organization's record of the creator as a prospect. The creator never sees any of it. Free.
+     * Sets notes, tags, where the creator was found, the pay they prefer, the member who owns the relationship and the values of your custom fields (creator_fields.set defines them). Only the fields sent change; the first call starts the organization's record of the creator as a prospect. The creator never sees any of it. Free.
      *
-     * Operation `creators.notes.update`: PATCH /api/v1/creators/{creatorId}. Audience: business. Scopes: creators:write.
+     * Operation `creators.notes.update`: PATCH /api/v1/creators/{creatorId}. Audience: business. Scopes: creators:write. Supports the option 'dryRun' => true.
      *
-     * @param array{notes?: string|null, tags?: list<string>, source?: string|null, preferredCompensation?: string|null} $params
+     * @param array{notes?: string|null, tags?: list<string>, source?: string|null, preferredCompensation?: string|null, ownerUserId?: string|null, customFields?: array<string, mixed>} $params
      * @param RequestOptions $options
      *
      * @return Model\CreatorRelationship

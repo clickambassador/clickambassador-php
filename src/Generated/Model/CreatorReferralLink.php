@@ -9,7 +9,7 @@ namespace ClickAmbassador\Generated\Model;
 final class CreatorReferralLink
 {
     /**
-     * @param 'invited'|'applied'|'pending_approval'|'approved'|'active'|'suspended'|'rejected'|'completed'|'withdrawn' $participationStatus
+     * @param 'invited'|'applied'|'pending_approval'|'waitlisted'|'approved'|'active'|'suspended'|'rejected'|'completed'|'withdrawn' $participationStatus
      * @param 'draft'|'pending_review'|'scheduled'|'active'|'paused'|'budget_exhausted'|'completed'|'cancelled'|'archived' $campaignStatus
      * @param string $destinationUrl Where the referral link leads
      * @param string|null $referralUrl The link to share. Null until the creator is active and enrolled in the program

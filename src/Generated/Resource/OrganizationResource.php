@@ -18,12 +18,14 @@ use ClickAmbassador\Requester;
 final class OrganizationResource
 {
     public readonly OrganizationPageResource $page;
+    public readonly OrganizationVerificationResource $verification;
     public readonly OrganizationCampaignDefaultsResource $campaignDefaults;
     public readonly OrganizationAiKeyResource $aiKey;
 
     public function __construct(private readonly Requester $client)
     {
         $this->page = new OrganizationPageResource($client);
+        $this->verification = new OrganizationVerificationResource($client);
         $this->campaignDefaults = new OrganizationCampaignDefaultsResource($client);
         $this->aiKey = new OrganizationAiKeyResource($client);
     }
@@ -31,7 +33,7 @@ final class OrganizationResource
     /**
      * The token's organization
      *
-     * The organization's profile and public company page (tagline, cover, accent colour, links, featured campaign), its platform fee in basis points when it has its own, whether it is verified or suspended, the token holder's role and its public rating. Reads only.
+     * The organization's profile and public company page (tagline, cover, accent colour, links, featured campaigns, and `page`: its sections, media, theme, sharing and brand guidelines), its `verification` (status, method and when), its platform fee in basis points when it has its own, whether it is verified or suspended, the token holder's role and its public rating. Reads only.
      *
      * Operation `organization.get`: GET /api/v1/organization. Audience: business. Scopes: organization:read.
      *
@@ -49,7 +51,7 @@ final class OrganizationResource
      *
      * Changes the fields sent (website, industry, description, logo address, country, contact email) and leaves the rest; send null to clear one. The name cannot be changed here: it mirrors the sign-in platform. Needs a member who manages the organization.
      *
-     * Operation `organization.update`: PATCH /api/v1/organization. Audience: business. Scopes: organization:write.
+     * Operation `organization.update`: PATCH /api/v1/organization. Audience: business. Scopes: organization:write. Supports the option 'dryRun' => true.
      *
      * @param array{website?: string|null, industry?: string|null, description?: string|null, logoUrl?: string|null, country?: string|null, contactEmail?: string|null} $params
      * @param RequestOptions $options

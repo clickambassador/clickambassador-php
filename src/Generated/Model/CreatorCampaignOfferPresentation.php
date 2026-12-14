@@ -12,7 +12,10 @@ namespace ClickAmbassador\Generated\Model;
 final class CreatorCampaignOfferPresentation
 {
     /**
-     * @param list<string> $gallery
+     * @param string $language The language the listing's own text is written in
+     * @param array<string, mixed> $translations The listing's text in other languages, keyed by locale (`es`, `pt-BR`): `headline`, `summary`, `highlights`, `faq`, written by the business. The public listing picks one from the visitor's browser languages, the creator workspace from the creator's languages; nothing is translated by machine
+     * @param list<mixed> $gallery Pictures and videos of the listing. Each is an image address, or {url, type, caption}: an address you host or the `url` assets.upload_url returned; a video is an uploaded file or a YouTube or TikTok link
+     * @param list<'creators'|'clips'|'paid'> $liveStats Counts the listing shows, computed from records: creators (accepted creators), clips (verified publications), paid (paid out to creators). Each appears once it is above zero
      * @param list<string> $highlights
      * @param list<CreatorCampaignOfferPresentationFaqItem> $faq
      * @param list<CreatorCampaignOfferPresentationQuestionsItem> $questions
@@ -20,8 +23,12 @@ final class CreatorCampaignOfferPresentation
      * @param array<string, mixed> $raw the parsed JSON this object was built from
      */
     public function __construct(
+        public readonly CreatorCampaignOfferPresentationSections $sections,
+        public readonly string $language,
+        public readonly array $translations,
         public readonly ?string $coverUrl,
         public readonly array $gallery,
+        public readonly array $liveStats,
         public readonly array $highlights,
         public readonly array $faq,
         public readonly array $questions,
@@ -36,8 +43,12 @@ final class CreatorCampaignOfferPresentation
     public static function fromArray(array $data): self
     {
         return new self(
+            sections: CreatorCampaignOfferPresentationSections::fromArray($data['sections']),
+            language: $data['language'],
+            translations: $data['translations'],
             coverUrl: $data['coverUrl'] ?? null,
             gallery: $data['gallery'],
+            liveStats: $data['liveStats'],
             highlights: $data['highlights'],
             faq: array_values(array_map(static fn ($v) => CreatorCampaignOfferPresentationFaqItem::fromArray($v), $data['faq'])),
             questions: array_values(array_map(static fn ($v) => CreatorCampaignOfferPresentationQuestionsItem::fromArray($v), $data['questions'])),

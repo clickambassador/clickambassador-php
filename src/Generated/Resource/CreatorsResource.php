@@ -36,7 +36,7 @@ final class CreatorsResource
      *
      * Operation `creators.search`: GET /api/v1/creators. Audience: business. Scopes: creators:read.
      *
-     * @param array{platform?: 'tiktok'|'instagram'|'youtube'|'facebook'|'x', username?: string, category?: string, minFollowers?: int, maxFollowers?: int, verifiedFollowersOnly?: bool, country?: string, audienceCountry?: string, minAudiencePercent?: int, language?: string, verified?: bool, minVerifiedViews?: int, minCompletedCampaigns?: int, page?: int, pageSize?: int} $params
+     * @param array{platform?: 'tiktok'|'instagram'|'youtube'|'facebook'|'x', username?: string, category?: string, minFollowers?: int, maxFollowers?: int, verifiedFollowersOnly?: bool, country?: string, audienceCountry?: string, minAudiencePercent?: int, verifiedAudience?: bool, language?: string, verified?: bool, minVerifiedViews?: int, minCompletedCampaigns?: int, page?: int, pageSize?: int} $params
      * @param RequestOptions $options
      *
      * @return Page<Model\CreatorSearchResult>
@@ -67,7 +67,7 @@ final class CreatorsResource
      *
      * Puts the creator on the organization's Saved list (created on first use) or takes them off it. Saving also starts the organization's record of the creator as a prospect. Free.
      *
-     * Operation `creators.save`: PUT /api/v1/creators/{creatorId}/saved. Audience: business. Scopes: creators:write.
+     * Operation `creators.save`: PUT /api/v1/creators/{creatorId}/saved. Audience: business. Scopes: creators:write. Supports the option 'dryRun' => true.
      *
      * @param array{saved: bool} $params
      * @param RequestOptions $options
@@ -77,5 +77,55 @@ final class CreatorsResource
     public function save(string $creatorId, array $params, array $options = []): Model\CreatorsSaveResult
     {
         return $this->client->request('creators.save', ['creatorId' => $creatorId] + $params, $options);
+    }
+
+    /**
+     * Creators like @x
+     *
+     * Ranks the directory by likeness to one creator, named by `creatorId` or by `handle` (their username here or a social handle). `similarity` is 0 to 100, the points earned as a percent of the points possible, from what Click Ambassador holds: shared categories (30), shared platforms (15), the same follower band by their largest known count (20), the same level (10), and, only when both creators' audience figures were read from the platform's own analytics, the overlap of their audience countries (15), the same largest age group (5) and the share of women (5). A part that cannot be compared has max 0. It does not look at the content of their videos or at engagement: we hold neither. Creators with nothing in common are left out. Reads only.
+     *
+     * Operation `creators.similar`: GET /api/v1/similar-creators. Audience: business. Scopes: creators:read.
+     *
+     * @param array{creatorId?: string, handle?: string, limit?: int} $params
+     * @param RequestOptions $options
+     *
+     * @return Model\CreatorsSimilarResult
+     */
+    public function similar(array $params = [], array $options = []): Model\CreatorsSimilarResult
+    {
+        return $this->client->request('creators.similar', $params, $options);
+    }
+
+    /**
+     * Export the organization's creator records as CSV
+     *
+     * Every creator the organization tracks, one row each: username, displayName, platform and handle of their largest account, pipelineStatus, tags (separated by semicolons), notes, source, preferredCompensation, owner (the member's email) and one column per custom field. The `email` column is for importing and is always empty: a creator's address is not given out. Send `Accept: text/csv` for the file itself; otherwise the text comes in `data.csv`. Reads only.
+     *
+     * Operation `creators.export`: GET /api/v1/creators-export. Audience: business. Scopes: creators:read.
+     *
+     * @param RequestOptions $options
+     *
+     * @return Model\CreatorsExportResult
+     */
+    public function export(array $options = []): Model\CreatorsExportResult
+    {
+        return $this->client->request('creators.export', [], $options);
+    }
+
+    /**
+     * Update the organization's creator records from CSV
+     *
+     * Takes CSV text with a header row: the columns of creators.export, any subset in any order. Each row is matched to a creator already on Click Ambassador by `platform` and `handle`, else by `username`, else by `email`; a row that matches nobody is listed in `unmatched` and nothing is created for it (no accounts, no invitations: use invitations.create with emails or handles for people who are not here yet). Empty cells change nothing; `tags` replace the creator's tags; `owner` is a member's email. Up to 2,000 rows and 900 KB per call. Private to the organization. Free.
+     *
+     * Operation `creators.import`: POST /api/v1/creators-import. Audience: business. Scopes: creators:write. Supports the option 'dryRun' => true.
+     *
+     * @param array{content: string} $params
+     * @param RequestOptions $options
+     *
+     * @return Model\CreatorsImportResult
+     */
+    public function import(array $params, array $options = []): Model\CreatorsImportResult
+    {
+        return $this->client->request('creators.import', $params, $options);
     }
 }

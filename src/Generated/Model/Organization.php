@@ -10,7 +10,9 @@ final class Organization
 {
     /**
      * @param 'business'|'agency' $kind
+     * @param list<string> $previousSlugs
      * @param list<OrganizationSocialLinksItem> $socialLinks
+     * @param OrganizationPage $page The company page's sections, media, theme, sharing settings and brand guidelines (organization.page.update)
      * @param bool $aiKeySet Whether the organization has saved its own Anthropic API key (organization.ai_key.set); the key itself is never returned
      * @param 'owner'|'admin'|'campaign_manager'|'recruiter'|'analyst'|'finance'|'viewer' $role
      * @param OrganizationRating|null $rating From public reviews by creators; null without any
@@ -21,6 +23,7 @@ final class Organization
         public readonly string $kind,
         public readonly string $name,
         public readonly string $slug,
+        public readonly array $previousSlugs,
         public readonly ?string $website,
         public readonly ?string $industry,
         public readonly ?string $description,
@@ -30,6 +33,7 @@ final class Organization
         public readonly ?string $accentColor,
         public readonly array $socialLinks,
         public readonly ?string $featuredCampaignId,
+        public readonly OrganizationPage $page,
         public readonly ?string $country,
         public readonly ?string $contactEmail,
         public readonly ?int $platformFeeBps,
@@ -38,6 +42,7 @@ final class Organization
         public readonly ?string $verifiedAt,
         public readonly ?string $suspendedAt,
         public readonly string $createdAt,
+        public readonly OrganizationVerification $verification,
         public readonly bool $aiKeySet,
         public readonly string $role,
         public readonly ?OrganizationRating $rating,
@@ -55,6 +60,7 @@ final class Organization
             kind: $data['kind'],
             name: $data['name'],
             slug: $data['slug'],
+            previousSlugs: $data['previousSlugs'],
             website: $data['website'] ?? null,
             industry: $data['industry'] ?? null,
             description: $data['description'] ?? null,
@@ -64,6 +70,7 @@ final class Organization
             accentColor: $data['accentColor'] ?? null,
             socialLinks: array_values(array_map(static fn ($v) => OrganizationSocialLinksItem::fromArray($v), $data['socialLinks'])),
             featuredCampaignId: $data['featuredCampaignId'] ?? null,
+            page: OrganizationPage::fromArray($data['page']),
             country: $data['country'] ?? null,
             contactEmail: $data['contactEmail'] ?? null,
             platformFeeBps: $data['platformFeeBps'] ?? null,
@@ -72,6 +79,7 @@ final class Organization
             verifiedAt: $data['verifiedAt'] ?? null,
             suspendedAt: $data['suspendedAt'] ?? null,
             createdAt: $data['createdAt'],
+            verification: OrganizationVerification::fromArray($data['verification']),
             aiKeySet: $data['aiKeySet'],
             role: $data['role'],
             rating: isset($data['rating']) ? OrganizationRating::fromArray($data['rating']) : null,

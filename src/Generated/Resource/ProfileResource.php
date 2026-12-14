@@ -17,11 +17,13 @@ use ClickAmbassador\Requester;
  */
 final class ProfileResource
 {
+    public readonly ProfileReferralsResource $referrals;
     public readonly ProfileTrustResource $trust;
     public readonly ProfilePortfolioResource $portfolio;
 
     public function __construct(private readonly Requester $client)
     {
+        $this->referrals = new ProfileReferralsResource($client);
         $this->trust = new ProfileTrustResource($client);
         $this->portfolio = new ProfilePortfolioResource($client);
     }
@@ -45,11 +47,11 @@ final class ProfileResource
     /**
      * Edit the creator's profile
      *
-     * Changes only the fields sent; the public page (when listed) shows them at once. Images are given as https URLs: files cannot be uploaded through the API. `listedPublicly: false` removes the creator from the public directory. A taken or reserved username answers 409 or 422.
+     * Changes only the fields sent; the public page (when listed) shows them at once. Images are given as https URLs: files cannot be uploaded through the API. `listedPublicly: false` removes the creator from the public directory. `showcaseClips: true` lets the companies the creator worked with show their verified clips on public pages (with an earnings band, never the amount); false takes them down at once. A taken or reserved username answers 409 or 422.
      *
      * Operation `profile.update`: PATCH /api/v1/creator/profile. Audience: creator. Scopes: profile:write.
      *
-     * @param array{username?: string, displayName?: string, bio?: string|null, avatarUrl?: string|null, coverUrl?: string|null, headline?: string|null, location?: string|null, audienceNotes?: string|null, audience?: array{countries?: array<string, mixed>, ageGroup?: '13-17'|'18-24'|'25-34'|'35-44'|'45+', femalePercent?: int}|null, availability?: 'open'|'limited'|'unavailable', links?: list<array{label: string, url: string}>, sections?: array{order: list<'about'|'packages'|'portfolio'|'accounts'|'audience'|'reviews'|'links'>, hidden: list<'about'|'packages'|'portfolio'|'accounts'|'audience'|'reviews'|'links'>}, featuredAccountIds?: list<string>, country?: string|null, languages?: list<string>, categories?: list<string>, preferredPlatforms?: list<'tiktok'|'instagram'|'youtube'|'facebook'|'x'>, creatorTypes?: list<'clipper'|'influencer'|'affiliate'|'ambassador'|'ugc'|'publisher'>, listedPublicly?: bool} $params
+     * @param array{username?: string, displayName?: string, bio?: string|null, avatarUrl?: string|null, coverUrl?: string|null, headline?: string|null, location?: string|null, audienceNotes?: string|null, audience?: array{countries?: array<string, mixed>, ageGroup?: '13-17'|'18-24'|'25-34'|'35-44'|'45+', femalePercent?: int}|null, availability?: 'open'|'limited'|'unavailable', links?: list<array{label: string, url: string}>, sections?: array{order: list<'about'|'packages'|'portfolio'|'accounts'|'audience'|'reviews'|'links'>, hidden: list<'about'|'packages'|'portfolio'|'accounts'|'audience'|'reviews'|'links'>}, featuredAccountIds?: list<string>, country?: string|null, languages?: list<string>, categories?: list<string>, preferredPlatforms?: list<'tiktok'|'instagram'|'youtube'|'facebook'|'x'>, creatorTypes?: list<'clipper'|'influencer'|'affiliate'|'ambassador'|'ugc'|'publisher'>, listedPublicly?: bool, showcaseClips?: bool} $params
      * @param RequestOptions $options
      *
      * @return Model\CreatorProfile

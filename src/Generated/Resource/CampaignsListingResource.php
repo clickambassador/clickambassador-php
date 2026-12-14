@@ -42,9 +42,9 @@ final class CampaignsListingResource
      *
      * Replaces the whole listing with what is sent (read it first with campaigns.listing.get and send it back changed). Images are given as https addresses: cover and up to 8 gallery images. Allowed in every status except archived, also while the campaign runs; it never changes the terms creators agreed to. Free.
      *
-     * Operation `campaigns.listing.update`: PUT /api/v1/campaigns/{id}/listing. Audience: business. Scopes: campaigns:write.
+     * Operation `campaigns.listing.update`: PUT /api/v1/campaigns/{id}/listing. Audience: business. Scopes: campaigns:write. Supports the option 'dryRun' => true.
      *
-     * @param array{coverUrl?: string, gallery?: list<string>, highlights?: list<string>, faq?: list<array{question: string, answer: string}>, questions?: list<array{id: string, label: string, type: 'short_text'|'long_text'|'single_choice'|'link'|'file', options?: list<string>, required?: bool}>, welcomeMessage?: string, perks?: list<string>} $params
+     * @param array{sections?: array{order?: list<'stats'|'about'|'gallery'|'clips'|'offer'|'pay'|'calculator'|'perks'|'brief'|'eligibility'|'questions'|'faq'|'dates'>, hidden?: list<'stats'|'about'|'gallery'|'clips'|'offer'|'pay'|'calculator'|'perks'|'brief'|'eligibility'|'questions'|'faq'|'dates'>}, language?: string, translations?: array<string, mixed>, coverUrl?: string, gallery?: list<mixed>, liveStats?: list<'creators'|'clips'|'paid'>, highlights?: list<string>, faq?: list<array{question: string, answer: string}>, questions?: list<array{id: string, label: string, type: 'short_text'|'long_text'|'single_choice'|'link'|'file', options?: list<string>, required?: bool}>, welcomeMessage?: string, perks?: list<string>} $params
      * @param RequestOptions $options
      *
      * @return Model\CampaignListing

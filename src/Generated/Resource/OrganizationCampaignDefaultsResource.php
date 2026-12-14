@@ -42,7 +42,7 @@ final class OrganizationCampaignDefaultsResource
      *
      * Replaces the whole set with what is sent; a field left out is no longer a default. Affects only drafts created afterwards with useDefaults, never an existing campaign.
      *
-     * Operation `organization.campaign_defaults.update`: PUT /api/v1/organization/campaign-defaults. Audience: business. Scopes: organization:write.
+     * Operation `organization.campaign_defaults.update`: PUT /api/v1/organization/campaign-defaults. Audience: business. Scopes: organization:write. Supports the option 'dryRun' => true.
      *
      * @param array{messaging?: string, disclosure?: string, publicationInstructions?: string, prohibitedClaims?: list<string>, holdDays?: int, eligibility?: array{countries?: list<string>, minFollowers?: int, requireVerifiedAccount?: bool, requireApproval?: bool}} $params
      * @param RequestOptions $options

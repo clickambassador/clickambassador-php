@@ -11,6 +11,8 @@ final class CreatorRecord
     /**
      * @param 'prospect'|'contacted'|'interested'|'invitation_sent'|'registered'|'application_received'|'approved'|'active'|'inactive'|null $pipelineStatus
      * @param list<string> $tags
+     * @param string|null $ownerUserId The member who looks after this creator
+     * @param array<string, mixed> $customFields Values of the organization's custom fields (creator_fields.list), by field id
      * @param list<CreatorRecordListsItem> $lists
      * @param list<CreatorRecordCampaignsItem> $campaigns
      * @param list<CreatorRecordEarningsItem> $earnings Net earnings from this organization's campaigns per currency, reversed entries excluded
@@ -26,6 +28,8 @@ final class CreatorRecord
         public readonly array $tags,
         public readonly ?string $source,
         public readonly ?string $preferredCompensation,
+        public readonly ?string $ownerUserId,
+        public readonly array $customFields,
         public readonly ?string $trackedSince,
         public readonly array $lists,
         public readonly array $campaigns,
@@ -50,6 +54,8 @@ final class CreatorRecord
             tags: $data['tags'],
             source: $data['source'] ?? null,
             preferredCompensation: $data['preferredCompensation'] ?? null,
+            ownerUserId: $data['ownerUserId'] ?? null,
+            customFields: $data['customFields'],
             trackedSince: $data['trackedSince'] ?? null,
             lists: array_values(array_map(static fn ($v) => CreatorRecordListsItem::fromArray($v), $data['lists'])),
             campaigns: array_values(array_map(static fn ($v) => CreatorRecordCampaignsItem::fromArray($v), $data['campaigns'])),
